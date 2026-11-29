@@ -45,21 +45,40 @@ Recommended VS Code extensions: Python, ESLint, Tailwind CSS IntelliSense, Edito
 
 ### Backend (Flask API)
 
+**Activating the virtual environment** depends on your terminal. After it works, your prompt starts with `(.venv)`:
+
+| Terminal | Command |
+|---|---|
+| Git Bash (Windows) | `source .venv/Scripts/activate` |
+| PowerShell (Windows) | `.venv\Scripts\Activate.ps1` |
+| Command Prompt (Windows) | `.venv\Scripts\activate` |
+| Mac / Linux | `source .venv/bin/activate` |
+
+PowerShell error *"running scripts is disabled"*? Run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+In the commands below, `<activate>` means the command for your terminal.
+
 First time only:
 
 ```bash
 cd backend
 py -m venv .venv                        # Mac: python3 -m venv .venv
-.venv\Scripts\activate                  # Mac: source .venv/bin/activate
+<activate>
 pip install -r requirements-dev.txt
-copy .env.example .env                  # Mac: cp .env.example .env
+cp .env.example .env                    # Command Prompt: copy .env.example .env
+```
+
+Then open `backend/.env` and paste your two Neon links (see [Database setup](#database-setup-neon)), and create the tables:
+
+```bash
+flask db upgrade
 ```
 
 Every time:
 
 ```bash
 cd backend
-.venv\Scripts\activate                  # Mac: source .venv/bin/activate
+<activate>
 flask run
 ```
 
@@ -73,6 +92,27 @@ pytest              # run all tests
 ruff check .        # find code problems
 ruff format .       # auto-format code
 ```
+
+Database commands:
+
+```bash
+flask db upgrade                       # bring your database up to date (run after git pull)
+flask db migrate -m "what changed"     # after editing a model: create a migration file
+flask db check                         # are the models and the database the same?
+```
+
+The schema is explained in [docs/DATABASE.md](docs/DATABASE.md).
+
+### Database setup (Neon)
+
+Each member uses their own free Neon database, so nobody's test data gets in anyone else's way.
+
+1. Sign up at **neon.tech** and create a project named `nxtstep` (Postgres 16 or newer, region closest to Japan).
+2. **Connect** → copy the connection link → paste it after `DATABASE_URL=` in `backend/.env`.
+3. **Databases → New database** → `nxtstep_test` → **Connect** → choose `nxtstep_test` → paste after `TEST_DATABASE_URL=`.
+4. Run `flask db upgrade`, then open http://localhost:5001/api/v1/health after `flask run`. It should show `"database": "ok"`.
+
+The two links must be **different** databases. Tests delete everything in the test database.
 
 ## Team workflow
 

@@ -15,9 +15,33 @@ load_dotenv()
 API_VERSION = "0.1.0"
 
 
+def database_url(env_name: str) -> str | None:
+    """Read a PostgreSQL link and make it work with SQLAlchemy + psycopg 3.
+
+    Neon gives links like  postgresql://user:pass@host/db?sslmode=require
+    SQLAlchemy needs        postgresql+psycopg://user:pass@host/db?sslmode=require
+    so the start is fixed here and members can paste Neon's link as-is.
+    """
+    url = os.environ.get(env_name, "").strip()
+    if not url:
+        return None
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix) :]
+    return url
+
+
 class BaseConfig:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-secret")
     FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
+
+    # Database (Neon PostgreSQL)
+    SQLALCHEMY_DATABASE_URI = database_url("DATABASE_URL")
+    SQLALCHEMY_ENGINE_OPTIONS = {
+        # Neon closes idle connections; check each one before use.
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
 
     # Keep Japanese characters readable in JSON responses.
     JSON_AS_ASCII = False
@@ -43,6 +67,8 @@ class DevelopmentConfig(BaseConfig):
 class TestingConfig(BaseConfig):
     TESTING = True
     SECRET_KEY = "test-secret"
+    # A SEPARATE database: tests delete and recreate every table in it.
+    SQLALCHEMY_DATABASE_URI = database_url("TEST_DATABASE_URL")
 
 
 class ProductionConfig(BaseConfig):
@@ -50,9 +76,11 @@ class ProductionConfig(BaseConfig):
 
     @classmethod
     def check(cls) -> None:
-        """Refuse to start in production with the default secret."""
+        """Refuse to start in production without real settings."""
         if cls.SECRET_KEY in ("", "dev-only-secret", "change-me"):
             raise RuntimeError("SECRET_KEY must be set to a real secret in production.")
+        if not cls.SQLALCHEMY_DATABASE_URI:
+            raise RuntimeError("DATABASE_URL must be set in production.")
 
 
 CONFIGS = {

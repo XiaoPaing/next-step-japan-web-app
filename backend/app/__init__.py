@@ -6,12 +6,18 @@ global app) lets tests build a fresh app with test settings each time.
 Run locally:   flask run          (settings come from .flaskenv and .env)
 """
 
+import logging
+
 from flask import Flask
 from flask_cors import CORS
 
+from app import models  # noqa: F401  (registers every table with SQLAlchemy)
 from app.api import register_blueprints
 from app.config import get_config
 from app.errors import NxtStepApi, register_error_handlers
+from app.extensions import db, migrate
+
+log = logging.getLogger(__name__)
 
 
 def create_app(config_name: str | None = None) -> Flask:
@@ -29,6 +35,16 @@ def create_app(config_name: str | None = None) -> Flask:
         resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGIN"]}},
         supports_credentials=True,
     )
+
+    # Database. Without a DATABASE_URL the API still starts (health check, docs),
+    # so a new member can check their setup step by step.
+    if app.config.get("SQLALCHEMY_DATABASE_URI"):
+        db.init_app(app)
+        migrate.init_app(app, db)
+        app.config["DATABASE_CONFIGURED"] = True
+    else:
+        app.config["DATABASE_CONFIGURED"] = False
+        log.warning("DATABASE_URL is not set: the database is not connected.")
 
     api = NxtStepApi(app)
     app.extensions["nxtstep_api"] = api

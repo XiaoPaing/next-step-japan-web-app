@@ -33,3 +33,7 @@ def test_cors_blocks_other_origins(client):
     res = client.get("/api/v1/health", headers={"Origin": "https://evil.example"})
 
     assert "Access-Control-Allow-Origin" not in res.headers
+
+
+def test_health_reports_database(client, db):
+    assert client.get("/api/v1/health").get_json()["database"] == "ok"

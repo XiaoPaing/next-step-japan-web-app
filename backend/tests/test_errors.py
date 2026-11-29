@@ -3,13 +3,15 @@
 import pytest
 from flask_smorest import Blueprint
 
+from app import create_app
 from app.errors import APIError
 from app.pagination import PaginationArgs, page_response
 
 
 @pytest.fixture
-def app_with_test_routes(app):
-    """Add a few routes that exist only in tests, to trigger each kind of error."""
+def app_with_test_routes():
+    """A fresh app with a few routes that exist only in tests, to trigger each kind of error."""
+    app = create_app("testing")
     blp = Blueprint("test_only", __name__, url_prefix="/api/v1/_test")
 
     @blp.route("/api-error")
