@@ -41,7 +41,34 @@ Recommended VS Code extensions: Python, ESLint, Tailwind CSS IntelliSense, Edito
 
 ## Running the app
 
-> The frontend arrives in step 0.5, and the full setup guide in step 0.6.
+You need **two terminals**: one for the backend (Flask, port 5001) and one for the frontend (Vite, port 5173). Open the website at **http://localhost:5173**. The frontend passes `/api/...` requests on to the backend.
+
+### Frontend (React website)
+
+First time only:
+
+```bash
+cd frontend
+pnpm install
+```
+
+Every time:
+
+```bash
+cd frontend
+pnpm dev
+```
+
+Open http://localhost:5173. On the home page, the **Developer check** box shows whether the API and database are reachable (only in development).
+
+Other commands:
+
+```bash
+pnpm test           # run all frontend tests
+pnpm lint           # find code problems
+pnpm typecheck      # check TypeScript types
+pnpm build          # production build (into dist/)
+```
 
 ### Backend (Flask API)
 

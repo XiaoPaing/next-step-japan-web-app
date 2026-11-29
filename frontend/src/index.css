@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens, taken from the UI design file (docs/NxtStep Front-end Design-selection.pdf).
+ * Use them as Tailwind classes, e.g.  bg-brand-600  text-ink  border-line  bg-coral-100
+ */
+@theme {
+  /* Latin text: Plus Jakarta Sans (downloaded). 日本語: the font already on the device
+     (Hiragino on iPhone/Mac, Yu Gothic or Meiryo on Windows, Noto on Android). */
+  --font-sans: 'Plus Jakarta Sans Variable', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', system-ui, sans-serif;
+
+  /* Indigo: buttons, links, active nav, "University" chips */
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #e0e3ff;
+  --color-brand-200: #c7cbfe;
+  --color-brand-300: #a5abfb;
+  --color-brand-500: #5b50e6;
+  --color-brand-600: #4338ca;
+  --color-brand-700: #3730a3;
+
+  /* Navy: dark sections, compare bar, admin sidebar */
+  --color-navy-700: #3a3577;
+  --color-navy-800: #2b2763;
+  --color-navy-900: #1f1b4d;
+
+  /* Coral: accents, deadlines, favorites, selected JLPT level */
+  --color-coral-50: #fff4f0;
+  --color-coral-100: #ffe6dd;
+  --color-coral-500: #ff7a59;
+  --color-coral-600: #ef6240;
+
+  /* Neutrals */
+  --color-ink: #17163a; /* main text */
+  --color-muted: #5f5e7c; /* secondary text */
+  --color-line: #e8e8f1; /* borders */
+  --color-page: #f6f6fb; /* page background */
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(23 22 58 / 0.04), 0 4px 16px rgb(23 22 58 / 0.04);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight;
+  }
+  /* Visible keyboard focus everywhere (HLD §10 accessibility) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+/*
+ * Our own reusable classes. Use them like Tailwind classes: <a className="btn-primary">.
+ * (Tailwind 4 defines these with @utility, so they also work with hover:, md: etc.)
+ */
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700;
+}
+@utility btn-accent {
+  @apply btn bg-coral-500 text-white hover:bg-coral-600;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-white text-ink hover:bg-page;
+}
+@utility card {
+  @apply rounded-card border border-line bg-white shadow-card;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold;
+}

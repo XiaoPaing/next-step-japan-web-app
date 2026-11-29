@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "main": "メインメニュー",
+    "schools": "学校",
+    "scholarships": "奨学金",
+    "openCampus": "オープンキャンパス",
+    "japanese": "日本語",
+    "myPage": "マイページ",
+    "privacy": "プライバシーポリシー"
+  },
+  "auth": {
+    "signIn": "ログイン",
+    "signUpFree": "無料で登録"
+  },
+  "lang": {
+    "label": "言語",
+    "en": "EN",
+    "ja": "日本語"
+  },
+  "menu": {
+    "open": "メニューを開く",
+    "close": "メニューを閉じる"
+  },
+  "footer": {
+    "disclaimer": "学校情報はチームが確認していますが、必ず各学校の公式サイトで最新情報をご確認ください。",
+    "copyright": "© {{year}} NxtStep · 6班 卒業制作"
+  },
+  "home": {
+    "badge": "日本で学ぶ留学生のために",
+    "titleStart": "日本での次のステップを、",
+    "titleHighlight": "わかりやすく。",
+    "subtitle": "大学・専門学校・短期大学・奨学金を探して比べられます。オープンキャンパスや締め切りも見逃しません。JLPT N3〜N1の日本語も毎日学べます。"
+  },
+  "pages": {
+    "schools": {
+      "title": "学校をさがす",
+      "subtitle": "チームが確認した大学・専門学校・短期大学。"
+    },
+    "schoolDetail": {
+      "title": "学校の詳細",
+      "subtitle": "学科・入試・オープンキャンパス・奨学金。"
+    },
+    "scholarships": {
+      "title": "学費を支える奨学金をさがす",
+      "subtitle": "JASSO・財団・自治体・学校による留学生向け奨学金。"
+    },
+    "scholarshipDetail": {
+      "title": "奨学金の詳細",
+      "subtitle": "金額・期間・応募資格・締め切り。"
+    },
+    "compare": {
+      "title": "比較",
+      "subtitle": "最大3件を並べて比較。データがない項目は「データなし」と表示します。"
+    },
+    "openCampus": {
+      "title": "オープンキャンパスカレンダー",
+      "subtitle": "オープンキャンパスと出願締め切り。自分のカレンダーに追加できます。"
+    },
+    "japanese": {
+      "title": "毎日少しずつ、日本語を学ぼう。",
+      "subtitle": "JLPT N3〜N1の語彙・漢字・文法・読解と、毎日3つのホットトピック。"
+    },
+    "myPage": {
+      "title": "マイページ",
+      "subtitle": "お気に入り・保存した単語・リマインダー・アカウント。"
+    },
+    "privacy": {
+      "title": "プライバシーポリシー",
+      "subtitle": "収集する情報とその使い方。"
+    },
+    "signIn": {
+      "title": "ログイン",
+      "subtitle": "おかえりなさい。"
+    },
+    "signUp": {
+      "title": "無料アカウントを作成",
+      "subtitle": "1分で完了します。日本語学習はアカウントなしでも使えます。"
+    },
+    "admin": {
+      "title": "管理ダッシュボード",
+      "subtitle": "データ・レビュー・インポート・モデレーション。"
+    }
+  },
+  "placeholder": {
+    "comingInStep": "このページはステップ{{step}}で作成します。"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "text": "お探しのページは存在しないか、移動しました。",
+    "backHome": "ホームに戻る"
+  },
+  "apiStatus": {
+    "title": "開発者チェック",
+    "api": "API",
+    "database": "データベース",
+    "checking": "確認中…",
+    "ok": "OK",
+    "error": "エラー",
+    "not_configured": "未設定",
+    "unreachable": "接続できません。`flask run` は動いていますか？"
+  },
+  "admin": {
+    "onlyAdmins": "このエリアは管理者のみ表示されます。",
+    "backToSite": "サイトに戻る"
+  },
+  "authPanel": {
+    "title": "日本での次のステップは、ここから。",
+    "save": "学校・学科・奨学金を保存",
+    "compare": "最大3件を並べて比較",
+    "remind": "締め切り前にメールでお知らせ",
+    "words": "学んだ日本語の単語を保存",
+    "continueAsGuest": "ゲストとして続ける：日本語学習と学校さがし"
+  }
+}

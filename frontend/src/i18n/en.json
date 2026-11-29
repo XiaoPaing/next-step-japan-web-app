@@ -1,0 +1,114 @@
+{
+  "nav": {
+    "main": "Main menu",
+    "schools": "Schools",
+    "scholarships": "Scholarships",
+    "openCampus": "Open campus",
+    "japanese": "Japanese",
+    "myPage": "My page",
+    "privacy": "Privacy policy"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUpFree": "Sign up free"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "EN",
+    "ja": "日本語"
+  },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu"
+  },
+  "footer": {
+    "disclaimer": "School data is checked by our team, but always confirm details on the school's official site.",
+    "copyright": "© {{year}} NxtStep · Group 6 (6班) graduation project"
+  },
+  "home": {
+    "badge": "For international students in Japan",
+    "titleStart": "Your next step in Japan,",
+    "titleHighlight": "made clear.",
+    "subtitle": "Find and compare universities, colleges, 短期大学 and scholarships. Never miss an open campus or a deadline. Study Japanese for JLPT N3–N1 every day."
+  },
+  "pages": {
+    "schools": {
+      "title": "Find your school",
+      "subtitle": "Universities, vocational schools (専門学校) and junior colleges (短期大学) checked by our team."
+    },
+    "schoolDetail": {
+      "title": "School details",
+      "subtitle": "Majors, admissions, open campus and scholarships for one school."
+    },
+    "scholarships": {
+      "title": "Find money for your studies.",
+      "subtitle": "Scholarships for international students from JASSO, foundations, local governments and schools."
+    },
+    "scholarshipDetail": {
+      "title": "Scholarship details",
+      "subtitle": "Amount, period, eligibility and deadlines."
+    },
+    "compare": {
+      "title": "Compare",
+      "subtitle": "Up to 3, side by side. Empty values show \"No data\"."
+    },
+    "openCampus": {
+      "title": "Open campus calendar",
+      "subtitle": "Open campus days and application deadlines. Add any event to your own calendar."
+    },
+    "japanese": {
+      "title": "Study Japanese, a little every day.",
+      "subtitle": "Vocab, kanji, grammar and reading for JLPT N3–N1, plus 3 hot topics a day."
+    },
+    "myPage": {
+      "title": "My page",
+      "subtitle": "Your favorites, saved words, reminders and account."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "subtitle": "What we collect and how we use it."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Welcome back."
+    },
+    "signUp": {
+      "title": "Create your free account",
+      "subtitle": "It takes 1 minute. You can study Japanese without an account."
+    },
+    "admin": {
+      "title": "Admin dashboard",
+      "subtitle": "Data, review queue, imports and moderation."
+    }
+  },
+  "placeholder": {
+    "comingInStep": "This page is built in step {{step}}."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for doesn't exist or has moved.",
+    "backHome": "Back to home"
+  },
+  "apiStatus": {
+    "title": "Developer check",
+    "api": "API",
+    "database": "Database",
+    "checking": "checking…",
+    "ok": "ok",
+    "error": "error",
+    "not_configured": "not configured",
+    "unreachable": "not reachable. Is `flask run` running?"
+  },
+  "admin": {
+    "onlyAdmins": "Only admins can see this area.",
+    "backToSite": "Back to site"
+  },
+  "authPanel": {
+    "title": "Your next step in Japan starts here.",
+    "save": "Save schools, majors and scholarships",
+    "compare": "Compare up to 3 side by side",
+    "remind": "Email reminders before deadlines",
+    "words": "Keep the Japanese words you learn",
+    "continueAsGuest": "Continue as guest: study Japanese and browse schools"
+  }
+}

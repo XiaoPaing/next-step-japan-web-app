@@ -92,7 +92,7 @@ The design shows a few things the HLD data model does not cover. My proposed han
 5. **"Found wrong data? Tell us"** → Simple `data_reports` table that shows up in the admin Reports queue.
 6. **Admin edits go through review** (design p.15 says so) → Admin can approve their own changes (small team), but every approval is logged in `audit_log`.
 7. **Screens not in the design**: admin dashboard, review changes, CSV import, hot topics, reports, users; sign-in tab, verify/reset password, scholarship detail, saved words, reminders, account, privacy page, calendar list view, mobile layouts. → I'll build these in the same visual style; review them as they come.
-8. **Design tokens** (taken from the mockups, to confirm): primary indigo `#4338CA`, navy `#1F1B4D`, coral accent `#FF7A59`, page background `#F6F6FB`, font Plus Jakarta Sans (+ Noto Sans JP for Japanese).
+8. **Design tokens** (taken from the mockups, to confirm): primary indigo `#4338CA`, navy `#1F1B4D`, coral accent `#FF7A59`, page background `#F6F6FB`, font Plus Jakarta Sans for Latin text; Japanese uses the fonts already on the device (Hiragino, Yu Gothic, Meiryo, Noto), so nothing extra downloads (decided in step 0.5). Tokens live in `frontend/src/index.css`.
 
 ## Decisions (2026-11-29)
 
