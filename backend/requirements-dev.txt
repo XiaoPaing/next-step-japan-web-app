@@ -1,0 +1,5 @@
+# Extra tools for development only (tests, lint). Not installed on the server.
+# Install: pip install -r requirements-dev.txt
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.6

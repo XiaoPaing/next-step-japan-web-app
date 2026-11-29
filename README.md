@@ -41,7 +41,38 @@ Recommended VS Code extensions: Python, ESLint, Tailwind CSS IntelliSense, Edito
 
 ## Running the app
 
-> Setup commands are added step by step. The backend arrives in step 0.2, the frontend in step 0.5, and the full setup guide in step 0.6.
+> The frontend arrives in step 0.5, and the full setup guide in step 0.6.
+
+### Backend (Flask API)
+
+First time only:
+
+```bash
+cd backend
+py -m venv .venv                        # Mac: python3 -m venv .venv
+.venv\Scripts\activate                  # Mac: source .venv/bin/activate
+pip install -r requirements-dev.txt
+copy .env.example .env                  # Mac: cp .env.example .env
+```
+
+Every time:
+
+```bash
+cd backend
+.venv\Scripts\activate                  # Mac: source .venv/bin/activate
+flask run
+```
+
+- API: http://localhost:5001/api/v1/health
+- API docs (Swagger): http://localhost:5001/api/docs
+
+Tests and lint:
+
+```bash
+pytest              # run all tests
+ruff check .        # find code problems
+ruff format .       # auto-format code
+```
 
 ## Team workflow
 
