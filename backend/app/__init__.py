@@ -13,6 +13,7 @@ from flask_cors import CORS
 
 from app import models  # noqa: F401  (registers every table with SQLAlchemy)
 from app.api import register_blueprints
+from app.cli import register_cli
 from app.config import get_config
 from app.errors import NxtStepApi, register_error_handlers
 from app.extensions import db, migrate
@@ -41,6 +42,7 @@ def create_app(config_name: str | None = None) -> Flask:
     if app.config.get("SQLALCHEMY_DATABASE_URI"):
         db.init_app(app)
         migrate.init_app(app, db)
+        register_cli(app)
         app.config["DATABASE_CONFIGURED"] = True
     else:
         app.config["DATABASE_CONFIGURED"] = False

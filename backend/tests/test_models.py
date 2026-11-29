@@ -34,6 +34,7 @@ def make_user(db, email="student@example.com", **kw):
 
 def make_school(db, **kw):
     values = dict(
+        slug="waseda",
         type="university",
         name_ja="早稲田大学",
         name_en="Waseda University",
@@ -63,6 +64,7 @@ def test_full_school_with_children(db):
     campus = Campus(school=school, name_ja="早稲田キャンパス", name_en="Waseda")
     major = Major(
         school=school,
+        code="pse",
         campus=campus,
         name_ja="政治経済学部",
         name_en="Political Science and Economics",
@@ -86,6 +88,7 @@ def test_full_school_with_children(db):
         start_at=datetime(2026, 12, 12, 1, 0, tzinfo=UTC),
     )
     scholarship = Scholarship(
+        slug="mext-honors",
         name_ja="文部科学省外国人留学生学習奨励費",
         provider_ja="JASSO",
         provider_type="government",
@@ -109,7 +112,7 @@ def test_full_school_with_children(db):
 
 def test_deleting_school_deletes_its_majors_and_events(db):
     school = make_school(db)
-    db.session.add(Major(school=school, name_ja="法学部", field="law"))
+    db.session.add(Major(school=school, code="law", name_ja="法学部", field="law"))
     db.session.add(OpenCampusEvent(school=school, title_ja="OC", start_at=datetime.now(UTC)))
     db.session.commit()
 
@@ -125,7 +128,7 @@ def test_unknown_school_type_is_refused(db):
 
 
 def test_unknown_exam_type_is_refused(db):
-    major = Major(school=make_school(db), name_ja="法学部", field="law")
+    major = Major(school=make_school(db), code="law", name_ja="法学部", field="law")
     db.session.add(major)
     db.session.flush()
     expect_db_error(
@@ -134,7 +137,7 @@ def test_unknown_exam_type_is_refused(db):
 
 
 def test_application_end_before_start_is_refused(db):
-    major = Major(school=make_school(db), name_ja="法学部", field="law")
+    major = Major(school=make_school(db), code="law", name_ja="法学部", field="law")
     db.session.add(major)
     db.session.flush()
     bad = Admission(
@@ -148,7 +151,9 @@ def test_application_end_before_start_is_refused(db):
 
 def test_fuzzy_name_search_finds_typos(db):
     make_school(db)
-    make_school(db, name_ja="大阪大学", name_en="Osaka University", prefecture="osaka")
+    make_school(
+        db, slug="osaka-u", name_ja="大阪大学", name_en="Osaka University", prefecture="osaka"
+    )
     db.session.commit()
 
     # "%" is pg_trgm's "similar to" operator.
@@ -221,3 +226,20 @@ def test_deleting_user_removes_favorites_but_keeps_comments(db):
     assert db.session.scalar(sa.select(sa.func.count()).select_from(Favorite)) == 0
     comment = db.session.scalars(sa.select(Comment)).one()
     assert comment.user_id is None  # kept, now anonymous
+
+
+def test_school_slug_must_be_unique(db):
+    make_school(db)
+    expect_db_error(db, lambda: make_school(db, name_ja="別の大学"))
+
+
+def test_major_code_is_unique_within_a_school(db):
+    first = make_school(db)
+    second = make_school(db, slug="osaka-u", name_ja="大阪大学")
+    db.session.add(Major(school=first, code="law", name_ja="法学部", field="law"))
+    db.session.add(Major(school=second, code="law", name_ja="法学部", field="law"))
+    db.session.flush()  # same code in different schools is fine
+
+    expect_db_error(
+        db, lambda: db.session.add(Major(school=first, code="law", name_ja="法学部2", field="law"))
+    )

@@ -61,10 +61,12 @@ class BaseConfig:
 
 
 class DevelopmentConfig(BaseConfig):
+    ENV_NAME = "development"
     DEBUG = True
 
 
 class TestingConfig(BaseConfig):
+    ENV_NAME = "testing"
     TESTING = True
     SECRET_KEY = "test-secret"
     # A SEPARATE database: tests delete and recreate every table in it.
@@ -72,6 +74,7 @@ class TestingConfig(BaseConfig):
 
 
 class ProductionConfig(BaseConfig):
+    ENV_NAME = "production"
     DEBUG = False
 
     @classmethod

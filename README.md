@@ -68,10 +68,25 @@ pip install -r requirements-dev.txt
 cp .env.example .env                    # Command Prompt: copy .env.example .env
 ```
 
-Then open `backend/.env` and paste your two Neon links (see [Database setup](#database-setup-neon)), and create the tables:
+Then open `backend/.env` and paste your two Neon links (see [Database setup](#database-setup-neon)), create the tables, and add sample data:
 
 ```bash
 flask db upgrade
+flask seed
+```
+
+`flask seed` adds 5 **fictional** sample schools (one is a hidden draft), majors, admissions, open campus events, scholarships, Japanese study items and 3 hot topics, plus two demo accounts:
+
+| Account | Email | Password |
+|---|---|---|
+| Student | `demo.student@example.com` | `nxtstep-demo` |
+| Admin | `demo.admin@example.com` | `nxtstep-demo` |
+
+Other commands:
+
+```bash
+flask seed --reset      # delete ALL data, then add fresh sample data (asks first)
+flask create-admin      # create your own admin account (asks for email and password)
 ```
 
 Every time:

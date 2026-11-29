@@ -107,8 +107,8 @@ The design shows a few things the HLD data model does not cover. My proposed han
 
 Claude does not find and enter the schools by itself. The HLD (§8) requires school data that admins have checked, and fees and dates found on the web are often out of date.
 
-1. **Team (by Dec 6):** run the classmate Google Form, then pick ~25 schools (about 15 universities, 6 専門学校 and 4 短期大学, in 2–3 regions) and 10–20 scholarships. Send Claude the list of names.
-2. **Claude:** write the CSV templates (step 0.4). For development, Claude uses fake sample data, so the team's list doesn't hold up coding.
+1. **Claude (changed 2026-11-30, team's request):** propose the ~25 schools (about 15 universities, 6 専門学校, 4 短期大学 in Tokyo, Osaka and Fukuoka). The list must include the team's own schools, **東京工科大学** and **日本工学院専門学校**. Claude also proposes 10–20 scholarships. The team confirms the list.
+2. **Claude:** write the CSV templates (done in step 0.4). For development, Claude uses fictional sample data, so the school list doesn't hold up coding.
 3. **Claude (optional):** draft rows for each school from its official pages, with a source URL on every row and unsure values left blank.
 4. **Team:** check each row against the school's 募集要項 and official site, and fix it.
 5. **Team admin:** import the CSV through the admin page and approve it (step 1.12).

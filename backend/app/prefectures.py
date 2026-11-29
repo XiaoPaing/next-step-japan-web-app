@@ -1,0 +1,57 @@
+"""The 47 prefectures of Japan, with the codes stored in schools.prefecture.
+
+The frontend uses the region to group the "Region" filter.
+"""
+
+# (code, name_en, name_ja, region)
+PREFECTURES: list[tuple[str, str, str, str]] = [
+    ("hokkaido", "Hokkaido", "北海道", "hokkaido"),
+    ("aomori", "Aomori", "青森県", "tohoku"),
+    ("iwate", "Iwate", "岩手県", "tohoku"),
+    ("miyagi", "Miyagi", "宮城県", "tohoku"),
+    ("akita", "Akita", "秋田県", "tohoku"),
+    ("yamagata", "Yamagata", "山形県", "tohoku"),
+    ("fukushima", "Fukushima", "福島県", "tohoku"),
+    ("ibaraki", "Ibaraki", "茨城県", "kanto"),
+    ("tochigi", "Tochigi", "栃木県", "kanto"),
+    ("gunma", "Gunma", "群馬県", "kanto"),
+    ("saitama", "Saitama", "埼玉県", "kanto"),
+    ("chiba", "Chiba", "千葉県", "kanto"),
+    ("tokyo", "Tokyo", "東京都", "kanto"),
+    ("kanagawa", "Kanagawa", "神奈川県", "kanto"),
+    ("niigata", "Niigata", "新潟県", "chubu"),
+    ("toyama", "Toyama", "富山県", "chubu"),
+    ("ishikawa", "Ishikawa", "石川県", "chubu"),
+    ("fukui", "Fukui", "福井県", "chubu"),
+    ("yamanashi", "Yamanashi", "山梨県", "chubu"),
+    ("nagano", "Nagano", "長野県", "chubu"),
+    ("gifu", "Gifu", "岐阜県", "chubu"),
+    ("shizuoka", "Shizuoka", "静岡県", "chubu"),
+    ("aichi", "Aichi", "愛知県", "chubu"),
+    ("mie", "Mie", "三重県", "kansai"),
+    ("shiga", "Shiga", "滋賀県", "kansai"),
+    ("kyoto", "Kyoto", "京都府", "kansai"),
+    ("osaka", "Osaka", "大阪府", "kansai"),
+    ("hyogo", "Hyogo", "兵庫県", "kansai"),
+    ("nara", "Nara", "奈良県", "kansai"),
+    ("wakayama", "Wakayama", "和歌山県", "kansai"),
+    ("tottori", "Tottori", "鳥取県", "chugoku"),
+    ("shimane", "Shimane", "島根県", "chugoku"),
+    ("okayama", "Okayama", "岡山県", "chugoku"),
+    ("hiroshima", "Hiroshima", "広島県", "chugoku"),
+    ("yamaguchi", "Yamaguchi", "山口県", "chugoku"),
+    ("tokushima", "Tokushima", "徳島県", "shikoku"),
+    ("kagawa", "Kagawa", "香川県", "shikoku"),
+    ("ehime", "Ehime", "愛媛県", "shikoku"),
+    ("kochi", "Kochi", "高知県", "shikoku"),
+    ("fukuoka", "Fukuoka", "福岡県", "kyushu"),
+    ("saga", "Saga", "佐賀県", "kyushu"),
+    ("nagasaki", "Nagasaki", "長崎県", "kyushu"),
+    ("kumamoto", "Kumamoto", "熊本県", "kyushu"),
+    ("oita", "Oita", "大分県", "kyushu"),
+    ("miyazaki", "Miyazaki", "宮崎県", "kyushu"),
+    ("kagoshima", "Kagoshima", "鹿児島県", "kyushu"),
+    ("okinawa", "Okinawa", "沖縄県", "kyushu"),
+]
+
+PREFECTURE_CODES = frozenset(code for code, *_ in PREFECTURES)

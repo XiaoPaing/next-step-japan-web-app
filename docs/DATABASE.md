@@ -54,15 +54,17 @@ erDiagram
 
 | Table | Purpose | Key columns |
 |---|---|---|
-| `schools` | All school types in one table | type (`university`/`junior_college`/`vocational`/`college`), name_ja/en, ownership, prefecture, city_ja/en, website, intl_student_page, description_ja/en, has_english_program, has_dormitory, emblem_url, photo_url |
+| `schools` | All school types in one table | **slug** (unique code, e.g. `minato-intl`), type (`university`/`junior_college`/`vocational`/`college`), name_ja/en, ownership, prefecture, city_ja/en, website, intl_student_page, description_ja/en, has_english_program, has_dormitory, emblem_url, photo_url |
 | `campuses` **(added)** | The UI shows campuses on the school page and per major | school_id, name_ja/en, prefecture, city, address_ja |
-| `majors` | Detail page source | school_id, campus_id, faculty_ja/en, name_ja/en, field (`it`, `business`, ...), degree, capacity, intl_quota, tuition_yearly, entrance_fee |
+| `majors` | Detail page source | school_id, campus_id, **code** (unique within the school), faculty_ja/en, name_ja/en, field (`it`, `business`, ...), degree, capacity, intl_quota, tuition_yearly, entrance_fee |
 | `admissions` **(changed)** | One admission route of a major for one year | major_id, year, name_ja/en, exam_types `["eju","documents","interview"]`, eju_required, eju_subjects, jlpt_min_level, application_start/end, exam_date, result_date, details_json |
-| `scholarships` | Scholarship list and detail | name_ja/en, provider_ja/en, provider_type **(added)**, amount_type, amount, reduction_rate, period, language_school_ok / apply_before_entry / can_combine **(added)**, jlpt_min_level, tags, eligibility_json, application_start/end, url |
+| `scholarships` | Scholarship list and detail | **slug**, name_ja/en, provider_ja/en, provider_type **(added)**, amount_type, amount, reduction_rate, period, language_school_ok / apply_before_entry / can_combine **(added)**, jlpt_min_level, tags, eligibility_json, application_start/end, url |
 | `scholarship_schools` | Which schools a scholarship is for | scholarship_id, school_id |
 | `open_campus_events` | Calendar and reminders | school_id, campus_id, title_ja/en, start_at, end_at, place, is_online, for_international, reservation_url |
 
 **Why `admissions` changed:** the HLD has one row per exam type. In real 募集要項, one admission route (e.g. 私費外国人留学生入試) combines several parts (EJU + documents + interview) with one set of dates. One row per route with a list of exam types matches the design's major page and compare table.
+
+**Codes (`slug`, `code`):** short, fixed codes used in CSV files to link rows (e.g. a major row says which school it belongs to), because database ids are not known in advance. Added in migration 2.
 
 **Search:** the name columns of schools, majors and scholarships have fuzzy-search indexes (PostgreSQL `pg_trgm`), so "Wasada" still finds Waseda.
 

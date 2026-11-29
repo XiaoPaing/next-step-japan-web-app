@@ -51,6 +51,9 @@ class School(PublicDataMixin, TimestampMixin, db.Model):
     __tablename__ = "schools"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # Short unique code, e.g. "waseda". CSV files use it to link majors and events
+    # to their school, because database ids are not known in advance.
+    slug: Mapped[str] = mapped_column(sa.String(60), unique=True, nullable=False)
     type: Mapped[SchoolType] = mapped_column(enum_column(SchoolType), nullable=False, index=True)
     name_ja: Mapped[str] = mapped_column(sa.String(200), nullable=False)
     name_en: Mapped[str | None] = mapped_column(sa.String(200))
@@ -123,6 +126,8 @@ class Major(PublicDataMixin, TimestampMixin, db.Model):
         sa.ForeignKey("schools.id", ondelete="CASCADE"), nullable=False, index=True
     )
     campus_id: Mapped[int | None] = mapped_column(sa.ForeignKey("campuses.id", ondelete="SET NULL"))
+    # Short code, unique inside its school, e.g. "pse". CSV admissions rows use it.
+    code: Mapped[str] = mapped_column(sa.String(60), nullable=False)
     faculty_ja: Mapped[str | None] = mapped_column(sa.String(200))
     faculty_en: Mapped[str | None] = mapped_column(sa.String(200))
     name_ja: Mapped[str] = mapped_column(sa.String(200), nullable=False)
@@ -146,6 +151,7 @@ class Major(PublicDataMixin, TimestampMixin, db.Model):
     )
 
     __table_args__ = (
+        sa.UniqueConstraint("school_id", "code"),
         trigram_index("majors", "name_ja"),
         trigram_index("majors", "name_en"),
         sa.CheckConstraint("tuition_yearly >= 0", name="tuition_not_negative"),
@@ -215,6 +221,8 @@ class Scholarship(PublicDataMixin, TimestampMixin, db.Model):
     __tablename__ = "scholarships"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # Short unique code, e.g. "jasso-honors". Used by CSV files.
+    slug: Mapped[str] = mapped_column(sa.String(60), unique=True, nullable=False)
     name_ja: Mapped[str] = mapped_column(sa.String(200), nullable=False)
     name_en: Mapped[str | None] = mapped_column(sa.String(200))
     provider_ja: Mapped[str] = mapped_column(sa.String(200), nullable=False)
