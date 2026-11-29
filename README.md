@@ -1,8 +1,20 @@
 # NxtStep
 
+[![CI](https://github.com/XiaoPaing/next-step-japan-web-app/actions/workflows/ci.yml/badge.svg)](https://github.com/XiaoPaing/next-step-japan-web-app/actions/workflows/ci.yml)
+
 A bilingual (English / 日本語) web app that helps international students in Japan find, compare and track universities, 専門学校, 短期大学 and scholarships, and study Japanese for JLPT N3–N1.
 
 Group 6 (6班) graduation project · final presentation end of January 2027.
+
+## Getting started
+
+**New team member? Follow [docs/SETUP.md](docs/SETUP.md).** One script installs everything:
+
+```bash
+py scripts/setup.py          # Windows   (Mac: python3 scripts/setup.py)
+```
+
+The sections below are the details, for reference.
 
 ## Project folders
 
@@ -16,7 +28,9 @@ NxtStep/
 
 | Document | What it is |
 |---|---|
-| [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Phases, steps and decisions. Start here. |
+| [docs/SETUP.md](docs/SETUP.md) | Set up your PC and run the app. Start here. |
+| [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Phases, steps and decisions |
+| [docs/DATABASE.md](docs/DATABASE.md) | Database tables explained, with a diagram |
 | `docs/NxtStep – High-Level Design (HLD).pdf` | What the app does and how it is built |
 | `docs/NxtStep Front-end Design-selection.pdf` | Screen designs |
 
@@ -37,7 +51,7 @@ No Docker needed. Install these once:
 | pnpm | 9 or newer | `pnpm --version` | run `corepack enable` (comes with Node) or `npm install -g pnpm` |
 | Python | 3.12 or newer | `py --version` (Windows) / `python3 --version` (Mac) | python.org (on Windows tick **"Add python.exe to PATH"**) |
 
-Recommended VS Code extensions: Python, ESLint, Tailwind CSS IntelliSense, EditorConfig.
+Recommended VS Code extensions: VS Code suggests them when you open the folder (listed in `.vscode/extensions.json`).
 
 ## Running the app
 

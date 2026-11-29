@@ -1,0 +1,107 @@
+# Continuous integration: GitHub runs this on every push and pull request.
+# Green ✅ = all checks passed. Red ❌ = click it to see which check failed.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# A newer push to the same branch cancels the older, still-running check.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (Flask)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    # A temporary PostgreSQL 16 just for this run (same version as Neon).
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nxtstep
+          POSTGRES_PASSWORD: nxtstep
+          POSTGRES_DB: nxtstep
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U nxtstep"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Migrations and seed use the normal database; pytest switches to the test one itself.
+      APP_ENV: development
+      DATABASE_URL: postgresql://nxtstep:nxtstep@localhost:5432/nxtstep
+      TEST_DATABASE_URL: postgresql://nxtstep:nxtstep@localhost:5432/nxtstep_test
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Install libraries
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Migrations build the database, and match the models
+        run: |
+          flask db upgrade
+          flask db check
+
+      - name: Seed sample data
+        run: flask seed
+
+      - name: Create the test database
+        run: psql "$DATABASE_URL" -c "CREATE DATABASE nxtstep_test"
+
+      - name: Tests (pytest)
+        run: pytest
+
+  frontend:
+    name: Frontend (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install libraries
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint (eslint)
+        run: pnpm lint
+
+      - name: Type check (TypeScript)
+        run: pnpm typecheck
+
+      - name: Tests (Vitest)
+        run: pnpm test
+
+      - name: Production build
+        run: pnpm build
