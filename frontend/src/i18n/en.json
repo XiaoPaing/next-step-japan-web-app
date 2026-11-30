@@ -177,5 +177,91 @@
     "text": "Please confirm your email address. We sent a link to {{email}}.",
     "resend": "Send again",
     "sent": "Sent! Check your inbox."
+  },
+  "common": {
+    "jaOnly": "JA only",
+    "noData": "No data",
+    "lastChecked": "Last checked",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "close": "Close",
+    "previous": "Prev",
+    "next": "Next",
+    "pagination": "Pages",
+    "pageN": "Page {{page}}"
+  },
+  "schoolType": {
+    "university": "University",
+    "junior_college": "Junior college (短期大学)",
+    "vocational": "Vocational (専門学校)",
+    "college": "College"
+  },
+  "ownership": {
+    "national": "National",
+    "public": "Public",
+    "private": "Private"
+  },
+  "field": {
+    "it": "IT",
+    "business": "Business",
+    "design": "Design",
+    "japanese": "Japanese",
+    "engineering": "Engineering",
+    "law": "Law",
+    "economics": "Economics",
+    "humanities": "Humanities",
+    "science": "Science",
+    "health": "Health",
+    "tourism": "Tourism",
+    "other": "Other"
+  },
+  "region": {
+    "hokkaido": "Hokkaido",
+    "tohoku": "Tohoku",
+    "kanto": "Kanto",
+    "chubu": "Chubu",
+    "kansai": "Kansai",
+    "chugoku": "Chugoku",
+    "shikoku": "Shikoku",
+    "kyushu": "Kyushu & Okinawa"
+  },
+  "schools": {
+    "searchPlaceholder": "School or major name (EN / 日本語)",
+    "searchLabel": "Search schools",
+    "filters": "Filters",
+    "reset": "Reset",
+    "schoolType": "School type",
+    "region": "Region",
+    "anywhere": "Anywhere in Japan",
+    "allOfRegion": "All of {{region}}",
+    "field": "Field",
+    "moreFields": "More fields",
+    "fewerFields": "Fewer fields",
+    "jlpt": "Your JLPT level",
+    "jlptHint": "Shows majors that accept your level.",
+    "tuitionMax": "Max tuition / year",
+    "any": "Any",
+    "noEjuOnly": "No EJU required",
+    "sortBy": "Sort by",
+    "sort": {
+      "deadline": "Deadline (soonest)",
+      "tuition": "Tuition (lowest)",
+      "name": "Name (A–Z)"
+    },
+    "count_one": "{{count}} school matches",
+    "count_other": "{{count}} schools match",
+    "showResults_one": "Show {{count}} school",
+    "showResults_other": "Show {{count}} schools",
+    "noResults": "No schools match these filters.",
+    "noResultsHint": "Try removing a filter or searching for another name.",
+    "clearFilters": "Clear all filters",
+    "tags": "Tags",
+    "ejuRequired": "EJU required",
+    "noEju": "No EJU",
+    "englishProgram": "English program",
+    "openCampusSoon": "Open campus soon",
+    "tuition": "Tuition",
+    "perYear": "{{amount}}/yr",
+    "deadline": "Deadline"
   }
 }

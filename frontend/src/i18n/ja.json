@@ -177,5 +177,91 @@
     "text": "メールアドレスを確認してください。{{email}} にリンクを送りました。",
     "resend": "再送する",
     "sent": "送りました！受信トレイをご確認ください。"
+  },
+  "common": {
+    "jaOnly": "日本語のみ",
+    "noData": "データなし",
+    "lastChecked": "最終確認",
+    "loading": "読み込み中…",
+    "retry": "もう一度試す",
+    "close": "閉じる",
+    "previous": "前へ",
+    "next": "次へ",
+    "pagination": "ページ",
+    "pageN": "{{page}}ページ"
+  },
+  "schoolType": {
+    "university": "大学",
+    "junior_college": "短期大学",
+    "vocational": "専門学校",
+    "college": "カレッジ"
+  },
+  "ownership": {
+    "national": "国立",
+    "public": "公立",
+    "private": "私立"
+  },
+  "field": {
+    "it": "IT",
+    "business": "ビジネス",
+    "design": "デザイン",
+    "japanese": "日本語",
+    "engineering": "工学",
+    "law": "法学",
+    "economics": "経済",
+    "humanities": "人文",
+    "science": "理学",
+    "health": "医療・福祉",
+    "tourism": "観光",
+    "other": "その他"
+  },
+  "region": {
+    "hokkaido": "北海道",
+    "tohoku": "東北",
+    "kanto": "関東",
+    "chubu": "中部",
+    "kansai": "関西",
+    "chugoku": "中国",
+    "shikoku": "四国",
+    "kyushu": "九州・沖縄"
+  },
+  "schools": {
+    "searchPlaceholder": "学校名・学科名（日本語 / EN）",
+    "searchLabel": "学校を検索",
+    "filters": "絞り込み",
+    "reset": "リセット",
+    "schoolType": "学校の種類",
+    "region": "地域",
+    "anywhere": "全国",
+    "allOfRegion": "{{region}}すべて",
+    "field": "分野",
+    "moreFields": "ほかの分野",
+    "fewerFields": "閉じる",
+    "jlpt": "あなたのJLPTレベル",
+    "jlptHint": "あなたのレベルで出願できる学科を表示します。",
+    "tuitionMax": "年間学費の上限",
+    "any": "上限なし",
+    "noEjuOnly": "EJU不要のみ",
+    "sortBy": "並び替え",
+    "sort": {
+      "deadline": "締め切りが近い順",
+      "tuition": "学費が安い順",
+      "name": "名前順"
+    },
+    "count_one": "{{count}}校が見つかりました",
+    "count_other": "{{count}}校が見つかりました",
+    "showResults_one": "{{count}}校を表示",
+    "showResults_other": "{{count}}校を表示",
+    "noResults": "条件に合う学校がありません。",
+    "noResultsHint": "条件を減らすか、別の名前で検索してください。",
+    "clearFilters": "条件をすべてクリア",
+    "tags": "タグ",
+    "ejuRequired": "EJU必須",
+    "noEju": "EJU不要",
+    "englishProgram": "英語プログラム",
+    "openCampusSoon": "オープンキャンパス間近",
+    "tuition": "学費",
+    "perYear": "{{amount}}/年",
+    "deadline": "締め切り"
   }
 }

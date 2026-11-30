@@ -42,7 +42,12 @@ describe('Header', () => {
     expect((await screen.findAllByRole('link', { name: 'ログイン' }))[0]).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('ja')
     expect(localStorage.getItem('nxtstep.lang')).toBe('ja')
-    expect(screen.getByRole('button', { name: '日本語' })).toHaveAttribute('aria-pressed', 'true')
+    // (On /schools the "Japanese" field chip is also called 日本語, so look inside the switch.)
+    const languageSwitch = screen.getByRole('group', { name: '言語' })
+    expect(within(languageSwitch).getByRole('button', { name: '日本語' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
   })
 
   it('opens and closes the phone menu', async () => {

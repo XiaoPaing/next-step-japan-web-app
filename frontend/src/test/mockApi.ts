@@ -5,6 +5,8 @@
  *     ...
  *     expect(api.calls('POST /auth/login')[0].body).toEqual({ email: ..., password: ... })
  *
+ * A route key may include a query ("GET /schools?page=2"); if no exact match is
+ * found, the key without the query ("GET /schools") is used.
  * By default nobody is signed in (POST /auth/refresh answers 401).
  */
 import { vi } from 'vitest'
@@ -16,7 +18,10 @@ type Route = Answer | ((call: Call) => Answer)
 
 export interface Call {
   method: string
+  /** Path with query, e.g. "/schools?field=it" */
   path: string
+  /** Just the query, e.g. query.getAll("field") */
+  query: URLSearchParams
   body: unknown
   headers: Record<string, string>
 }
@@ -33,14 +38,16 @@ export function mockApi(routes: Record<string, Route> = {}) {
 
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init = {}) => {
     const url = new URL(String(input), 'http://localhost')
+    const pathOnly = url.pathname.replace(/^\/api\/v1/, '')
     const call: Call = {
       method: init.method ?? 'GET',
-      path: url.pathname.replace(/^\/api\/v1/, '') + url.search,
+      path: pathOnly + url.search,
+      query: url.searchParams,
       body: init.body ? JSON.parse(String(init.body)) : undefined,
       headers: (init.headers as Record<string, string>) ?? {},
     }
     calls.push(call)
-    const route = all[`${call.method} ${call.path}`]
+    const route = all[`${call.method} ${call.path}`] ?? all[`${call.method} ${pathOnly}`]
     const [status, body] = !route
       ? [404, { error: { code: 'not_found', message: 'Not found' } }]
       : typeof route === 'function'
@@ -53,8 +60,9 @@ export function mockApi(routes: Record<string, Route> = {}) {
   })
 
   return {
+    /** Calls to "METHOD /path" (any query), or all calls. */
     calls: (key?: string) =>
-      key ? calls.filter((c) => `${c.method} ${c.path}` === key) : calls,
+      key ? calls.filter((c) => `${c.method} ${c.path.split('?')[0]}` === key) : calls,
   }
 }
 

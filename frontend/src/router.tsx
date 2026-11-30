@@ -16,13 +16,14 @@ import { SignUpPage } from '@/pages/auth/SignUpPage'
 import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
+import { SchoolSearchPage } from '@/pages/schools/SchoolSearchPage'
 
 export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'schools', element: <PlaceholderPage page="schools" step="1.4" /> },
+      { path: 'schools', element: <SchoolSearchPage /> },
       { path: 'schools/:schoolId', element: <PlaceholderPage page="schoolDetail" step="1.5" /> },
       { path: 'scholarships', element: <PlaceholderPage page="scholarships" step="1.6" /> },
       {
