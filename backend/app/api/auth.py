@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 from functools import cache
 
 import sqlalchemy as sa
-from flask import after_this_request
+from flask import after_this_request, current_app
 from flask_jwt_extended import (
     get_jwt,
     jwt_required,
@@ -70,7 +70,9 @@ def signed_in_response(user: User) -> dict:
 
     @after_this_request
     def _set_cookie(response):
-        set_refresh_cookies(response, refresh)
+        # The library would keep the cookie for 1 year; match the token instead (7 days).
+        lifetime = current_app.config["JWT_REFRESH_TOKEN_EXPIRES"]
+        set_refresh_cookies(response, refresh, max_age=int(lifetime.total_seconds()))
         return response
 
     return {"access_token": access, "user": user}

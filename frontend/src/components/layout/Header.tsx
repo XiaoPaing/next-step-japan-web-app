@@ -1,17 +1,19 @@
 import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
+
+import { useAuth } from '@/auth/useAuth'
 
 import { LanguageSwitch } from './LanguageSwitch'
 import { Logo } from './Logo'
 import { MAIN_NAV } from './nav'
+import { Avatar, UserMenu } from './UserMenu'
 
 /**
  * Top bar on every public page (design p.1 / p.3).
- * Desktop: logo · menu · language · sign in / sign up.
+ * Desktop: logo · menu · language · sign in / sign up (or the avatar menu when signed in).
  * Phone (under 768 px): logo · language · menu button that opens a panel.
- * The signed-in version (avatar, "My page") comes in step 1.2.
  */
 export function Header() {
   const { t } = useTranslation()
@@ -20,6 +22,8 @@ export function Header() {
   // closed, so it closes by itself after you tap a link.
   const [openedOn, setOpenedOn] = useState<string | null>(null)
   const menuOpen = openedOn === pathname
+  const { status, user, signOut } = useAuth()
+  const navigate = useNavigate()
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
@@ -48,13 +52,19 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-3">
           <LanguageSwitch />
-          <div className="hidden items-center gap-3 md:flex">
-            <Link to="/signin" className="text-sm font-semibold text-ink hover:text-brand-600">
-              {t('auth.signIn')}
-            </Link>
-            <Link to="/signup" className="btn-primary">
-              {t('auth.signUpFree')}
-            </Link>
+          <div className="hidden min-w-40 items-center justify-end gap-3 md:flex">
+            {status === 'signedIn' ? (
+              <UserMenu />
+            ) : status === 'guest' ? (
+              <>
+                <Link to="/signin" className="text-sm font-semibold text-ink hover:text-brand-600">
+                  {t('auth.signIn')}
+                </Link>
+                <Link to="/signup" className="btn-primary">
+                  {t('auth.signUpFree')}
+                </Link>
+              </>
+            ) : null /* still checking the session: show nothing, so nothing flickers */}
           </div>
           <button
             type="button"
@@ -87,14 +97,41 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-line pt-3">
-              <Link to="/signin" className="btn-outline">
-                {t('auth.signIn')}
-              </Link>
-              <Link to="/signup" className="btn-primary">
-                {t('auth.signUpFree')}
-              </Link>
-            </div>
+            {status === 'signedIn' && user ? (
+              <div className="mt-3 border-t border-line pt-3">
+                <div className="flex items-center gap-3 px-3 py-2">
+                  <Avatar name={user.display_name} />
+                  <span className="truncate font-semibold">{user.display_name}</span>
+                </div>
+                <Link to="/me" className="block rounded-lg px-3 py-3 font-medium hover:bg-page">
+                  {t('nav.myPage')}
+                </Link>
+                {user.role === 'admin' && (
+                  <Link to="/admin" className="block rounded-lg px-3 py-3 font-medium hover:bg-page">
+                    {t('nav.admin')}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="block w-full rounded-lg px-3 py-3 text-left font-medium hover:bg-page"
+                  onClick={async () => {
+                    await signOut()
+                    navigate('/')
+                  }}
+                >
+                  {t('auth.signOut')}
+                </button>
+              </div>
+            ) : status === 'guest' ? (
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-line pt-3">
+                <Link to="/signin" className="btn-outline">
+                  {t('auth.signIn')}
+                </Link>
+                <Link to="/signup" className="btn-primary">
+                  {t('auth.signUpFree')}
+                </Link>
+              </div>
+            ) : null}
           </nav>
         </div>
       )}

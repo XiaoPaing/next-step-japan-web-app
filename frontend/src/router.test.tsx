@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { makeUser, signedInAs } from '@/test/mockApi'
 import { renderApp } from '@/test/render'
 
 describe('pages', () => {
@@ -10,7 +11,6 @@ describe('pages', () => {
     ['/open-campus', 'Open campus calendar'],
     ['/japanese', 'Study Japanese, a little every day.'],
     ['/compare', 'Compare'],
-    ['/me', 'My page'],
   ])('%s shows its title', (path, title) => {
     renderApp(path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)
@@ -27,10 +27,34 @@ describe('pages', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Create your free account')
     expect(screen.queryByRole('navigation', { name: 'Main menu' })).not.toBeInTheDocument()
   })
+})
 
-  it('admin area uses its own layout', () => {
-    renderApp('/admin')
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Admin dashboard')
+describe('protected pages', () => {
+  it('My page sends guests to sign in, and back afterwards', async () => {
+    const { router } = renderApp('/me')
+
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/signin')
+    expect(router.state.location.search).toBe('?next=%2Fme')
+  })
+
+  it('My page works when signed in', async () => {
+    renderApp('/me', { api: signedInAs(makeUser()) })
+
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('My page')
+  })
+
+  it('admin area refuses students', async () => {
+    renderApp('/admin', { api: signedInAs(makeUser({ role: 'student' })) })
+
+    expect(await screen.findByRole('heading', { name: 'Admins only' })).toBeInTheDocument()
+    expect(screen.queryByText('Only admins can see this area.')).not.toBeInTheDocument()
+  })
+
+  it('admin area opens for admins, with its own layout', async () => {
+    renderApp('/admin', { api: signedInAs(makeUser({ role: 'admin' })) })
+
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('Admin dashboard')
     expect(screen.getByText('Only admins can see this area.')).toBeInTheDocument()
   })
 })

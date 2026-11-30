@@ -5,14 +5,17 @@ import { describe, expect, it } from 'vitest'
 import { renderApp } from '@/test/render'
 
 describe('Header', () => {
-  it('shows the main menu and sign-in links', () => {
+  it('shows the main menu and sign-in links', async () => {
     renderApp('/')
     const nav = screen.getAllByRole('navigation', { name: 'Main menu' })[0]
 
     for (const label of ['Schools', 'Scholarships', 'Open campus', 'Japanese']) {
       expect(within(nav).getByRole('link', { name: label })).toBeInTheDocument()
     }
-    expect(screen.getAllByRole('link', { name: 'Sign in' })[0]).toHaveAttribute('href', '/signin')
+    expect((await screen.findAllByRole('link', { name: 'Sign in' }))[0]).toHaveAttribute(
+      'href',
+      '/signin',
+    )
     expect(screen.getAllByRole('link', { name: 'Sign up free' })[0]).toHaveAttribute(
       'href',
       '/signup',
@@ -36,7 +39,7 @@ describe('Header', () => {
     await user.click(screen.getByRole('button', { name: '日本語' }))
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('学校をさがす')
-    expect(screen.getAllByRole('link', { name: 'ログイン' })[0]).toBeInTheDocument()
+    expect((await screen.findAllByRole('link', { name: 'ログイン' }))[0]).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('ja')
     expect(localStorage.getItem('nxtstep.lang')).toBe('ja')
     expect(screen.getByRole('button', { name: '日本語' })).toHaveAttribute('aria-pressed', 'true')

@@ -6,11 +6,25 @@
     "openCampus": "Open campus",
     "japanese": "Japanese",
     "myPage": "My page",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "admin": "Admin dashboard"
   },
   "auth": {
     "signIn": "Sign in",
-    "signUpFree": "Sign up free"
+    "signUpFree": "Sign up free",
+    "signUp": "Sign up",
+    "tabs": "Sign in or sign up",
+    "signOut": "Sign out",
+    "createAccount": "Create account",
+    "forgotPassword": "Forgot password?",
+    "sendResetLink": "Send reset link",
+    "resetSent": "If an account exists for this email, we sent a link to reset your password. Check your inbox (and spam folder).",
+    "backToSignIn": "Back to sign in",
+    "passwordChanged": "Your password has been changed. Please sign in with your new password.",
+    "requestNewLink": "Get a new link",
+    "setNewPassword": "Set new password",
+    "verifying": "Confirming your email address…",
+    "emailConfirmed": "Your email address is confirmed. Thank you!"
   },
   "lang": {
     "label": "Language",
@@ -79,6 +93,18 @@
     "admin": {
       "title": "Admin dashboard",
       "subtitle": "Data, review queue, imports and moderation."
+    },
+    "forgotPassword": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email and we’ll send you a link to choose a new one."
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "subtitle": "You’ll be signed out on all your devices."
+    },
+    "verifyEmail": {
+      "title": "Confirm your email",
+      "subtitle": "One last step to finish your account."
     }
   },
   "placeholder": {
@@ -110,5 +136,46 @@
     "remind": "Email reminders before deadlines",
     "words": "Keep the Japanese words you learn",
     "continueAsGuest": "Continue as guest: study Japanese and browse schools"
+  },
+  "form": {
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display name",
+    "displayNamePlaceholder": "e.g. Hset",
+    "passwordPlaceholder": "At least 8 characters",
+    "preferredLanguage": "Preferred language",
+    "newPassword": "New password",
+    "confirmPassword": "New password again",
+    "required": "Please fill this in.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordTooShort": "Use at least 8 characters.",
+    "passwordsDontMatch": "The two passwords are different.",
+    "mustAgree": "Please agree to the privacy policy.",
+    "working": "Please wait…",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "agree": "I agree to the <link>privacy policy</link>."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network_error": "Can’t reach the server. Check your connection and try again.",
+    "invalid_credentials": "Email or password is wrong.",
+    "email_taken": "An account with this email already exists. Try signing in.",
+    "account_disabled": "This account has been disabled.",
+    "rate_limited": "Too many tries. Please wait a minute and try again.",
+    "link_expired": "This link has expired. Please ask for a new one.",
+    "link_invalid": "This link is not valid. Please check you copied the whole link.",
+    "link_used": "This link was already used. Please ask for a new one.",
+    "csrf_failed": "Security check failed. Please sign in again.",
+    "validation_error": "Some fields are not filled in correctly."
+  },
+  "forbidden": {
+    "title": "Admins only",
+    "text": "You need an admin account to see this page."
+  },
+  "verifyBanner": {
+    "text": "Please confirm your email address. We sent a link to {{email}}.",
+    "resend": "Send again",
+    "sent": "Sent! Check your inbox."
   }
 }

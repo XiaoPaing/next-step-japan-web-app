@@ -4,12 +4,14 @@
  *     const health = await api.get<Health>('/health')
  *
  * - Adds the base path /api/v1 (and VITE_API_URL in production).
- * - Sends cookies (needed for sign-in from step 1.1).
+ * - Sends cookies, and the access token when someone is signed in.
+ * - If the access token has expired, gets a new one and retries once, so the
+ *   user never notices the 15-minute token lifetime.
  * - Turns the API's error shape {error: {code, message, details}} into an ApiError,
  *   so every screen can handle errors the same way.
  */
 
-const API_BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`
+export const API_BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/v1`
 
 export class ApiError extends Error {
   readonly status: number
@@ -25,20 +27,41 @@ export class ApiError extends Error {
   }
 }
 
-type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
+// ---------- Access token (kept in memory only, never in localStorage) ----------
 
-interface RequestOptions {
-  body?: unknown
-  signal?: AbortSignal
+let accessToken: string | null = null
+let renewToken: (() => Promise<string | null>) | null = null
+
+export function setAccessToken(token: string | null) {
+  accessToken = token
 }
 
-async function request<T>(method: Method, path: string, options: RequestOptions = {}): Promise<T> {
-  let response: Response
+/** The auth code registers how to get a new access token when it expires. */
+export function setTokenRenewer(fn: (() => Promise<string | null>) | null) {
+  renewToken = fn
+}
+
+// ---------- Requests ----------
+
+type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE'
+
+export interface RequestOptions {
+  body?: unknown
+  signal?: AbortSignal
+  headers?: Record<string, string>
+  /** Internal: don't try to renew the token (used by the renewal call itself). */
+  noRenew?: boolean
+}
+
+async function send(method: Method, path: string, options: RequestOptions): Promise<Response> {
+  const headers: Record<string, string> = { ...options.headers }
+  if (options.body !== undefined) headers['Content-Type'] = 'application/json'
+  if (accessToken) headers.Authorization = `Bearer ${accessToken}`
   try {
-    response = await fetch(`${API_BASE}${path}`, {
+    return await fetch(`${API_BASE}${path}`, {
       method,
       credentials: 'include',
-      headers: options.body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       signal: options.signal,
     })
@@ -46,21 +69,41 @@ async function request<T>(method: Method, path: string, options: RequestOptions 
     if (err instanceof DOMException && err.name === 'AbortError') throw err
     throw new ApiError(0, 'network_error', 'Could not reach the server.')
   }
+}
+
+async function toError(response: Response): Promise<ApiError> {
+  const data: unknown = await response.json().catch(() => null)
+  const error = (data as { error?: { code?: string; message?: string; details?: unknown } })?.error
+  return new ApiError(
+    response.status,
+    error?.code ?? 'http_error',
+    error?.message ?? `Request failed (${response.status}).`,
+    error?.details,
+  )
+}
+
+export async function request<T>(
+  method: Method,
+  path: string,
+  options: RequestOptions = {},
+): Promise<T> {
+  let response = await send(method, path, options)
+
+  if (!response.ok) {
+    let error = await toError(response)
+    // Access token expired: get a new one and try once more.
+    if (error.code === 'token_expired' && !options.noRenew && renewToken) {
+      const fresh = await renewToken()
+      if (fresh) {
+        response = await send(method, path, options)
+        if (!response.ok) error = await toError(response)
+      }
+    }
+    if (!response.ok) throw error
+  }
 
   if (response.status === 204) return undefined as T
-
-  const data: unknown = await response.json().catch(() => null)
-  if (!response.ok) {
-    const error = (data as { error?: { code?: string; message?: string; details?: unknown } })
-      ?.error
-    throw new ApiError(
-      response.status,
-      error?.code ?? 'http_error',
-      error?.message ?? `Request failed (${response.status}).`,
-      error?.details,
-    )
-  }
-  return data as T
+  return (await response.json().catch(() => undefined)) as T
 }
 
 export const api = {

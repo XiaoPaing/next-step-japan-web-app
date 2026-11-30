@@ -6,11 +6,25 @@
     "openCampus": "オープンキャンパス",
     "japanese": "日本語",
     "myPage": "マイページ",
-    "privacy": "プライバシーポリシー"
+    "privacy": "プライバシーポリシー",
+    "admin": "管理ダッシュボード"
   },
   "auth": {
     "signIn": "ログイン",
-    "signUpFree": "無料で登録"
+    "signUpFree": "無料で登録",
+    "signUp": "新規登録",
+    "tabs": "ログインまたは新規登録",
+    "signOut": "ログアウト",
+    "createAccount": "アカウントを作成",
+    "forgotPassword": "パスワードを忘れた方",
+    "sendResetLink": "再設定リンクを送る",
+    "resetSent": "このメールアドレスのアカウントがある場合、パスワード再設定のリンクを送りました。受信トレイ（迷惑メールフォルダも）をご確認ください。",
+    "backToSignIn": "ログインに戻る",
+    "passwordChanged": "パスワードを変更しました。新しいパスワードでログインしてください。",
+    "requestNewLink": "新しいリンクを受け取る",
+    "setNewPassword": "新しいパスワードを設定",
+    "verifying": "メールアドレスを確認しています…",
+    "emailConfirmed": "メールアドレスの確認が完了しました。ありがとうございます！"
   },
   "lang": {
     "label": "言語",
@@ -79,6 +93,18 @@
     "admin": {
       "title": "管理ダッシュボード",
       "subtitle": "データ・レビュー・インポート・モデレーション。"
+    },
+    "forgotPassword": {
+      "title": "パスワードをお忘れですか？",
+      "subtitle": "メールアドレスを入力すると、新しいパスワードを設定するリンクを送ります。"
+    },
+    "resetPassword": {
+      "title": "新しいパスワードを設定",
+      "subtitle": "すべての端末でログアウトされます。"
+    },
+    "verifyEmail": {
+      "title": "メールアドレスの確認",
+      "subtitle": "アカウント作成の最後のステップです。"
     }
   },
   "placeholder": {
@@ -110,5 +136,46 @@
     "remind": "締め切り前にメールでお知らせ",
     "words": "学んだ日本語の単語を保存",
     "continueAsGuest": "ゲストとして続ける：日本語学習と学校さがし"
+  },
+  "form": {
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "displayName": "表示名",
+    "displayNamePlaceholder": "例：Hset",
+    "passwordPlaceholder": "8文字以上",
+    "preferredLanguage": "使用言語",
+    "newPassword": "新しいパスワード",
+    "confirmPassword": "新しいパスワード（確認）",
+    "required": "入力してください。",
+    "emailInvalid": "正しいメールアドレスを入力してください。",
+    "passwordTooShort": "8文字以上にしてください。",
+    "passwordsDontMatch": "2つのパスワードが一致しません。",
+    "mustAgree": "プライバシーポリシーに同意してください。",
+    "working": "お待ちください…",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "agree": "<link>プライバシーポリシー</link>に同意します。"
+  },
+  "errors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "network_error": "サーバーに接続できません。通信環境を確認して、もう一度お試しください。",
+    "invalid_credentials": "メールアドレスまたはパスワードが違います。",
+    "email_taken": "このメールアドレスはすでに登録されています。ログインしてください。",
+    "account_disabled": "このアカウントは利用停止されています。",
+    "rate_limited": "試行回数が多すぎます。1分ほど待ってからお試しください。",
+    "link_expired": "リンクの有効期限が切れています。新しいリンクを受け取ってください。",
+    "link_invalid": "リンクが正しくありません。リンク全体をコピーしたか確認してください。",
+    "link_used": "このリンクはすでに使用されています。新しいリンクを受け取ってください。",
+    "csrf_failed": "セキュリティチェックに失敗しました。もう一度ログインしてください。",
+    "validation_error": "正しく入力されていない項目があります。"
+  },
+  "forbidden": {
+    "title": "管理者専用",
+    "text": "このページを見るには管理者アカウントが必要です。"
+  },
+  "verifyBanner": {
+    "text": "メールアドレスを確認してください。{{email}} にリンクを送りました。",
+    "resend": "再送する",
+    "sent": "送りました！受信トレイをご確認ください。"
   }
 }

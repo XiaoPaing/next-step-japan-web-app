@@ -65,6 +65,15 @@ def test_register_creates_account_and_signs_in(client, db, outbox):
     assert len(tokens_in_db(db, user.id)) == 1
 
 
+def test_refresh_cookie_lasts_7_days_like_the_token(client, db):
+    register(client)
+
+    for name, path in [("refresh_token_cookie", REFRESH_PATH), ("csrf_refresh_token", "/")]:
+        cookie = client.get_cookie(name, path=path)
+        days_left = (cookie.expires - datetime.now(UTC)).total_seconds() / 86400
+        assert 6.9 < days_left <= 7, name
+
+
 def test_register_sends_verification_email(client, db, outbox):
     register(client, preferred_lang="ja")
 
