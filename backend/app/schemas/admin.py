@@ -326,9 +326,40 @@ class ProposalRow(Schema):
     status = fields.String()
     created_by_name = fields.String(allow_none=True)
     created_at = fields.DateTime()
+    current_value = fields.Raw(allow_none=True, metadata={"description": "Live value now"})
+    reviewed_at = fields.DateTime(allow_none=True)
 
 
 class SummarySchema(Schema):
     pending_proposals = fields.Integer()
     draft_schools = fields.Integer()
     draft_scholarships = fields.Integer()
+
+
+class ProposalListArgs(Schema):
+    status = fields.String(
+        load_default="pending", validate=validate.OneOf(["pending", "approved", "rejected"])
+    )
+
+
+class ApproveSchema(Schema):
+    new_value = fields.Raw(
+        allow_none=True,
+        metadata={"description": "Optional: a corrected value to approve instead"},
+    )
+
+
+class BulkIdsSchema(Schema):
+    ids = fields.List(fields.Integer(), required=True, validate=validate.Length(min=1, max=500))
+
+
+class PublishSchema(Schema):
+    include_children = fields.Boolean(
+        load_default=False,
+        metadata={"description": "Schools: also draft majors, routes, events. Majors: routes."},
+    )
+
+
+class PublishResultSchema(Schema):
+    change_set_id = fields.String(allow_none=True)
+    proposals = fields.Integer()

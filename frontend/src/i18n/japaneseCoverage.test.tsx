@@ -161,6 +161,27 @@ describe('every page in Japanese has no English left', () => {
     expect(englishWords()).toEqual([])
   })
 
+  it('admin: review changes', async () => {
+    await renderApp('/admin/review', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })),
+        'GET /admin/summary': [200, { pending_proposals: 2, draft_schools: 0, draft_scholarships: 0 }],
+        'GET /admin/schools': [200, { items: [], total: 0, page: 1, per_page: 100 }],
+        'GET /admin/proposals': [200, {
+          items: [
+            { id: 1, change_set_id: 's', target_table: 'majors', target_id: 10, target_label: '港国際大学 · 情報科学科', field: 'tuition_yearly', old_value: 1380000, new_value: 1400000, current_value: 1350000, source: 'admin_edit', status: 'pending', created_by_name: 'さくら', created_at: '2026-11-30T00:00:00Z', reviewed_at: null },
+            { id: 2, change_set_id: 's', target_table: 'majors', target_id: 10, target_label: '港国際大学 · 情報科学科', field: 'status', old_value: 'draft', new_value: 'published', current_value: 'draft', source: 'admin_edit', status: 'pending', created_by_name: 'さくら', created_at: '2026-11-30T00:00:00Z', reviewed_at: null },
+          ],
+          total: 2, page: 1, per_page: 2,
+        }],
+      },
+    })
+    await screen.findByText(/提案後に変更されています/)
+
+    expect(englishWords()).toEqual([])
+  })
+
   it('admin: edit school (every field label, preview, campuses, majors)', async () => {
     const adminSchool = {
       ...SCHOOL, status: 'published', updated_at: '', pending: { city_ja: '渋谷区' },

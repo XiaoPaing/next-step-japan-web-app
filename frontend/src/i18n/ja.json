@@ -239,6 +239,40 @@
       "photo": "学校ページの上部にぼかして表示",
       "emblem": "正方形の画像",
       "source": "データを確認したページ"
+    },
+    "review": {
+      "intro": "変更内容を承認または却下します。承認した値は公開され、データの最終確認日が今日になります。",
+      "tab": {
+        "pending": "確認待ち",
+        "approved": "承認済み",
+        "rejected": "却下"
+      },
+      "reviewed": "確認日",
+      "rejectAll": "すべて却下",
+      "approveAll_one": "{{count}}件を承認",
+      "approveAll_other": "{{count}}件すべて承認",
+      "changedSince": "提案後に変更されています：現在は {{value}}",
+      "correctedValue": "{{field}}の修正値",
+      "cancel": "キャンセル",
+      "approveEdited": "この値で承認",
+      "edit": "{{field}}を修正して承認",
+      "reject": "{{field}}を却下",
+      "approve": "{{field}}を承認"
+    },
+    "publish": {
+      "publish": "公開する",
+      "publishParts": "下書きの部分を公開",
+      "includeSchoolParts": "下書きの学科・入試方式・イベントも一緒に",
+      "includeRoutes": "下書きの入試方式も一緒に",
+      "hint": "公開は「変更の確認」で承認されてから反映されます。",
+      "sent_one": "{{count}}件を公開の確認に送りました。",
+      "sent_other": "{{count}}件を公開の確認に送りました。",
+      "waiting": "公開の確認待ち",
+      "verify": "今日確認済みにする",
+      "verified": "今日確認済みにしました。",
+      "unpublish": "非公開にする",
+      "unpublished": "学生に非表示にしました。再度公開すると表示されます。",
+      "confirmUnpublish": "学生にすぐ非表示にしますか？"
     }
   },
   "authPanel": {
@@ -568,7 +602,8 @@
     "tags_en": "タグ（英語）",
     "tags_ja": "タグ（日本語）",
     "school_ids": "対象の学校",
-    "url": "公式ページ"
+    "url": "公式ページ",
+    "status": "公開状態"
   },
   "amountType": {
     "monthly": "月額",

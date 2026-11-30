@@ -36,7 +36,18 @@ Campuses have no draft/published status, so campus edits are saved directly
 import sqlalchemy as sa
 from flask_smorest import Blueprint
 
-from app.admin.changes import apply_values, audit, create, pending_counts, pending_values, save
+from app.admin.changes import (
+    MODELS,
+    apply_values,
+    as_json,
+    audit,
+    create,
+    pending_counts,
+    pending_values,
+    save,
+)
+from app.admin.review import approve, reject, request_publish, unpublish, verify
+from app.admin.rules import check_campus, check_record, check_schools_exist, check_unique
 from app.auth import AUTH_DOC, admin_required, current_user
 from app.catalog import like_pattern
 from app.errors import APIError
@@ -56,6 +67,8 @@ from app.pagination import page_response, paged_schema
 from app.schemas.admin import (
     AdmissionAdminOut,
     AdmissionAdminSchema,
+    ApproveSchema,
+    BulkIdsSchema,
     CampusAdminSchema,
     CampusOut,
     EventAdminOut,
@@ -63,7 +76,10 @@ from app.schemas.admin import (
     ListArgs,
     MajorAdminOut,
     MajorAdminSchema,
+    ProposalListArgs,
     ProposalRow,
+    PublishResultSchema,
+    PublishSchema,
     SaveResultSchema,
     ScholarshipAdminOut,
     ScholarshipAdminSchema,
@@ -89,38 +105,8 @@ def get_or_404(model, record_id: int, label: str):
     return obj
 
 
-def field_error(field: str, message: str, code: str = "validation_error", status: int = 422):
-    raise APIError(status, code, message, details={"json": {field: [message]}})
-
-
-def check_unique(model, column: str, value, exclude_id: int | None = None, **scope) -> None:
-    """slug / code must not be used by another record (code: only inside its school)."""
-    query = sa.select(model.id).where(getattr(model, column) == value)
-    for key, scope_value in scope.items():
-        query = query.where(getattr(model, key) == scope_value)
-    if exclude_id is not None:
-        query = query.where(model.id != exclude_id)
-    if db.session.scalar(query) is not None:
-        field_error(column, f"This {column} is already used.", code=f"{column}_taken", status=409)
-
-
-def check_campus(school_id: int, campus_id: int | None) -> None:
-    if campus_id is None:
-        return
-    campus = db.session.get(Campus, campus_id)
-    if campus is None or campus.school_id != school_id:
-        field_error("campus_id", "This campus does not belong to the school.")
-
-
-def check_order(obj, data: dict, start: str, end: str) -> None:
-    """End must not be before start, also when only one of them is being changed."""
-    first = data.get(start, getattr(obj, start))
-    last = data.get(end, getattr(obj, end))
-    if first and last and last < first:
-        field_error(end, f"Must be on or after {start}.")
-
-
 def saved(table: str, obj, data: dict) -> dict:
+    check_record(table, obj, data)  # slug/code unique, campus, date order...
     result = save(table, obj, data, current_user())
     db.session.commit()
     return result
@@ -207,17 +193,29 @@ def _labels(table: str, ids: set[int]) -> dict[int, str]:
     return {}
 
 
+def _current_value(p: ChangeProposal):
+    """The live value now (it may differ from old_value if something changed since)."""
+    obj = db.session.get(MODELS[p.target_table], p.target_id)
+    if obj is None:
+        return None
+    if p.field == "status":
+        return str(obj.status)
+    return as_json(p.target_table, obj).get(p.field)
+
+
 @blp.route("/proposals")
 @blp.doc(**AUTH_DOC)
+@blp.arguments(ProposalListArgs, location="query")
 @blp.response(200, paged_schema(ProposalRow, "ProposalPage"))
 @admin_required
-def list_proposals():
-    """Unreviewed changes, newest first"""
+def list_proposals(args):
+    """Changes: waiting (default), or the last 200 approved / rejected ones"""
     rows = db.session.execute(
         sa.select(ChangeProposal, User.display_name)
         .outerjoin(User, User.id == ChangeProposal.created_by)
-        .where(ChangeProposal.status == ProposalStatus.PENDING)
+        .where(ChangeProposal.status == args["status"])
         .order_by(ChangeProposal.created_at.desc(), ChangeProposal.id)
+        .limit(200)
     ).all()
     by_table: dict[str, set[int]] = {}
     for proposal, _ in rows:
@@ -228,6 +226,7 @@ def list_proposals():
             **{c.key: getattr(p, c.key) for c in sa.inspect(ChangeProposal).column_attrs},
             "target_label": labels[p.target_table].get(p.target_id, f"#{p.target_id}"),
             "created_by_name": author,
+            "current_value": _current_value(p),
         }
         for p, author in rows
     ]
@@ -351,8 +350,6 @@ def get_school(school_id):
 def update_school(data, school_id):
     """Edit a school. Draft: saved now. Published: sent to review."""
     school = get_or_404(School, school_id, "School")
-    if "slug" in data:
-        check_unique(School, "slug", data["slug"], exclude_id=school.id)
     return saved("schools", school, data)
 
 
@@ -454,10 +451,6 @@ def get_major(major_id):
 def update_major(data, major_id):
     """Edit a major"""
     major = get_or_404(Major, major_id, "Major")
-    if "code" in data:
-        check_unique(Major, "code", data["code"], exclude_id=major.id, school_id=major.school_id)
-    if "campus_id" in data:
-        check_campus(major.school_id, data["campus_id"])
     return saved("majors", major, data)
 
 
@@ -498,7 +491,6 @@ def get_admission(admission_id):
 def update_admission(data, admission_id):
     """Edit an admission route"""
     admission = get_or_404(Admission, admission_id, "Admission route")
-    check_order(admission, data, "application_start", "application_end")
     return saved("admissions", admission, data)
 
 
@@ -546,20 +538,10 @@ def get_event(event_id):
 def update_event(data, event_id):
     """Edit an open campus event"""
     event = get_or_404(OpenCampusEvent, event_id, "Event")
-    if "campus_id" in data:
-        check_campus(event.school_id, data["campus_id"])
-    check_order(event, data, "start_at", "end_at")
     return saved("open_campus_events", event, data)
 
 
 # ---------- Scholarships ----------
-
-
-def check_schools_exist(ids: list[int]) -> None:
-    found = set(db.session.scalars(sa.select(School.id).where(School.id.in_(ids))))
-    missing = sorted(set(ids) - found)
-    if missing:
-        field_error("school_ids", f"Unknown school ids: {missing}.")
 
 
 @blp.route("/scholarships")
@@ -633,9 +615,114 @@ def get_scholarship(scholarship_id):
 def update_scholarship(data, scholarship_id):
     """Edit a scholarship"""
     scholarship = get_or_404(Scholarship, scholarship_id, "Scholarship")
-    if "slug" in data:
-        check_unique(Scholarship, "slug", data["slug"], exclude_id=scholarship.id)
-    if "school_ids" in data:
-        check_schools_exist(data["school_ids"])
-    check_order(scholarship, data, "application_start", "application_end")
     return saved("scholarships", scholarship, data)
+
+
+# ---------- Review: approve / reject (HLD flow F7) ----------
+
+
+def _proposals(ids: list[int]) -> list[ChangeProposal]:
+    found = db.session.scalars(
+        sa.select(ChangeProposal).where(ChangeProposal.id.in_(ids)).order_by(ChangeProposal.id)
+    ).all()
+    if len(found) != len(set(ids)):
+        raise APIError(404, "not_found", "Change not found.")
+    return list(found)
+
+
+@blp.route("/proposals/<int:proposal_id>/approve", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.arguments(ApproveSchema)
+@blp.response(204)
+@admin_required
+def approve_one(data, proposal_id):
+    """Approve one change. Send `new_value` to correct the value first."""
+    proposal = _proposals([proposal_id])[0]
+    overrides = {proposal.id: data["new_value"]} if "new_value" in data else {}
+    approve([proposal], current_user(), overrides)
+    db.session.commit()
+
+
+@blp.route("/proposals/<int:proposal_id>/reject", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.response(204)
+@admin_required
+def reject_one(proposal_id):
+    """Reject one change: nothing is written."""
+    reject(_proposals([proposal_id]), current_user())
+    db.session.commit()
+
+
+@blp.route("/proposals/approve", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.arguments(BulkIdsSchema)
+@blp.response(204)
+@admin_required
+def approve_many(data):
+    """Approve several changes together (e.g. one whole save). All or nothing."""
+    approve(_proposals(data["ids"]), current_user(), {})
+    db.session.commit()
+
+
+@blp.route("/proposals/reject", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.arguments(BulkIdsSchema)
+@blp.response(204)
+@admin_required
+def reject_many(data):
+    """Reject several changes together."""
+    reject(_proposals(data["ids"]), current_user())
+    db.session.commit()
+
+
+# ---------- Publish / unpublish / mark as checked ----------
+
+KINDS = {
+    "schools": "schools",
+    "majors": "majors",
+    "admissions": "admissions",
+    "events": "open_campus_events",
+    "scholarships": "scholarships",
+}
+
+
+def _record(kind: str, record_id: int):
+    if kind not in KINDS:
+        raise APIError(404, "not_found", "Not found.")
+    table = KINDS[kind]
+    return table, get_or_404(MODELS[table], record_id, "Record")
+
+
+@blp.route("/<string:kind>/<int:record_id>/publish", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.arguments(PublishSchema)
+@blp.response(200, PublishResultSchema)
+@admin_required
+def publish(data, kind, record_id):
+    """Ask to publish (goes to review). Schools/majors can include their draft parts."""
+    table, obj = _record(kind, record_id)
+    change_set_id, count = request_publish(table, obj, current_user(), data["include_children"])
+    db.session.commit()
+    return {"change_set_id": change_set_id, "proposals": count}
+
+
+@blp.route("/<string:kind>/<int:record_id>/unpublish", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.response(204)
+@admin_required
+def unpublish_record(kind, record_id):
+    """Hide from students right away (status "archived")."""
+    table, obj = _record(kind, record_id)
+    unpublish(table, obj, current_user())
+    db.session.commit()
+
+
+@blp.route("/<string:kind>/<int:record_id>/verify", methods=["POST"])
+@blp.doc(**AUTH_DOC)
+@blp.response(204)
+@admin_required
+def verify_record(kind, record_id):
+    """Mark as checked today ("Last checked"), when the data is still correct."""
+    table, obj = _record(kind, record_id)
+    verify(table, obj, current_user())
+    db.session.commit()

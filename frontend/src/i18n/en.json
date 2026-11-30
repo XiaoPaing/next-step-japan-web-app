@@ -239,6 +239,40 @@
       "photo": "Shown blurred behind the school page header",
       "emblem": "Square image",
       "source": "Where the data was checked"
+    },
+    "review": {
+      "intro": "Approve or reject what was changed. Approved values go live and the record is marked as checked today.",
+      "tab": {
+        "pending": "Waiting",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "reviewed": "reviewed",
+      "rejectAll": "Reject all",
+      "approveAll_one": "Approve {{count}} change",
+      "approveAll_other": "Approve all {{count}}",
+      "changedSince": "Changed since this proposal: now {{value}}",
+      "correctedValue": "Corrected value for {{field}}",
+      "cancel": "Cancel",
+      "approveEdited": "Approve with this value",
+      "edit": "Correct {{field}} before approving",
+      "reject": "Reject {{field}}",
+      "approve": "Approve {{field}}"
+    },
+    "publish": {
+      "publish": "Publish",
+      "publishParts": "Publish draft parts",
+      "includeSchoolParts": "Also its draft majors, admission routes and events",
+      "includeRoutes": "Also its draft admission routes",
+      "hint": "Publishing goes to Review changes first.",
+      "sent_one": "Sent {{count}} record to review for publishing.",
+      "sent_other": "Sent {{count}} records to review for publishing.",
+      "waiting": "Publishing is waiting for review",
+      "verify": "Mark as checked today",
+      "verified": "Marked as checked today.",
+      "unpublish": "Unpublish",
+      "unpublished": "Hidden from students. Publish again to show it.",
+      "confirmUnpublish": "Hide this from students right away?"
     }
   },
   "authPanel": {
@@ -568,7 +602,8 @@
     "tags_en": "Tags (English)",
     "tags_ja": "Tags (Japanese)",
     "school_ids": "For students of these schools",
-    "url": "Official page"
+    "url": "Official page",
+    "status": "Visible to students"
   },
   "amountType": {
     "monthly": "Monthly",

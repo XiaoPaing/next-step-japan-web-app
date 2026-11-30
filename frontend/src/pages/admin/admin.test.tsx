@@ -297,21 +297,3 @@ describe('major, event and scholarship forms', () => {
     expect(screen.getByRole('link', { name: /Minato/ })).toHaveAttribute('href', '/admin/schools/1')
   })
 })
-
-describe('review changes (read-only until step 1.9)', () => {
-  it('lists the waiting changes', async () => {
-    await renderAdmin('/admin/review', {
-      'GET /admin/proposals': [200, { items: [{
-        id: 1, change_set_id: 'abc', target_table: 'majors', target_id: 2, target_label: 'Minato · Computer Science',
-        field: 'tuition_yearly', old_value: 1380000, new_value: 1400000, source: 'admin_edit', status: 'pending',
-        created_by_name: 'Admin Hset', created_at: '2026-11-30T00:00:00Z',
-      }], total: 1, page: 1, per_page: 1 }],
-    })
-
-    const row = (await screen.findByText('Minato · Computer Science')).closest('tr')!
-    expect(row).toHaveTextContent('Tuition / year')
-    expect(row).toHaveTextContent('1380000')
-    expect(row).toHaveTextContent('1400000')
-    expect(row).toHaveTextContent('Admin Hset')
-  })
-})

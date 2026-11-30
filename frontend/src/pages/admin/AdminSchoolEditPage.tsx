@@ -12,7 +12,15 @@ import { errorMessage } from '@/lib/errors'
 import { formatDate, pickText } from '@/lib/format'
 import { SchoolResultCard } from '@/pages/schools/SchoolResultCard'
 
-import { AdminPage, EditorHeader, HowSavingWorks, NoticeBar, PendingChip, StatusChip } from './AdminBits'
+import {
+  AdminPage,
+  EditorHeader,
+  HowSavingWorks,
+  NoticeBar,
+  PendingChip,
+  RecordActions,
+  StatusChip,
+} from './AdminBits'
 import { AdminForm } from './AdminForm'
 import { LoadRecord } from './LoadRecord'
 import { useRecordEditor } from './useRecordEditor'
@@ -56,6 +64,7 @@ function SchoolEditor({ record }: { record: AdminSchool | null }) {
         saving={editor.saving}
         onSave={editor.save}
       />
+      {record && <RecordActions kind="schools" record={record} withChildren />}
       <NoticeBar notice={editor.notice} />
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_340px]">

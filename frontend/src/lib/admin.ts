@@ -128,6 +128,9 @@ export interface ProposalRow {
   status: string
   created_by_name: string | null
   created_at: string
+  /** The live value now (may differ from old_value if it changed since) */
+  current_value: unknown
+  reviewed_at: string | null
 }
 
 /** API path of one record, e.g. ('events', 5) -> "/admin/events/5" */
@@ -158,9 +161,11 @@ export function useAdminList<T>(kind: 'schools' | 'scholarships', query: string)
   })
 }
 
-export function useProposals() {
+export type ProposalStatus = 'pending' | 'approved' | 'rejected'
+
+export function useProposals(status: ProposalStatus = 'pending') {
   return useQuery({
-    queryKey: ['admin', 'proposals'],
-    queryFn: ({ signal }) => api.get<Page<ProposalRow>>('/admin/proposals', signal),
+    queryKey: ['admin', 'proposals', status],
+    queryFn: ({ signal }) => api.get<Page<ProposalRow>>(`/admin/proposals?status=${status}`, signal),
   })
 }

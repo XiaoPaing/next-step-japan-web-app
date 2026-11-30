@@ -7,6 +7,8 @@ import type { FieldDef, FormValue, FormValues, Section } from '@/lib/adminFields
 import type { Meta } from '@/lib/catalog'
 import { pickText } from '@/lib/format'
 
+import { displayValue } from './fieldDisplay'
+
 export interface FormContext {
   meta?: Meta
   campuses?: CampusRow[]
@@ -54,36 +56,16 @@ export function AdminForm({ sections, values, onChange, errors, pending = {}, co
   )
 }
 
-/** "Waiting for review: ¥1,400,000" under a field with an unreviewed change. */
+/** "Waiting for review: 1,400,000" under a field with an unreviewed change. */
 function PendingNote({ field, value, context }: { field: FieldDef; value: unknown; context: FormContext }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
-
-  const label = (code: string) => (field.optionLabel ? t(`${field.optionLabel}.${code}`) : code)
-  let text: string
-  if (value === null || value === '' || (Array.isArray(value) && value.length === 0)) {
-    text = t('admin.empty')
-  } else if (typeof value === 'boolean') {
-    text = value ? t('common.yes') : t('common.no')
-  } else if (field.type === 'schools' && Array.isArray(value)) {
-    text = value
-      .map((id) => context.schools?.find((s) => s.id === id))
-      .map((s) => (s ? pickText(s.name_ja, s.name_en, lang).text : '?'))
-      .join(', ')
-  } else if (field.type === 'campus') {
-    const campus = context.campuses?.find((c) => c.id === value)
-    text = campus ? pickText(campus.name_ja, campus.name_en, lang).text : String(value)
-  } else if (Array.isArray(value)) {
-    text = value.map((v) => label(String(v))).join(', ')
-  } else {
-    text = field.type === 'select' ? label(String(value)) : String(value)
-  }
-
   return (
     <p className="mt-1.5 flex items-start gap-1.5 rounded-lg bg-coral-50 px-2.5 py-1.5 text-xs text-ink">
       <Clock className="mt-0.5 size-3.5 shrink-0 text-coral-600" aria-hidden="true" />
       <span>
-        <strong>{t('admin.waitingForReview')}:</strong> {text}
+        <strong>{t('admin.waitingForReview')}:</strong>{' '}
+        {displayValue(field, field.name, value, t, lang, context)}
       </span>
     </p>
   )

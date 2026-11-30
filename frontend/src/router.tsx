@@ -153,7 +153,7 @@ export const routes: RouteObject[] = [
       },
       {
         path: 'review',
-        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminReviewPage })),
+        lazy: () => import('@/pages/admin/AdminReviewPage').then((m) => ({ Component: m.AdminReviewPage })),
       },
     ],
   },

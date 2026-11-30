@@ -10,7 +10,6 @@ import {
   type SchoolListRow,
   useAdminList,
   useAdminRecord,
-  useProposals,
 } from '@/lib/admin'
 import {
   ADMISSION_SECTIONS,
@@ -19,9 +18,17 @@ import {
   SCHOLARSHIP_SECTIONS,
 } from '@/lib/adminFields'
 import { useMeta } from '@/lib/catalog'
-import { formatDate, pickText } from '@/lib/format'
+import { pickText } from '@/lib/format'
 
-import { AdminPage, EditorHeader, HowSavingWorks, NoticeBar, PendingChip, StatusChip } from './AdminBits'
+import {
+  AdminPage,
+  EditorHeader,
+  HowSavingWorks,
+  NoticeBar,
+  PendingChip,
+  RecordActions,
+  StatusChip,
+} from './AdminBits'
 import { AdminForm } from './AdminForm'
 import { LoadRecord } from './LoadRecord'
 import { useRecordEditor } from './useRecordEditor'
@@ -77,6 +84,7 @@ function MajorEditor({ record }: { record: AdminMajor | null }) {
         saving={editor.saving}
         onSave={editor.save}
       />
+      {record && <RecordActions kind="majors" record={record} withChildren />}
       <NoticeBar notice={editor.notice} />
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_300px]">
         <div className="space-y-6">
@@ -171,6 +179,7 @@ function AdmissionEditor({ record }: { record: AdminRecord | null }) {
         saving={editor.saving}
         onSave={editor.save}
       />
+      {record && <RecordActions kind="admissions" record={record} />}
       <NoticeBar notice={editor.notice} />
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_300px]">
         <AdminForm
@@ -230,6 +239,7 @@ function EventEditor({ record }: { record: AdminEvent | null }) {
         saving={editor.saving}
         onSave={editor.save}
       />
+      {record && <RecordActions kind="events" record={record} />}
       <NoticeBar notice={editor.notice} />
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_300px]">
         <AdminForm
@@ -287,6 +297,7 @@ function ScholarshipEditor({ record }: { record: AdminRecord | null }) {
         saving={editor.saving}
         onSave={editor.save}
       />
+      {record && <RecordActions kind="scholarships" record={record} />}
       <NoticeBar notice={editor.notice} />
       <div className="mt-6 grid gap-6 xl:grid-cols-[1fr_300px]">
         <AdminForm
@@ -301,54 +312,6 @@ function ScholarshipEditor({ record }: { record: AdminRecord | null }) {
           <HowSavingWorks isNew={editor.isNew} isDraft={editor.isDraft} />
         </aside>
       </div>
-    </AdminPage>
-  )
-}
-
-// ---------- Review changes (read-only until step 1.9) ----------
-
-export function AdminReviewPage() {
-  const { t } = useTranslation()
-  const lang = useLang()
-  const proposals = useProposals()
-  const items = proposals.data?.items ?? []
-  const show = (value: unknown) =>
-    value === null || value === '' ? t('admin.empty') : Array.isArray(value) ? value.join(', ') : String(value)
-
-  return (
-    <AdminPage>
-      <h1 className="text-3xl">{t('admin.nav.review')}</h1>
-      <p className="mt-2 text-muted">{t('placeholder.comingInStep', { step: '1.9' })}</p>
-      {items.length === 0 && proposals.isSuccess ? (
-        <p className="card mt-6 p-6 text-center text-muted">{t('admin.nothingWaiting')}</p>
-      ) : (
-        <div className="card mt-6 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead className="border-b border-line">
-              <tr>
-                {['record', 'field', 'before', 'after', 'by'].map((col) => (
-                  <th key={col} className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted">
-                    {t(`admin.col.${col}`)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {items.map((p) => (
-                <tr key={p.id} className="border-b border-line last:border-0">
-                  <td className="px-4 py-3 font-semibold">{p.target_label}</td>
-                  <td className="px-4 py-3">{t(`adminField.${p.field}`)}</td>
-                  <td className="px-4 py-3 text-muted line-through">{show(p.old_value)}</td>
-                  <td className="px-4 py-3 font-semibold">{show(p.new_value)}</td>
-                  <td className="px-4 py-3 text-muted">
-                    {p.created_by_name} · {formatDate(p.created_at, lang)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </AdminPage>
   )
 }
