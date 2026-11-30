@@ -12,6 +12,8 @@ The frontend can then show any error the same way.
 
 import logging
 
+from apispec.ext.marshmallow import MarshmallowPlugin
+from apispec.ext.marshmallow import resolver as default_resolver
 from flask import jsonify
 from flask_smorest import Api
 from werkzeug.exceptions import HTTPException
@@ -53,8 +55,22 @@ def error_response(status: int, code: str, message: str, details=None):
     return jsonify({"error": body}), status
 
 
+def schema_name(schema) -> str:
+    """Names in the API docs. An edit schema (partial=True) gets "Update" added, so
+    "create school" and "edit school" don't fight over the same name."""
+    name = default_resolver(schema)
+    return f"{name}Update" if getattr(schema, "partial", False) else name
+
+
 class NxtStepApi(Api):
     """flask-smorest Api with our error shape instead of its default one."""
+
+    def __init__(self, app=None, **kwargs):
+        kwargs.setdefault(
+            "spec_kwargs",
+            {"marshmallow_plugin": MarshmallowPlugin(schema_name_resolver=schema_name)},
+        )
+        super().__init__(app, **kwargs)
 
     def handle_http_exception(self, error: HTTPException):
         status = error.code or 500

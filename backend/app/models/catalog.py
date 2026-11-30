@@ -277,6 +277,11 @@ class Scholarship(PublicDataMixin, TimestampMixin, db.Model):
         secondary=scholarship_schools, back_populates="scholarships"
     )
 
+    @property
+    def school_ids(self) -> list[int]:
+        """Ids of the schools this scholarship is for (used by the admin forms)."""
+        return sorted(school.id for school in self.schools)
+
     __table_args__ = (
         trigram_index("scholarships", "name_ja"),
         trigram_index("scholarships", "name_en"),
