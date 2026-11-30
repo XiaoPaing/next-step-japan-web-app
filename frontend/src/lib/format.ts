@@ -40,3 +40,30 @@ export function pickText(
   if (lang === 'en') return { text: ja ?? '', jaOnly: Boolean(ja) }
   return { text: ja || en || '', jaOnly: false }
 }
+
+/** "Sat · 10:00–15:00" / "土 · 10:00〜15:00" in Japan time. */
+export function formatEventTime(start: string, end: string | null, lang: Language): string {
+  const locale = lang === 'ja' ? 'ja-JP' : 'en-US'
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'Asia/Tokyo' })
+  const time = new Intl.DateTimeFormat(locale, {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'Asia/Tokyo',
+  })
+  const from = time.format(new Date(start))
+  const range = end ? `${from}${lang === 'ja' ? '〜' : '–'}${time.format(new Date(end))}` : from
+  return `${weekday.format(new Date(start))} · ${range}`
+}
+
+/** The "DEC / 12" date box on event cards. */
+export function eventDateParts(start: string, lang: Language): { month: string; day: string } {
+  const locale = lang === 'ja' ? 'ja-JP' : 'en-US'
+  const date = new Date(start)
+  return {
+    month: new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'Asia/Tokyo' })
+      .format(date)
+      .toUpperCase(),
+    day: new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: 'Asia/Tokyo' }).format(date),
+  }
+}

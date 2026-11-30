@@ -117,3 +117,116 @@ export function useSchoolSearch(filters: SchoolFilters) {
     placeholderData: keepPreviousData,
   })
 }
+
+// ---------- School and major detail (design p.7) ----------
+
+export interface Campus {
+  id: number
+  name_ja: string
+  name_en: string | null
+  prefecture: string | null
+  city_ja: string | null
+  city_en: string | null
+}
+
+export interface MajorSummary {
+  id: number
+  code: string
+  faculty_ja: string | null
+  faculty_en: string | null
+  name_ja: string
+  name_en: string | null
+  field: string
+  degree: string | null
+  duration_years: number | null
+  capacity: number | null
+  intl_quota: number | null
+  tuition_yearly: number | null
+  entrance_fee: number | null
+  campus: Campus | null
+  last_verified_at: string | null
+  source_url: string | null
+}
+
+export interface OpenCampusEvent {
+  id: number
+  title_ja: string
+  title_en: string | null
+  start_at: string
+  end_at: string | null
+  place_ja: string | null
+  place_en: string | null
+  is_online: boolean
+  for_international: boolean
+  reservation_url: string | null
+  last_verified_at: string | null
+  source_url: string | null
+}
+
+export type AmountType = 'monthly' | 'yearly' | 'one_time' | 'tuition_reduction'
+
+export interface ScholarshipSummary {
+  id: number
+  slug: string
+  name_ja: string
+  name_en: string | null
+  provider_type: string
+  amount_type: AmountType
+  amount: number | null
+  reduction_rate: number | null
+  period_ja: string | null
+  period_en: string | null
+  application_end: string | null
+}
+
+export interface SchoolDetail extends SchoolCard {
+  website: string | null
+  intl_student_page: string | null
+  description_ja: string | null
+  description_en: string | null
+  photo_url: string | null
+  campuses: Campus[]
+  majors: MajorSummary[]
+  upcoming_events: OpenCampusEvent[]
+  scholarships: ScholarshipSummary[]
+}
+
+export interface Admission {
+  id: number
+  year: number
+  name_ja: string | null
+  name_en: string | null
+  exam_types: string[]
+  eju_required: boolean
+  eju_subjects: string[]
+  jlpt_min_level: JlptLevel | null
+  application_start: string | null
+  application_end: string | null
+  exam_date: string | null
+  result_date: string | null
+  last_verified_at: string | null
+  source_url: string | null
+}
+
+export interface MajorDetail extends MajorSummary {
+  description_ja: string | null
+  description_en: string | null
+  school: Pick<SchoolCard, 'id' | 'slug' | 'type' | 'name_ja' | 'name_en' | 'prefecture'>
+  admissions: Admission[]
+}
+
+export function useSchool(key: string) {
+  return useQuery({
+    queryKey: ['school', key],
+    queryFn: ({ signal }) => api.get<SchoolDetail>(`/schools/${encodeURIComponent(key)}`, signal),
+  })
+}
+
+export function useMajor(id: number | null) {
+  return useQuery({
+    queryKey: ['major', id],
+    queryFn: ({ signal }) => api.get<MajorDetail>(`/majors/${id}`, signal),
+    enabled: id !== null,
+    placeholderData: keepPreviousData, // keep the old major visible while the next loads
+  })
+}

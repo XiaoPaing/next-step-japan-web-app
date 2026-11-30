@@ -263,5 +263,75 @@
     "tuition": "学費",
     "perYear": "{{amount}}/年",
     "deadline": "締め切り"
+  },
+  "degree": {
+    "bachelor": "学士",
+    "associate": "短期大学士",
+    "diploma": "専門士",
+    "advanced_diploma": "高度専門士"
+  },
+  "examType": {
+    "eju": "EJU",
+    "own_exam": "独自試験",
+    "interview": "面接",
+    "essay": "小論文",
+    "documents": "書類選考"
+  },
+  "major": {
+    "detail": "学科の詳細",
+    "years_one": "{{count}}年制",
+    "years_other": "{{count}}年制",
+    "admissionYear": "{{year}}年度入学",
+    "capacity": "定員",
+    "intlQuota": "留学生枠",
+    "seats_one": "{{count}}名",
+    "seats_other": "{{count}}名",
+    "tuition": "年間学費",
+    "entranceFee": "入学金",
+    "examTypes": "選考方法",
+    "ejuSubjects": "EJU科目",
+    "ejuRequired": "必須",
+    "ejuNotRequired": "不要",
+    "jlptRequired": "JLPT",
+    "jlptOrAbove": "{{level}}以上",
+    "notRequired": "不要",
+    "applicationPeriod": "出願期間",
+    "examDate": "試験日",
+    "resultDate": "合格発表",
+    "noAdmissions": "この学科の入試情報はまだ登録されていません。",
+    "confirmGuide": "出願前に必ず学校の募集要項で確認してください。"
+  },
+  "event": {
+    "nextOpenCampus": "次のオープンキャンパス",
+    "online": "オンライン",
+    "addToGoogle": "Googleカレンダーに追加",
+    "reserve": "学校のサイトで予約"
+  },
+  "scholarship": {
+    "reduction": "授業料{{rate}}%減免",
+    "amount": {
+      "monthly": "月額{{amount}}",
+      "yearly": "年額{{amount}}",
+      "one_time": "{{amount}}（一括）"
+    }
+  },
+  "schoolDetail": {
+    "breadcrumb": "パンくずリスト",
+    "officialSite": "公式サイト",
+    "dormitory": "寮あり",
+    "campuses": "キャンパス",
+    "majors": "学科",
+    "clickMajor": "クリックすると入試情報を表示",
+    "noMajors": "公開中の学科はまだありません。",
+    "sourceOfficial": "出典：公式の留学生入試ページ",
+    "comments": "学生のコメント",
+    "scholarshipsHere": "この学校の奨学金",
+    "seeAll": "すべて見る",
+    "aboutData": "このデータについて",
+    "aboutDataText": "NxtStepチームが学校の公式ページをもとに入力・確認しています。",
+    "officialAdmissionsPage": "公式の留学生入試ページ",
+    "notFound": "学校が見つかりません",
+    "notFoundText": "この学校は存在しないか、まだ公開されていません。",
+    "backToSearch": "学校さがしに戻る"
   }
 }

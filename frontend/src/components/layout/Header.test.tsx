@@ -6,7 +6,7 @@ import { renderApp } from '@/test/render'
 
 describe('Header', () => {
   it('shows the main menu and sign-in links', async () => {
-    renderApp('/')
+    await renderApp('/')
     const nav = screen.getAllByRole('navigation', { name: 'Main menu' })[0]
 
     for (const label of ['Schools', 'Scholarships', 'Open campus', 'Japanese']) {
@@ -22,8 +22,8 @@ describe('Header', () => {
     )
   })
 
-  it('marks the current page in the menu', () => {
-    renderApp('/schools')
+  it('marks the current page in the menu', async () => {
+    await renderApp('/schools')
     const nav = screen.getAllByRole('navigation', { name: 'Main menu' })[0]
 
     expect(within(nav).getByRole('link', { name: 'Schools' })).toHaveAttribute(
@@ -34,7 +34,7 @@ describe('Header', () => {
 
   it('switches the whole page to Japanese and remembers it', async () => {
     const user = userEvent.setup()
-    renderApp('/schools')
+    await renderApp('/schools')
 
     await user.click(screen.getByRole('button', { name: '日本語' }))
 
@@ -52,7 +52,7 @@ describe('Header', () => {
 
   it('opens and closes the phone menu', async () => {
     const user = userEvent.setup()
-    renderApp('/')
+    await renderApp('/')
 
     const button = screen.getByRole('button', { name: 'Open menu' })
     expect(button).toHaveAttribute('aria-expanded', 'false')

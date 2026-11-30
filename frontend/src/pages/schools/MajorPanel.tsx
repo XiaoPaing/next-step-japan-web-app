@@ -1,0 +1,151 @@
+import { useTranslation } from 'react-i18next'
+
+import { LocalizedText } from '@/components/LocalizedText'
+import type { Language } from '@/i18n'
+import type { Admission, MajorDetail } from '@/lib/catalog'
+import { formatDate, formatYen, pickText } from '@/lib/format'
+
+/** One number box: "Capacity / 120" (design p.7). */
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl bg-page p-3 sm:p-4">
+      <dt className="text-xs text-muted">{label}</dt>
+      <dd className="mt-1 text-lg font-bold sm:text-xl">{value}</dd>
+    </div>
+  )
+}
+
+/** The "MAJOR DETAIL" card: fees, capacity and every admission route. */
+export function MajorPanel({ major, loading }: { major: MajorDetail; loading: boolean }) {
+  const { t, i18n } = useTranslation()
+  const lang: Language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
+  const noData = t('common.noData')
+  const faculty = pickText(major.faculty_ja, major.faculty_en, lang).text
+  const years = [...new Set(major.admissions.map((a) => a.year))].sort().reverse()
+
+  const subtitle = [
+    faculty,
+    major.degree && t(`degree.${major.degree}`),
+    major.duration_years && t('major.years', { count: major.duration_years }),
+    years.length > 0 && t('major.admissionYear', { year: years.join(', ') }),
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  return (
+    <section
+      aria-labelledby="major-heading"
+      aria-busy={loading}
+      className={`card p-5 transition-opacity sm:p-6 ${loading ? 'opacity-60' : ''}`}
+    >
+      <p className="text-xs font-bold uppercase tracking-wider text-brand-600">
+        {t('major.detail')}
+      </p>
+      <h2 id="major-heading" className="mt-1 text-2xl">
+        <LocalizedText ja={major.name_ja} en={major.name_en} />
+      </h2>
+      {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
+
+      <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label={t('major.capacity')} value={major.capacity?.toLocaleString() ?? noData} />
+        <Stat
+          label={t('major.intlQuota')}
+          value={major.intl_quota !== null ? t('major.seats', { count: major.intl_quota }) : noData}
+        />
+        <Stat
+          label={t('major.tuition')}
+          value={major.tuition_yearly !== null ? formatYen(major.tuition_yearly, lang) : noData}
+        />
+        <Stat
+          label={t('major.entranceFee')}
+          value={major.entrance_fee !== null ? formatYen(major.entrance_fee, lang) : noData}
+        />
+      </dl>
+
+      {major.admissions.length === 0 ? (
+        <p className="mt-6 rounded-xl bg-page p-4 text-sm text-muted">{t('major.noAdmissions')}</p>
+      ) : (
+        major.admissions.map((route) => (
+          <AdmissionRoute
+            key={route.id}
+            route={route}
+            lang={lang}
+            showName={major.admissions.length > 1}
+          />
+        ))
+      )}
+
+      <p className="mt-5 text-xs text-muted">{t('major.confirmGuide')}</p>
+    </section>
+  )
+}
+
+/** Exam types + the dates table for one admission route. */
+function AdmissionRoute({
+  route,
+  lang,
+  showName,
+}: {
+  route: Admission
+  lang: Language
+  showName: boolean
+}) {
+  const { t } = useTranslation()
+  const noData = t('common.noData')
+  const date = (value: string | null) => (value ? formatDate(value, lang) : noData)
+  const name = pickText(route.name_ja, route.name_en, lang).text
+
+  const rows: [string, React.ReactNode][] = [
+    [
+      t('major.ejuSubjects'),
+      route.eju_required
+        ? route.eju_subjects.length > 0
+          ? route.eju_subjects.join(', ')
+          : t('major.ejuRequired')
+        : t('major.ejuNotRequired'),
+    ],
+    [
+      t('major.jlptRequired'),
+      route.jlpt_min_level ? t('major.jlptOrAbove', { level: route.jlpt_min_level }) : t('major.notRequired'),
+    ],
+    [
+      t('major.applicationPeriod'),
+      <>
+        {date(route.application_start)} –{' '}
+        {/* The deadline is highlighted, like the design */}
+        <mark className="rounded bg-coral-100 px-1.5 py-0.5 text-ink">
+          {date(route.application_end)}
+        </mark>
+      </>,
+    ],
+    [t('major.examDate'), date(route.exam_date)],
+    [t('major.resultDate'), date(route.result_date)],
+  ]
+
+  return (
+    <div className="mt-6">
+      <h3 className="text-base font-bold">
+        {showName && name ? `${name} (${route.year})` : t('major.examTypes')}
+      </h3>
+      <ul className="mt-2 flex flex-wrap gap-2" aria-label={t('major.examTypes')}>
+        {route.exam_types.map((type) => (
+          <li key={type} className="chip bg-brand-50 px-3 py-1 text-sm text-brand-700">
+            {t(`examType.${type}`)}
+          </li>
+        ))}
+      </ul>
+      <table className="mt-3 w-full overflow-hidden rounded-xl border border-line text-sm">
+        <tbody>
+          {rows.map(([label, value]) => (
+            <tr key={label} className="border-b border-line last:border-0">
+              <th scope="row" className="w-2/5 bg-white px-4 py-3 text-left font-normal text-muted">
+                {label}
+              </th>
+              <td className="px-4 py-3 font-semibold">{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}

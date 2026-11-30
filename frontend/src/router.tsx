@@ -1,6 +1,9 @@
 /**
  * Every page address (URL) of the site, and which component shows it.
- * Pages that aren't built yet show a placeholder with the step that builds them.
+ *
+ * Most pages are loaded only when someone opens them (`lazy`), so the first visit
+ * downloads less (HLD §10: first page load under 3 s on 4G). The home page and the
+ * layouts are loaded straight away. Pages that aren't built yet show a placeholder.
  */
 import type { RouteObject } from 'react-router'
 
@@ -8,23 +11,27 @@ import { RequireAuth } from '@/auth/RequireAuth'
 import { AdminLayout } from '@/components/layout/AdminLayout'
 import { AuthLayout } from '@/components/layout/AuthLayout'
 import { RootLayout } from '@/components/layout/RootLayout'
+import { PageLoading } from '@/components/PageLoading'
 import { PlaceholderPage } from '@/components/PlaceholderPage'
-import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
-import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
-import { SignInPage } from '@/pages/auth/SignInPage'
-import { SignUpPage } from '@/pages/auth/SignUpPage'
-import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SchoolSearchPage } from '@/pages/schools/SchoolSearchPage'
 
 export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
+    hydrateFallbackElement: <PageLoading />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: 'schools', element: <SchoolSearchPage /> },
-      { path: 'schools/:schoolId', element: <PlaceholderPage page="schoolDetail" step="1.5" /> },
+      {
+        path: 'schools',
+        lazy: () =>
+          import('@/pages/schools/SchoolSearchPage').then((m) => ({ Component: m.SchoolSearchPage })),
+      },
+      {
+        path: 'schools/:schoolId',
+        lazy: () =>
+          import('@/pages/schools/SchoolDetailPage').then((m) => ({ Component: m.SchoolDetailPage })),
+      },
       { path: 'scholarships', element: <PlaceholderPage page="scholarships" step="1.6" /> },
       {
         path: 'scholarships/:scholarshipId',
@@ -45,17 +52,37 @@ export const routes: RouteObject[] = [
   // Sign-in pages: own layout, no site header (design p.14)
   {
     element: <AuthLayout />,
+    hydrateFallbackElement: <PageLoading />,
     children: [
-      { path: 'signin', element: <SignInPage /> },
-      { path: 'signup', element: <SignUpPage /> },
-      { path: 'forgot-password', element: <ForgotPasswordPage /> },
-      { path: 'reset-password', element: <ResetPasswordPage /> },
-      { path: 'verify-email', element: <VerifyEmailPage /> },
+      {
+        path: 'signin',
+        lazy: () => import('@/pages/auth/SignInPage').then((m) => ({ Component: m.SignInPage })),
+      },
+      {
+        path: 'signup',
+        lazy: () => import('@/pages/auth/SignUpPage').then((m) => ({ Component: m.SignUpPage })),
+      },
+      {
+        path: 'forgot-password',
+        lazy: () =>
+          import('@/pages/auth/ForgotPasswordPage').then((m) => ({ Component: m.ForgotPasswordPage })),
+      },
+      {
+        path: 'reset-password',
+        lazy: () =>
+          import('@/pages/auth/ResetPasswordPage').then((m) => ({ Component: m.ResetPasswordPage })),
+      },
+      {
+        path: 'verify-email',
+        lazy: () =>
+          import('@/pages/auth/VerifyEmailPage').then((m) => ({ Component: m.VerifyEmailPage })),
+      },
     ],
   },
   // Admins only (the API checks again on every request)
   {
     path: 'admin',
+    hydrateFallbackElement: <PageLoading />,
     element: (
       <RequireAuth admin>
         <AdminLayout />

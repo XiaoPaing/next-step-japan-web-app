@@ -263,5 +263,75 @@
     "tuition": "Tuition",
     "perYear": "{{amount}}/yr",
     "deadline": "Deadline"
+  },
+  "degree": {
+    "bachelor": "Bachelor’s degree",
+    "associate": "Associate degree (短期大学士)",
+    "diploma": "Diploma (専門士)",
+    "advanced_diploma": "Advanced diploma (高度専門士)"
+  },
+  "examType": {
+    "eju": "EJU",
+    "own_exam": "Own exam",
+    "interview": "Interview",
+    "essay": "Essay",
+    "documents": "Document screening"
+  },
+  "major": {
+    "detail": "Major detail",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "admissionYear": "Admission year {{year}}",
+    "capacity": "Capacity",
+    "intlQuota": "International quota",
+    "seats_one": "{{count}} seat",
+    "seats_other": "{{count}} seats",
+    "tuition": "Tuition / year",
+    "entranceFee": "Entrance fee",
+    "examTypes": "Exam types",
+    "ejuSubjects": "EJU subjects",
+    "ejuRequired": "Required",
+    "ejuNotRequired": "Not required",
+    "jlptRequired": "JLPT required",
+    "jlptOrAbove": "{{level}} or above",
+    "notRequired": "Not required",
+    "applicationPeriod": "Application period",
+    "examDate": "Exam date",
+    "resultDate": "Result date",
+    "noAdmissions": "Admission details for this major haven’t been entered yet.",
+    "confirmGuide": "Always confirm on the school’s 募集要項 (application guide) before applying."
+  },
+  "event": {
+    "nextOpenCampus": "Next open campus",
+    "online": "Online",
+    "addToGoogle": "Add to Google Calendar",
+    "reserve": "Reserve on the school’s site"
+  },
+  "scholarship": {
+    "reduction": "{{rate}}% off tuition",
+    "amount": {
+      "monthly": "{{amount}} / month",
+      "yearly": "{{amount}} / year",
+      "one_time": "{{amount}} (one time)"
+    }
+  },
+  "schoolDetail": {
+    "breadcrumb": "Breadcrumb",
+    "officialSite": "Official site",
+    "dormitory": "Dormitory",
+    "campuses": "Campuses",
+    "majors": "Majors",
+    "clickMajor": "click one to see admissions",
+    "noMajors": "No majors have been published yet.",
+    "sourceOfficial": "Source: official international admissions page",
+    "comments": "Student comments",
+    "scholarshipsHere": "Scholarships here",
+    "seeAll": "See all",
+    "aboutData": "About this data",
+    "aboutDataText": "Entered and checked by the NxtStep team from the school’s official pages.",
+    "officialAdmissionsPage": "Official international admissions page",
+    "notFound": "School not found",
+    "notFoundText": "This school doesn’t exist or isn’t published yet.",
+    "backToSearch": "Back to school search"
   }
 }

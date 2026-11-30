@@ -20,14 +20,14 @@ async function fillSignIn(email: string, password: string) {
 
 describe('staying signed in', () => {
   it('restores the session when the site opens', async () => {
-    renderApp('/', { api: signedInAs(makeUser()) })
+    await renderApp('/', { api: signedInAs(makeUser()) })
 
     expect(await screen.findByRole('button', { name: /My page/ })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument()
   })
 
   it('uses the language saved in the account', async () => {
-    renderApp('/schools', { api: signedInAs(makeUser({ preferred_lang: 'ja' })) })
+    await renderApp('/schools', { api: signedInAs(makeUser({ preferred_lang: 'ja' })) })
 
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('学校をさがす')
   })
@@ -35,7 +35,7 @@ describe('staying signed in', () => {
 
 describe('sign in', () => {
   it('checks the fields before sending anything', async () => {
-    const { api } = renderApp('/signin')
+    const { api } = await renderApp('/signin')
 
     await user.click(await screen.findByRole('button', { name: 'Sign in' }))
 
@@ -45,7 +45,7 @@ describe('sign in', () => {
   })
 
   it('signs in and goes back to the page from ?next=', async () => {
-    const { api, router } = renderApp('/signin?next=%2Fschools', { api: loginOk() })
+    const { api, router } = await renderApp('/signin?next=%2Fschools', { api: loginOk() })
 
     await fillSignIn('  demo.student@example.com ', 'nxtstep-demo')
 
@@ -58,7 +58,7 @@ describe('sign in', () => {
   })
 
   it('never redirects to another website', async () => {
-    const { router } = renderApp('/signin?next=https%3A%2F%2Fevil.example', { api: loginOk() })
+    const { router } = await renderApp('/signin?next=https%3A%2F%2Fevil.example', { api: loginOk() })
 
     await fillSignIn('demo.student@example.com', 'nxtstep-demo')
 
@@ -66,7 +66,7 @@ describe('sign in', () => {
   })
 
   it('shows a clear message for a wrong password', async () => {
-    renderApp('/signin', {
+    await renderApp('/signin', {
       api: {
         'POST /auth/login': [
           401,
@@ -82,7 +82,7 @@ describe('sign in', () => {
 
   it('shows the rate-limit message in Japanese too', async () => {
     await i18n.changeLanguage('ja')
-    renderApp('/signin', {
+    await renderApp('/signin', {
       api: {
         'POST /auth/login': [429, { error: { code: 'rate_limited', message: 'Too many' } }],
       },
@@ -98,7 +98,7 @@ describe('sign in', () => {
 
 describe('sign up', () => {
   it('checks password length and the privacy checkbox', async () => {
-    const { api } = renderApp('/signup')
+    const { api } = await renderApp('/signup')
 
     await user.type(screen.getByLabelText('Display name'), 'Hset')
     await user.type(screen.getByLabelText('Email'), 'new@example.com')
@@ -112,7 +112,7 @@ describe('sign up', () => {
 
   it('creates the account in the chosen language and signs in', async () => {
     const created = makeUser({ email: 'new@example.com', preferred_lang: 'ja', email_verified: false })
-    const { api, router } = renderApp('/signup', {
+    const { api, router } = await renderApp('/signup', {
       api: { 'POST /auth/register': [201, { access_token: 'access-1', user: created }] },
     })
 
@@ -136,7 +136,7 @@ describe('sign up', () => {
   })
 
   it('says when the email is already registered', async () => {
-    renderApp('/signup', {
+    await renderApp('/signup', {
       api: { 'POST /auth/register': [409, { error: { code: 'email_taken', message: 'x' } }] },
     })
 
@@ -153,7 +153,7 @@ describe('sign up', () => {
 describe('signed in', () => {
   it('signs out from the user menu (with the CSRF header)', async () => {
     document.cookie = 'csrf_refresh_token=csrf-123; path=/'
-    const { api } = renderApp('/', { api: signedInAs(makeUser()) })
+    const { api } = await renderApp('/', { api: signedInAs(makeUser()) })
 
     await user.click(await screen.findByRole('button', { name: /My page/ }))
     await user.click(screen.getByRole('menuitem', { name: 'Sign out' }))
@@ -163,7 +163,7 @@ describe('signed in', () => {
   })
 
   it('shows the admin link only to admins', async () => {
-    renderApp('/', { api: signedInAs(makeUser({ role: 'admin' })) })
+    await renderApp('/', { api: signedInAs(makeUser({ role: 'admin' })) })
 
     await user.click(await screen.findByRole('button', { name: /My page/ }))
 
@@ -171,7 +171,7 @@ describe('signed in', () => {
   })
 
   it('asks unverified users to confirm their email, and can resend', async () => {
-    const { api } = renderApp('/', {
+    const { api } = await renderApp('/', {
       api: {
         ...signedInAs(makeUser({ email_verified: false })),
         'POST /auth/resend-verification': [202, { message: 'sent' }],
@@ -188,7 +188,7 @@ describe('signed in', () => {
 
   it('gets a new access token when it expires, then retries', async () => {
     let meCalls = 0
-    const { api } = renderApp('/', {
+    const { api } = await renderApp('/', {
       api: {
         ...signedInAs(makeUser({ preferred_lang: 'en' })),
         'PATCH /me': () => {
@@ -211,7 +211,7 @@ describe('signed in', () => {
 
 describe('email links', () => {
   it('confirms the email from the link', async () => {
-    const { api } = renderApp('/verify-email?token=abc', {
+    const { api } = await renderApp('/verify-email?token=abc', {
       api: { 'POST /auth/verify-email': [200, { message: 'ok' }] },
     })
 
@@ -220,7 +220,7 @@ describe('email links', () => {
   })
 
   it('explains an expired confirmation link', async () => {
-    renderApp('/verify-email?token=old', {
+    await renderApp('/verify-email?token=old', {
       api: { 'POST /auth/verify-email': [400, { error: { code: 'link_expired', message: 'x' } }] },
     })
 
@@ -228,7 +228,7 @@ describe('email links', () => {
   })
 
   it('forgot password: same message for every email', async () => {
-    renderApp('/forgot-password', {
+    await renderApp('/forgot-password', {
       api: { 'POST /auth/password-reset': [202, { message: 'ok' }] },
     })
 
@@ -239,7 +239,7 @@ describe('email links', () => {
   })
 
   it('reset password: both passwords must match', async () => {
-    const { api } = renderApp('/reset-password?token=abc')
+    const { api } = await renderApp('/reset-password?token=abc')
 
     await user.type(screen.getByLabelText('New password'), 'brand-new-pass')
     await user.type(screen.getByLabelText('New password again'), 'brand-new-pazz')
@@ -250,7 +250,7 @@ describe('email links', () => {
   })
 
   it('reset password: success, then sign in', async () => {
-    const { api } = renderApp('/reset-password?token=abc', {
+    const { api } = await renderApp('/reset-password?token=abc', {
       api: { 'POST /auth/password-reset/confirm': [200, { message: 'ok' }] },
     })
 
@@ -267,7 +267,7 @@ describe('email links', () => {
   })
 
   it('reset password: a used link offers a new one', async () => {
-    renderApp('/reset-password?token=used', {
+    await renderApp('/reset-password?token=used', {
       api: {
         'POST /auth/password-reset/confirm': [400, { error: { code: 'link_used', message: 'x' } }],
       },
