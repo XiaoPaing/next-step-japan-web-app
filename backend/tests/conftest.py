@@ -14,6 +14,9 @@ import sqlalchemy as sa
 
 from app import create_app
 from app.extensions import db as _db
+from app.extensions import limiter
+from app.models import NotificationSettings, User
+from app.security import hash_password
 
 
 @pytest.fixture(scope="session")
@@ -31,7 +34,36 @@ def app():
 
 @pytest.fixture
 def client(app):
+    # Start every test with fresh rate-limit counters (e.g. "5 logins per minute").
+    with app.app_context():
+        limiter.reset()
+    app.extensions["nxtstep_outbox"] = []  # emails sent during this test
     return app.test_client()
+
+
+@pytest.fixture
+def outbox(app):
+    """Emails "sent" during the test (MAIL_BACKEND = memory)."""
+    return app.extensions.setdefault("nxtstep_outbox", [])
+
+
+@pytest.fixture
+def make_user(db):
+    """Create a user directly in the database: make_user(email=..., role="admin")."""
+
+    def _make(email="student@example.com", password="secret-pass-1", **fields):
+        values = {"display_name": "Test Student", **fields}
+        user = User(
+            email=email,
+            password_hash=hash_password(password),
+            notification_settings=NotificationSettings(),
+            **values,
+        )
+        db.session.add(user)
+        db.session.commit()
+        return user
+
+    return _make
 
 
 @pytest.fixture

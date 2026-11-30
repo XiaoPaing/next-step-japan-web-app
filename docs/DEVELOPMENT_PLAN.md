@@ -53,7 +53,7 @@ Deadline: final presentation around **2027-01-29**.
 | 2.2 Compare (M3) | Compare tray on search page (max 3, 4th blocked with a message), Compare page (design p.9) for majors and schools, "highlight differences", "No data" cells | Pick 3 → table; a 4th is refused |
 | 2.3 Open campus calendar (M5) | Events API (`from/to/mine`), calendar page (design p.11) with month + list views (FullCalendar), open campus + application deadlines, day detail panel, Google Calendar link, `.ics` per event, personal `.ics` feed URL with a revocable token | Download .ics opens in Outlook/Apple; Google link pre-fills the event |
 | 2.4 Email + reminder jobs | Email service (Resend or Brevo; console in dev), `/internal/jobs/daily-reminders` protected by a secret header, 7-day and 1-day reminders, `notifications_log` dedupe, data-change emails after an approved change, unsubscribe link, Reminders + Account settings on My page (incl. account delete) | Run the job by hand → one summary email; running it again sends nothing |
-| 2.5 Deploy | Vercel (frontend), Render (API), Neon (Postgres, separate dev/prod), GitHub Actions schedule for jobs, prod seed of demo accounts | Public URL works; scheduled job runs |
+| 2.5 Deploy | Vercel (frontend), Render (API), Neon (Postgres, separate dev/prod), GitHub Actions schedule for jobs, prod seed of demo accounts. Vercel forwards `/api/*` to Render (rewrite), so sign-in cookies stay on one site (needed by the CSRF check from step 1.1); `COOKIE_SECURE=true` | Public URL works; scheduled job runs |
 | 2.6 First user test | Checklist + feedback form for 3–5 students; fix the top issues | Notes from the test |
 
 **Gate 2:** a reminder email arrives for a favorited open campus.

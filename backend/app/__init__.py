@@ -13,10 +13,11 @@ from flask_cors import CORS
 
 from app import models  # noqa: F401  (registers every table with SQLAlchemy)
 from app.api import register_blueprints
+from app.auth import setup_jwt
 from app.cli import register_cli
 from app.config import get_config
 from app.errors import NxtStepApi, register_error_handlers
-from app.extensions import db, migrate
+from app.extensions import db, limiter, migrate
 
 log = logging.getLogger(__name__)
 
@@ -48,8 +49,16 @@ def create_app(config_name: str | None = None) -> Flask:
         app.config["DATABASE_CONFIGURED"] = False
         log.warning("DATABASE_URL is not set: the database is not connected.")
 
+    # Sign-in tokens and rate limits
+    setup_jwt(app)
+    limiter.init_app(app)
+
     api = NxtStepApi(app)
     app.extensions["nxtstep_api"] = api
+    # Swagger: a "Authorize" button where you paste an access token.
+    api.spec.components.security_scheme(
+        "bearerAuth", {"type": "http", "scheme": "bearer", "bearerFormat": "JWT"}
+    )
     register_error_handlers(app)
     register_blueprints(api)
 

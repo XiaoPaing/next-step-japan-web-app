@@ -5,6 +5,7 @@ picks one by name. Secrets never live in code, only in environment variables.
 """
 
 import os
+from datetime import timedelta
 
 from dotenv import load_dotenv
 
@@ -32,7 +33,8 @@ def database_url(env_name: str) -> str | None:
 
 
 class BaseConfig:
-    SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-secret")
+    # Signs sign-in tokens and email links. Production needs a long random one (32+ chars).
+    SECRET_KEY = os.environ.get("SECRET_KEY") or "dev-only-secret-not-for-production-use-0000"
     FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:5173")
 
     # Database (Neon PostgreSQL)
@@ -59,6 +61,30 @@ class BaseConfig:
     DEFAULT_PER_PAGE = 20
     MAX_PER_PAGE = 100
 
+    # ---------- Sign-in (HLD F1, §10) ----------
+    # Access token: short-lived, sent by the frontend in the "Authorization" header.
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(minutes=15)
+    # Refresh token: lives in an HttpOnly cookie that JavaScript cannot read.
+    JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=7)
+    JWT_TOKEN_LOCATION = ["headers", "cookies"]
+    JWT_SESSION_COOKIE = False  # keep the cookie after the browser closes (7 days)
+    JWT_REFRESH_COOKIE_PATH = "/api/v1/auth"  # only sent to the auth endpoints
+    JWT_COOKIE_SAMESITE = "Lax"
+    JWT_COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").lower() == "true"
+    # CSRF protection for the cookie: refresh/logout must also send the X-CSRF-TOKEN header.
+    JWT_COOKIE_CSRF_PROTECT = True
+
+    # Links in emails (verify email, reset password) point to the website.
+    EMAIL_VERIFY_MAX_AGE = timedelta(days=3)
+    PASSWORD_RESET_MAX_AGE = timedelta(hours=1)
+    # "console" prints emails in the terminal. A real email service is added in step 2.4.
+    MAIL_BACKEND = os.environ.get("MAIL_BACKEND", "console")
+    MAIL_FROM = os.environ.get("MAIL_FROM", "NxtStep <no-reply@nxtstep.local>")
+
+    # Rate limits (Flask-Limiter). Counts are kept in memory (one server process).
+    RATELIMIT_STORAGE_URI = "memory://"
+    RATELIMIT_HEADERS_ENABLED = True
+
 
 class DevelopmentConfig(BaseConfig):
     ENV_NAME = "development"
@@ -68,20 +94,25 @@ class DevelopmentConfig(BaseConfig):
 class TestingConfig(BaseConfig):
     ENV_NAME = "testing"
     TESTING = True
-    SECRET_KEY = "test-secret"
+    SECRET_KEY = "test-secret-for-automatic-tests-only-0000"
     # A SEPARATE database: tests delete and recreate every table in it.
     SQLALCHEMY_DATABASE_URI = database_url("TEST_DATABASE_URL")
+    # Emails are collected in a list that tests can read, instead of printed.
+    MAIL_BACKEND = "memory"
 
 
 class ProductionConfig(BaseConfig):
     ENV_NAME = "production"
     DEBUG = False
+    JWT_COOKIE_SECURE = True  # cookies only over HTTPS
 
     @classmethod
     def check(cls) -> None:
         """Refuse to start in production without real settings."""
-        if cls.SECRET_KEY in ("", "dev-only-secret", "change-me"):
+        if "dev-only" in cls.SECRET_KEY or cls.SECRET_KEY == "change-me":
             raise RuntimeError("SECRET_KEY must be set to a real secret in production.")
+        if len(cls.SECRET_KEY) < 32:
+            raise RuntimeError("SECRET_KEY must be at least 32 characters in production.")
         if not cls.SQLALCHEMY_DATABASE_URI:
             raise RuntimeError("DATABASE_URL must be set in production.")
 
