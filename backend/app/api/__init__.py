@@ -1,11 +1,14 @@
 """All API route groups ("blueprints"). Each new module adds one line here."""
 
-from app.api import auth, health, me
+from app.api import auth, health, me, meta, scholarships, schools
 
 BLUEPRINTS = [
     health.blp,
     auth.blp,
     me.blp,
+    meta.blp,
+    schools.blp,
+    scholarships.blp,
 ]
 
 
