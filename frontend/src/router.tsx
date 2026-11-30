@@ -97,6 +97,64 @@ export const routes: RouteObject[] = [
         <AdminLayout />
       </RequireAuth>
     ),
-    children: [{ index: true, element: <PlaceholderPage page="admin" step="1.8" /> }],
+    children: [
+      {
+        index: true,
+        lazy: () =>
+          import('@/pages/admin/AdminDashboardPage').then((m) => ({ Component: m.AdminDashboardPage })),
+      },
+      {
+        path: 'schools',
+        lazy: () => import('@/pages/admin/AdminListPages').then((m) => ({ Component: m.AdminSchoolsPage })),
+      },
+      {
+        path: 'schools/new',
+        lazy: () => import('@/pages/admin/AdminSchoolEditPage').then((m) => ({ Component: m.AdminSchoolEditPage })),
+      },
+      {
+        path: 'schools/:schoolId',
+        lazy: () => import('@/pages/admin/AdminSchoolEditPage').then((m) => ({ Component: m.AdminSchoolEditPage })),
+      },
+      {
+        path: 'majors/new',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminMajorEditPage })),
+      },
+      {
+        path: 'majors/:majorId',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminMajorEditPage })),
+      },
+      {
+        path: 'admissions/new',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminAdmissionEditPage })),
+      },
+      {
+        path: 'admissions/:admissionId',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminAdmissionEditPage })),
+      },
+      {
+        path: 'events/new',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminEventEditPage })),
+      },
+      {
+        path: 'events/:eventId',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminEventEditPage })),
+      },
+      {
+        path: 'scholarships',
+        lazy: () => import('@/pages/admin/AdminListPages').then((m) => ({ Component: m.AdminScholarshipsPage })),
+      },
+      {
+        path: 'scholarships/new',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminScholarshipEditPage })),
+      },
+      {
+        path: 'scholarships/:scholarshipId',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminScholarshipEditPage })),
+      },
+      {
+        path: 'review',
+        lazy: () => import('@/pages/admin/AdminRecordPages').then((m) => ({ Component: m.AdminReviewPage })),
+      },
+    ],
   },
 ]

@@ -16,7 +16,7 @@ import { renderApp } from '@/test/render'
 
 /** Words that are fine on a Japanese page. */
 const ALLOWED = new Set([
-  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN',
+  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV',
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */
@@ -24,14 +24,17 @@ function englishWords(root: HTMLElement = document.body): string[] {
   const found = new Set<string>()
   const collect = (text: string | null) => {
     const cleaned = (text ?? '')
-      .replace(/https?:\/\/\S+/g, ' ') // links
+      .replace(/https?:\/\/\S*/g, ' ') // links (also an empty "https://" hint)
       .replace(/\S+@\S+/g, ' ') // email addresses
       .replace(/\bv\d[\d.]*/g, ' ') // version numbers like v0.1.0
+      .replace(/\b[a-z0-9]+(?:-[a-z0-9]+)+\b/g, ' ') // codes like minato-intl (not English text)
     for (const [word] of cleaned.matchAll(/[A-Za-z][A-Za-z’']+/g)) {
       if (!ALLOWED.has(word)) found.add(word)
     }
   }
-  const skip = (el: Element | null) => Boolean(el?.closest('[lang="en"], script, style, svg'))
+  // Skipped: parts marked English, and the inside of form boxes (that's data being edited).
+  const skip = (el: Element | null) =>
+    Boolean(el?.closest('[lang="en"], script, style, svg, textarea, option'))
 
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   while (walker.nextNode()) {
@@ -155,6 +158,27 @@ describe('every page in Japanese has no English left', () => {
     await renderApp('/admin', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })) } })
     await screen.findByRole('heading', { name: '管理ダッシュボード' })
 
+    expect(englishWords()).toEqual([])
+  })
+
+  it('admin: edit school (every field label, preview, campuses, majors)', async () => {
+    const adminSchool = {
+      ...SCHOOL, status: 'published', updated_at: '', pending: { city_ja: '渋谷区' },
+      majors: [{ id: 10, code: 'cs', name_ja: '情報科学科', name_en: 'Computer Science', campus, status: 'draft', pending_count: 1 }],
+      events: [{ id: 5, title_ja: '留学生向けオープンキャンパス', title_en: 'Open Campus', start_at: '2099-12-12T01:00:00Z', status: 'published', pending_count: 0 }],
+    }
+    await renderApp('/admin/schools/1', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })),
+        'GET /admin/schools/1': [200, adminSchool],
+        'GET /admin/summary': [200, { pending_proposals: 1, draft_schools: 0, draft_scholarships: 0 }],
+      },
+    })
+    await screen.findByRole('button', { name: '変更を確認に送る' })
+    await screen.findByText('渋谷区')
+
+    // The live preview is hidden from screen readers but visible: check it too.
     expect(englishWords()).toEqual([])
   })
 })
