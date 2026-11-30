@@ -188,7 +188,9 @@
     "previous": "前へ",
     "next": "次へ",
     "pagination": "ページ",
-    "pageN": "{{page}}ページ"
+    "pageN": "{{page}}ページ",
+    "yes": "はい",
+    "no": "いいえ"
   },
   "schoolType": {
     "university": "大学",
@@ -333,5 +335,56 @@
     "notFound": "学校が見つかりません",
     "notFoundText": "この学校は存在しないか、まだ公開されていません。",
     "backToSearch": "学校さがしに戻る"
+  },
+  "providerType": {
+    "government": "国・JASSO",
+    "private_foundation": "民間財団",
+    "local_government": "地方自治体",
+    "school": "学校"
+  },
+  "scholarships": {
+    "eyebrow": "Scholarships · 奨学金",
+    "searchLabel": "奨学金を検索",
+    "searchPlaceholder": "奨学金名・団体名",
+    "provider": "提供元",
+    "all": "すべて",
+    "sort": {
+      "deadline": "締め切りが近い順",
+      "amount": "金額が高い順",
+      "name": "名前順"
+    },
+    "count_one": "{{count}}件の奨学金",
+    "count_other": "{{count}}件の奨学金",
+    "noResults": "条件に合う奨学金がありません。",
+    "amount": "金額",
+    "period": "期間",
+    "closed": "受付終了",
+    "details": "詳細",
+    "detailsFor": "詳細：{{name}}",
+    "eligibility": "応募条件",
+    "flag": {
+      "language_school_ok": "日本語学校に在学中でも可",
+      "apply_before_entry": "入学前に応募できる",
+      "can_combine": "他の奨学金と併用可"
+    },
+    "minAmount": "月額の下限",
+    "anyAmount": "指定なし",
+    "atLeast": "{{amount}}以上",
+    "forSchool": "この学校の奨学金：",
+    "showAll": "すべての奨学金を表示"
+  },
+  "scholarshipDetail": {
+    "notFound": "奨学金が見つかりません",
+    "backToList": "奨学金一覧に戻る",
+    "whoCanApply": "応募できる人",
+    "jlpt": "JLPT {{level}}以上",
+    "noJlpt": "JLPTレベルの条件なし",
+    "confirm": "応募前に必ず提供元の公式ページで内容と条件を確認してください。",
+    "application": "応募",
+    "opens": "受付開始",
+    "officialPage": "公式ページ",
+    "forSchools": "対象の学校",
+    "aboutText": "NxtStepチームが提供元の公式ページをもとに入力・確認しています。",
+    "source": "出典ページ"
   }
 }

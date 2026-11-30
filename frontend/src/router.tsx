@@ -32,10 +32,19 @@ export const routes: RouteObject[] = [
         lazy: () =>
           import('@/pages/schools/SchoolDetailPage').then((m) => ({ Component: m.SchoolDetailPage })),
       },
-      { path: 'scholarships', element: <PlaceholderPage page="scholarships" step="1.6" /> },
+      {
+        path: 'scholarships',
+        lazy: () =>
+          import('@/pages/scholarships/ScholarshipSearchPage').then((m) => ({
+            Component: m.ScholarshipSearchPage,
+          })),
+      },
       {
         path: 'scholarships/:scholarshipId',
-        element: <PlaceholderPage page="scholarshipDetail" step="1.6" />,
+        lazy: () =>
+          import('@/pages/scholarships/ScholarshipDetailPage').then((m) => ({
+            Component: m.ScholarshipDetailPage,
+          })),
       },
       { path: 'compare', element: <PlaceholderPage page="compare" step="2.2" /> },
       { path: 'open-campus', element: <PlaceholderPage page="openCampus" step="2.3" /> },

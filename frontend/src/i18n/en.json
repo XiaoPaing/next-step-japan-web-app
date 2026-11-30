@@ -188,7 +188,9 @@
     "previous": "Prev",
     "next": "Next",
     "pagination": "Pages",
-    "pageN": "Page {{page}}"
+    "pageN": "Page {{page}}",
+    "yes": "Yes",
+    "no": "No"
   },
   "schoolType": {
     "university": "University",
@@ -333,5 +335,56 @@
     "notFound": "School not found",
     "notFoundText": "This school doesn’t exist or isn’t published yet.",
     "backToSearch": "Back to school search"
+  },
+  "providerType": {
+    "government": "Government / JASSO",
+    "private_foundation": "Private foundation",
+    "local_government": "Local government",
+    "school": "School"
+  },
+  "scholarships": {
+    "eyebrow": "Scholarships · 奨学金",
+    "searchLabel": "Search scholarships",
+    "searchPlaceholder": "Scholarship or provider name",
+    "provider": "Provider",
+    "all": "All",
+    "sort": {
+      "deadline": "Deadline (soonest)",
+      "amount": "Amount (highest)",
+      "name": "Name (A–Z)"
+    },
+    "count_one": "{{count}} scholarship",
+    "count_other": "{{count}} scholarships",
+    "noResults": "No scholarships match these filters.",
+    "amount": "Amount",
+    "period": "Period",
+    "closed": "Closed",
+    "details": "Details",
+    "detailsFor": "Details: {{name}}",
+    "eligibility": "Eligibility",
+    "flag": {
+      "language_school_ok": "Studying at a language school",
+      "apply_before_entry": "Apply before entering school",
+      "can_combine": "Can combine with others"
+    },
+    "minAmount": "Minimum amount / month",
+    "anyAmount": "Any amount",
+    "atLeast": "{{amount}} or more",
+    "forSchool": "Scholarships for",
+    "showAll": "Show all scholarships"
+  },
+  "scholarshipDetail": {
+    "notFound": "Scholarship not found",
+    "backToList": "Back to scholarships",
+    "whoCanApply": "Who can apply",
+    "jlpt": "JLPT {{level}} or above",
+    "noJlpt": "No JLPT level required",
+    "confirm": "Always confirm the details and conditions on the provider’s official page before applying.",
+    "application": "Application",
+    "opens": "Opens",
+    "officialPage": "Official page",
+    "forSchools": "For students of",
+    "aboutText": "Entered and checked by the NxtStep team from the provider’s official page.",
+    "source": "Source page"
   }
 }

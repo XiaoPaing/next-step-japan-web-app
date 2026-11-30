@@ -1,10 +1,11 @@
-import { Search, SlidersHorizontal, X } from 'lucide-react'
+import { SlidersHorizontal, X } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import { Alert } from '@/components/form/Alert'
 import { Pagination } from '@/components/Pagination'
+import { SearchBox } from '@/components/SearchBox'
 import {
   filtersToQuery,
   PER_PAGE,
@@ -71,7 +72,12 @@ export function SchoolSearchPage() {
           <h1 className="text-3xl sm:text-4xl">{t('pages.schools.title')}</h1>
           <p className="mt-2 text-muted">{t('pages.schools.subtitle')}</p>
         </div>
-        <SearchBox value={filters.q} onSearch={(q) => update({ q })} />
+        <SearchBox
+          value={filters.q}
+          onSearch={(q) => update({ q })}
+          label={t('schools.searchLabel')}
+          placeholder={t('schools.searchPlaceholder')}
+        />
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-[260px_1fr]">
@@ -166,49 +172,6 @@ export function SchoolSearchPage() {
         </FilterSheet>
       )}
     </div>
-  )
-}
-
-/** Search box: searches after you stop typing for a moment (not on every key). */
-function SearchBox({ value, onSearch }: { value: string; onSearch: (q: string) => void }) {
-  const { t } = useTranslation()
-  const [text, setText] = useState(value)
-  const [lastValue, setLastValue] = useState(value)
-
-  // The URL changed from outside (e.g. Reset): show the new value.
-  if (value !== lastValue) {
-    setLastValue(value)
-    setText(value)
-  }
-
-  useEffect(() => {
-    if (text.trim() === value.trim()) return
-    const timer = setTimeout(() => onSearch(text), 350)
-    return () => clearTimeout(timer)
-  }, [text, value, onSearch])
-
-  return (
-    <form
-      role="search"
-      className="relative w-full md:max-w-sm"
-      onSubmit={(e) => {
-        e.preventDefault()
-        onSearch(text)
-      }}
-    >
-      <Search
-        className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted"
-        aria-hidden="true"
-      />
-      <input
-        type="search"
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        placeholder={t('schools.searchPlaceholder')}
-        aria-label={t('schools.searchLabel')}
-        className="w-full rounded-xl border border-line bg-white py-3 pl-12 pr-4 text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
-      />
-    </form>
   )
 }
 
