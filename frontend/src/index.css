@@ -52,6 +52,16 @@
   h3 {
     @apply font-extrabold tracking-tight;
   }
+  /*
+   * Japanese line breaking: don't split words in the middle (auto-phrase, newer
+   * browsers), and follow the strict Japanese rules (no line starting with 。、ー).
+   */
+  :lang(ja) {
+    line-break: strict;
+  }
+  :lang(ja) :is(h1, h2, h3, p, li, dd) {
+    word-break: auto-phrase;
+  }
   /* Visible keyboard focus everywhere (HLD §10 accessibility) */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-500;

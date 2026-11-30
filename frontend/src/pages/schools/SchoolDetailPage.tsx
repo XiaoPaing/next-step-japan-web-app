@@ -152,7 +152,10 @@ function SchoolView({ school }: { school: SchoolDetail }) {
                   <span className="mx-2 font-light text-line sm:mx-3" aria-hidden="true">
                     |
                   </span>
-                  <span className="text-brand-600">{school.name_en}</span>
+                  {/* Both names on purpose (design p.7); lang="en" so screen readers say it in English */}
+                  <span lang="en" className="text-brand-600">
+                    {school.name_en}
+                  </span>
                 </>
               )}
             </h1>

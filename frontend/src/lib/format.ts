@@ -41,6 +41,17 @@ export function pickText(
   return { text: ja || en || '', jaOnly: false }
 }
 
+/** Same as pickText, for lists (e.g. tags): Japanese list in Japanese, else English. */
+export function pickList(ja: string[], en: string[], lang: Language): string[] {
+  if (lang === 'ja') return ja.length > 0 ? ja : en
+  return en.length > 0 ? en : ja
+}
+
+/** 1,200 / 1,200 – numbers in the site's language (not the browser's). */
+export function formatNumber(value: number, lang: Language): string {
+  return new Intl.NumberFormat(lang === 'ja' ? 'ja-JP' : 'en-US').format(value)
+}
+
 /** "Sat · 10:00–15:00" / "土 · 10:00〜15:00" in Japan time. */
 export function formatEventTime(start: string, end: string | null, lang: Language): string {
   const locale = lang === 'ja' ? 'ja-JP' : 'en-US'

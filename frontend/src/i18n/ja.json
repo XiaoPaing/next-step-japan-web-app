@@ -7,7 +7,9 @@
     "japanese": "日本語",
     "myPage": "マイページ",
     "privacy": "プライバシーポリシー",
-    "admin": "管理ダッシュボード"
+    "admin": "管理ダッシュボード",
+    "footer": "フッター",
+    "home": "NxtStep ホーム"
   },
   "auth": {
     "signIn": "ログイン",
@@ -141,7 +143,7 @@
     "email": "メールアドレス",
     "password": "パスワード",
     "displayName": "表示名",
-    "displayNamePlaceholder": "例：Hset",
+    "displayNamePlaceholder": "例：さくら",
     "passwordPlaceholder": "8文字以上",
     "preferredLanguage": "使用言語",
     "newPassword": "新しいパスワード",
@@ -154,7 +156,8 @@
     "working": "お待ちください…",
     "showPassword": "パスワードを表示",
     "hidePassword": "パスワードを隠す",
-    "agree": "<link>プライバシーポリシー</link>に同意します。"
+    "agree": "<link>プライバシーポリシー</link>に同意します。",
+    "checkField": "この項目を確認してください。"
   },
   "errors": {
     "generic": "問題が発生しました。もう一度お試しください。",
@@ -343,7 +346,7 @@
     "school": "学校"
   },
   "scholarships": {
-    "eyebrow": "Scholarships · 奨学金",
+    "eyebrow": "奨学金",
     "searchLabel": "奨学金を検索",
     "searchPlaceholder": "奨学金名・団体名",
     "provider": "提供元",
@@ -386,5 +389,12 @@
     "forSchools": "対象の学校",
     "aboutText": "NxtStepチームが提供元の公式ページをもとに入力・確認しています。",
     "source": "出典ページ"
+  },
+  "ejuSubject": {
+    "japanese": "日本語",
+    "science": "理科",
+    "japan_and_world": "総合科目",
+    "math1": "数学コース1",
+    "math2": "数学コース2"
   }
 }

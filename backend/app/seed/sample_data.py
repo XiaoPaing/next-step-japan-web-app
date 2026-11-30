@@ -28,8 +28,9 @@ SAMPLE_URL = "https://example.com/sample"
 SAMPLE_NOTE_EN = "(Sample data for development. This school does not exist.)"
 SAMPLE_NOTE_JA = "（開発用のサンプルデータです。実在の学校ではありません。）"
 
-EJU_JFL_MATH1 = ["Japanese as a Foreign Language", "Mathematics Course 1"]
-EJU_JFL_SCI_MATH2 = ["Japanese as a Foreign Language", "Science", "Mathematics Course 2"]
+# EJU subject codes (see EjuSubject): 日本語 + 数学コース1, or 日本語 + 理科 + 数学コース2
+EJU_JFL_MATH1 = ["japanese", "math1"]
+EJU_JFL_SCI_MATH2 = ["japanese", "science", "math2"]
 
 
 def build_schools(today: date, verified_at) -> list[School]:
@@ -169,7 +170,7 @@ def build_schools(today: date, verified_at) -> list[School]:
                     name_en="International student admission",
                     exam_types=["eju", "documents", "essay"],
                     eju_required=True,
-                    eju_subjects=["Japanese as a Foreign Language"],
+                    eju_subjects=["japanese"],
                     jlpt_min_level=1,
                     application_start=d(10),
                     application_end=d(40),
@@ -550,7 +551,8 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             language_school_ok=True,
             can_combine=False,
             jlpt_min_level=2,
-            tags=["Language school OK", "JLPT N2+"],
+            tags_en=["Language school OK", "JLPT N2+"],
+            tags_ja=["日本語学校在学中OK", "JLPT N2以上"],
             application_start=d(5),
             application_end=d(45),
             url=f"{SAMPLE_URL}/gov",
@@ -568,7 +570,8 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             period_ja="2年間",
             period_en="2 years",
             apply_before_entry=True,
-            tags=["Apply before entry", "Interview"],
+            tags_en=["Apply before entry", "Interview"],
+            tags_ja=["入学前に応募", "面接あり"],
             application_start=d(0),
             application_end=d(21),
             url=f"{SAMPLE_URL}/sakura",
@@ -586,7 +589,8 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             period_ja="1年間",
             period_en="1 year",
             can_combine=True,
-            tags=["Live in the area"],
+            tags_en=["Live in the area"],
+            tags_ja=["区内在住"],
             application_start=d(15),
             application_end=d(50),
             url=f"{SAMPLE_URL}/ward",
@@ -604,7 +608,8 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             period_ja="1年間（更新可）",
             period_en="1 year (renewable)",
             can_combine=True,
-            tags=["Enrolled students", "Grades"],
+            tags_en=["Enrolled students", "Grades"],
+            tags_ja=["在学生", "成績基準あり"],
             application_start=d(60),
             application_end=d(90),
             url=f"{SAMPLE_URL}/minato/reduction",
@@ -623,7 +628,8 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             period_ja="1年間",
             period_en="1 year",
             jlpt_min_level=2,
-            tags=["IT majors", "Essay"],
+            tags_en=["IT majors", "Essay"],
+            tags_ja=["IT系学科", "作文あり"],
             application_start=d(3),
             application_end=d(33),
             url=f"{SAMPLE_URL}/mirai",
@@ -640,7 +646,8 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             amount=200_000,
             period_ja="1年次のみ",
             period_en="First year only",
-            tags=["First year only"],
+            tags_en=["First year only"],
+            tags_ja=["1年次のみ"],
             application_start=d(-5),
             application_end=d(25),
             url=f"{SAMPLE_URL}/shibuya/sch",

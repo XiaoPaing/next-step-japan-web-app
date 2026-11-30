@@ -77,7 +77,7 @@ def test_full_school_with_children(db):
         year=2027,
         exam_types=["eju", "documents", "interview"],
         eju_required=True,
-        eju_subjects=["Japanese as a Foreign Language", "Math Course 1"],
+        eju_subjects=["japanese", "math1"],
         jlpt_min_level=2,
         application_start=date(2026, 11, 1),
         application_end=date(2026, 12, 15),
@@ -242,4 +242,16 @@ def test_major_code_is_unique_within_a_school(db):
 
     expect_db_error(
         db, lambda: db.session.add(Major(school=first, code="law", name_ja="法学部2", field="law"))
+    )
+
+
+def test_unknown_eju_subject_is_refused(db):
+    major = Major(school=make_school(db), code="law", name_ja="法学部", field="law")
+    db.session.add(major)
+    db.session.flush()
+    expect_db_error(
+        db,
+        lambda: db.session.add(
+            Admission(major=major, year=2027, eju_subjects=["Japanese as a Foreign Language"])
+        ),
     )

@@ -8,7 +8,7 @@ import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import { ApiError } from '@/lib/api'
 import { errorMessage } from '@/lib/errors'
-import { daysUntil, formatDate, pickText } from '@/lib/format'
+import { daysUntil, formatDate, pickList, pickText } from '@/lib/format'
 import { TYPE_MARK } from '@/lib/schoolDisplay'
 import { ELIGIBILITY_FLAGS, type ScholarshipDetail, useScholarship } from '@/lib/scholarships'
 
@@ -115,9 +115,9 @@ function ScholarshipView({ scholarship: s }: { scholarship: ScholarshipDetail })
             </li>
           </ul>
 
-          {s.tags.length > 0 && (
+          {pickList(s.tags_ja, s.tags_en, lang).length > 0 && (
             <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t('schools.tags')}>
-              {s.tags.map((tag) => (
+              {pickList(s.tags_ja, s.tags_en, lang).map((tag) => (
                 <li key={tag} className="chip border border-line bg-white font-medium">
                   {tag}
                 </li>

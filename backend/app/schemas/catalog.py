@@ -210,7 +210,8 @@ class ScholarshipCardSchema(ScholarshipSummarySchema, PublicInfoSchema):
     apply_before_entry = fields.Boolean()
     can_combine = fields.Boolean()
     jlpt_min_level = JlptLevel(allow_none=True)
-    tags = fields.List(fields.String())
+    tags_en = fields.List(fields.String())
+    tags_ja = fields.List(fields.String())
     application_start = fields.Date(allow_none=True)
 
 

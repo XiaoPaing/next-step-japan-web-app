@@ -60,7 +60,7 @@ function majorDetail(id: number, name: string, overrides: Partial<MajorDetail> =
       {
         id: 100 + id, year: 2027, name_ja: '私費外国人留学生入試', name_en: 'International student admission',
         exam_types: ['eju', 'documents', 'interview'], eju_required: true,
-        eju_subjects: ['Japanese as a Foreign Language', 'Mathematics Course 1'], jlpt_min_level: 'N2',
+        eju_subjects: ['japanese', 'math1'], jlpt_min_level: 'N2',
         application_start: '2026-12-10', application_end: '2027-01-09', exam_date: '2027-01-29',
         result_date: '2027-02-13', last_verified_at: null, source_url: null,
       },

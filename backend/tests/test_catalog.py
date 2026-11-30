@@ -211,7 +211,7 @@ def test_major_detail_with_admissions(client, seeded):
     assert route["year"] == 2027
     assert route["exam_types"] == ["eju", "documents", "interview"]
     assert route["jlpt_min_level"] == "N2"
-    assert route["eju_subjects"][0] == "Japanese as a Foreign Language"
+    assert route["eju_subjects"] == ["japanese", "science", "math2"]
 
 
 def test_major_of_a_draft_school_is_not_found(client, seeded):
@@ -235,7 +235,8 @@ def test_scholarship_list(client, seeded):
     assert body["total"] == 6
     card = next(i for i in body["items"] if i["slug"] == "sample-gov-study")
     assert card["amount"] == 48_000 and card["amount_type"] == "monthly"
-    assert card["tags"] == ["Language school OK", "JLPT N2+"]
+    assert card["tags_en"] == ["Language school OK", "JLPT N2+"]
+    assert card["tags_ja"] == ["日本語学校在学中OK", "JLPT N2以上"]
     assert card["jlpt_min_level"] == "N2"
 
 

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import type { Admission, MajorDetail } from '@/lib/catalog'
-import { formatDate, formatYen, pickText } from '@/lib/format'
+import { formatDate, formatNumber, formatYen, pickText } from '@/lib/format'
 
 /** One number box: "Capacity / 120" (design p.7). */
 function Stat({ label, value }: { label: string; value: string }) {
@@ -47,7 +47,7 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
       {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
 
       <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label={t('major.capacity')} value={major.capacity?.toLocaleString() ?? noData} />
+        <Stat label={t('major.capacity')} value={major.capacity !== null ? formatNumber(major.capacity, lang) : noData} />
         <Stat
           label={t('major.intlQuota')}
           value={major.intl_quota !== null ? t('major.seats', { count: major.intl_quota }) : noData}
@@ -100,7 +100,7 @@ function AdmissionRoute({
       t('major.ejuSubjects'),
       route.eju_required
         ? route.eju_subjects.length > 0
-          ? route.eju_subjects.join(', ')
+          ? route.eju_subjects.map((code) => t(`ejuSubject.${code}`)).join(', ')
           : t('major.ejuRequired')
         : t('major.ejuNotRequired'),
     ],

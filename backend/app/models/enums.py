@@ -69,6 +69,16 @@ class AmountType(StrEnum):
     TUITION_REDUCTION = "tuition_reduction"
 
 
+class EjuSubject(StrEnum):
+    """EJU (日本留学試験) subjects. Stored as codes; the website translates them."""
+
+    JAPANESE = "japanese"  # 日本語 (Japanese as a Foreign Language)
+    SCIENCE = "science"  # 理科 (physics / chemistry / biology)
+    JAPAN_AND_WORLD = "japan_and_world"  # 総合科目 (Japan and the World)
+    MATH1 = "math1"  # 数学コース1
+    MATH2 = "math2"  # 数学コース2
+
+
 class ExamType(StrEnum):
     EJU = "eju"
     OWN_EXAM = "own_exam"

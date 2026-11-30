@@ -7,7 +7,9 @@
     "japanese": "Japanese",
     "myPage": "My page",
     "privacy": "Privacy policy",
-    "admin": "Admin dashboard"
+    "admin": "Admin dashboard",
+    "footer": "Footer",
+    "home": "NxtStep home"
   },
   "auth": {
     "signIn": "Sign in",
@@ -154,7 +156,8 @@
     "working": "Please wait…",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "agree": "I agree to the <link>privacy policy</link>."
+    "agree": "I agree to the <link>privacy policy</link>.",
+    "checkField": "Please check this field."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -386,5 +389,12 @@
     "forSchools": "For students of",
     "aboutText": "Entered and checked by the NxtStep team from the provider’s official page.",
     "source": "Source page"
+  },
+  "ejuSubject": {
+    "japanese": "Japanese as a Foreign Language",
+    "science": "Science",
+    "japan_and_world": "Japan and the World",
+    "math1": "Mathematics Course 1",
+    "math2": "Mathematics Course 2"
   }
 }

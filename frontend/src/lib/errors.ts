@@ -17,9 +17,17 @@ export function errorMessage(error: unknown, t: TFunction): string {
   return t('errors.generic')
 }
 
-/** Field errors from a 422 response: {email: "Not a valid email address."} */
-export function fieldErrors(error: unknown): Record<string, string> {
+/**
+ * Field errors from a 422 response: {email: "Not a valid email address."}
+ * The server writes these in English, so in Japanese a general message is shown.
+ */
+export function fieldErrors(error: unknown, t: TFunction, lang: string): Record<string, string> {
   if (!(error instanceof ApiError) || error.status !== 422) return {}
   const json = (error.details as { json?: Record<string, string[]> } | undefined)?.json ?? {}
-  return Object.fromEntries(Object.entries(json).map(([field, messages]) => [field, messages[0]]))
+  return Object.fromEntries(
+    Object.entries(json).map(([field, messages]) => [
+      field,
+      lang === 'ja' ? t('form.checkField') : messages[0],
+    ]),
+  )
 }

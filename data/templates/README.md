@@ -26,6 +26,7 @@ Fill them in **in this order**: schools → campuses → majors → admissions �
 | Date + time | `YYYY-MM-DD HH:MM`, **Japan time**, 24-hour | `2026-12-12 13:30` |
 | JLPT level | `N1` … `N5`, or empty if not required | `N2` |
 | List | values separated by `;` | `eju;documents;interview` |
+| Text in two languages | a `_ja` and an `_en` column; fill both when you can | `name_ja` / `name_en`, `tags_ja` / `tags_en` |
 | Unknown | leave the cell **empty**. Never guess. | |
 
 Every row should have a `source_url`: the official page or 募集要項 PDF you copied the data from. Admins check against it, and students see it on the site.
@@ -43,6 +44,8 @@ Every row should have a `source_url`: the official page or 募集要項 PDF you 
 **`degree`** (majors): `bachelor` (学士) · `associate` (短期大学士) · `diploma` (専門士) · `advanced_diploma` (高度専門士)
 
 **`exam_types`** (admissions, a list): `eju` · `own_exam` (学校独自試験) · `interview` (面接) · `essay` (小論文) · `documents` (書類選考)
+
+**`eju_subjects`** (admissions, a list): `japanese` (日本語) · `science` (理科) · `japan_and_world` (総合科目) · `math1` (数学コース1) · `math2` (数学コース2)
 
 **`provider_type`** (scholarships): `government` (incl. JASSO) · `private_foundation` · `local_government` · `school`
 

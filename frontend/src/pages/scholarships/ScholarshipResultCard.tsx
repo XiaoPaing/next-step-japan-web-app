@@ -4,7 +4,7 @@ import { Link } from 'react-router'
 
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
-import { daysUntil, formatDate, pickText } from '@/lib/format'
+import { daysUntil, formatDate, pickList, pickText } from '@/lib/format'
 import { scholarshipAmount } from '@/lib/schoolDisplay'
 import type { ScholarshipCard } from '@/lib/scholarships'
 
@@ -52,9 +52,9 @@ export function ScholarshipResultCard({ scholarship }: { scholarship: Scholarshi
         <AmountPeriod scholarship={scholarship} lang={lang} />
       </div>
 
-      {scholarship.tags.length > 0 && (
+      {pickList(scholarship.tags_ja, scholarship.tags_en, lang).length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t('schools.tags')}>
-          {scholarship.tags.map((tag) => (
+          {pickList(scholarship.tags_ja, scholarship.tags_en, lang).map((tag) => (
             <li key={tag} className="chip border border-line bg-white font-medium text-ink">
               {tag}
             </li>

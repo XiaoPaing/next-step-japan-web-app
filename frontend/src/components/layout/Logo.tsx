@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
 /** The NxtStep mark: an "N" with a coral arrow pointing up (from the UI design). */
@@ -31,8 +32,9 @@ interface LogoProps {
 }
 
 export function Logo({ tone = 'light' }: LogoProps) {
+  const { t } = useTranslation()
   return (
-    <Link to="/" className="inline-flex items-center gap-2" aria-label="NxtStep home">
+    <Link to="/" className="inline-flex items-center gap-2" aria-label={t('nav.home')}>
       <LogoMark />
       <span className="text-lg font-extrabold tracking-tight">
         <span className={tone === 'light' ? 'text-ink' : 'text-white'}>Nxt</span>

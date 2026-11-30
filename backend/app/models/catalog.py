@@ -15,6 +15,7 @@ from app.extensions import db
 from app.models.base import PublicDataMixin, TimestampMixin
 from app.models.enums import (
     AmountType,
+    EjuSubject,
     ExamType,
     Ownership,
     ProviderType,
@@ -185,6 +186,7 @@ class Admission(PublicDataMixin, TimestampMixin, db.Model):
     eju_required: Mapped[bool] = mapped_column(
         nullable=False, default=False, server_default=sa.false()
     )
+    # EJU subject codes, e.g. ["japanese", "science", "math2"] (see EjuSubject)
     eju_subjects: Mapped[list[str]] = mapped_column(
         ARRAY(sa.String(64)), nullable=False, default=list, server_default="{}"
     )
@@ -208,6 +210,12 @@ class Admission(PublicDataMixin, TimestampMixin, db.Model):
                 ", ".join(f"'{e.value}'" for e in ExamType)
             ),
             name="exam_types_allowed",
+        ),
+        sa.CheckConstraint(
+            "eju_subjects <@ ARRAY[{}]::varchar[]".format(
+                ", ".join(f"'{s.value}'" for s in EjuSubject)
+            ),
+            name="eju_subjects_allowed",
         ),
         sa.CheckConstraint(
             "application_end IS NULL OR application_start IS NULL "
@@ -248,8 +256,12 @@ class Scholarship(PublicDataMixin, TimestampMixin, db.Model):
         nullable=False, default=False, server_default=sa.false()
     )
     jlpt_min_level: Mapped[int | None] = mapped_column(sa.SmallInteger)
-    # Short labels shown on the card, e.g. ["IT majors", "Essay"]
-    tags: Mapped[list[str]] = mapped_column(
+    # Short labels shown on the card, in both languages like every other text:
+    # tags_en ["IT majors", "Essay"], tags_ja ["IT系学科", "作文"]
+    tags_en: Mapped[list[str]] = mapped_column(
+        ARRAY(sa.String(50)), nullable=False, default=list, server_default="{}"
+    )
+    tags_ja: Mapped[list[str]] = mapped_column(
         ARRAY(sa.String(50)), nullable=False, default=list, server_default="{}"
     )
     eligibility_json: Mapped[dict] = mapped_column(

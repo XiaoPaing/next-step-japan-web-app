@@ -1,0 +1,160 @@
+/**
+ * Japanese check (step 1.7): every page, shown in Japanese with Japanese data,
+ * must not contain English words, in the text or in screen-reader labels.
+ *
+ * If this fails after you add a page or a text, put the text in ja.json (or, for
+ * a word that is really English on purpose, wrap it in an element with lang="en").
+ */
+import { screen } from '@testing-library/react'
+import i18n from 'i18next'
+import { beforeEach, describe, expect, it } from 'vitest'
+
+import type { MajorDetail, Meta, SchoolDetail } from '@/lib/catalog'
+import type { ScholarshipDetail } from '@/lib/scholarships'
+import { makeUser, signedInAs } from '@/test/mockApi'
+import { renderApp } from '@/test/render'
+
+/** Words that are fine on a Japanese page. */
+const ALLOWED = new Set([
+  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN',
+])
+
+/** All English words on the page (outside lang="en" parts), except allowed ones. */
+function englishWords(root: HTMLElement = document.body): string[] {
+  const found = new Set<string>()
+  const collect = (text: string | null) => {
+    const cleaned = (text ?? '')
+      .replace(/https?:\/\/\S+/g, ' ') // links
+      .replace(/\S+@\S+/g, ' ') // email addresses
+      .replace(/\bv\d[\d.]*/g, ' ') // version numbers like v0.1.0
+    for (const [word] of cleaned.matchAll(/[A-Za-z][A-Za-z’']+/g)) {
+      if (!ALLOWED.has(word)) found.add(word)
+    }
+  }
+  const skip = (el: Element | null) => Boolean(el?.closest('[lang="en"], script, style, svg'))
+
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    if (!skip(walker.currentNode.parentElement)) collect(walker.currentNode.textContent)
+  }
+  for (const el of root.querySelectorAll('[aria-label], [placeholder], [title], [alt]')) {
+    if (skip(el)) continue
+    for (const attr of ['aria-label', 'placeholder', 'title', 'alt']) collect(el.getAttribute(attr))
+  }
+  return [...found].sort()
+}
+
+// ---------- Japanese sample data ----------
+
+const META: Meta = {
+  prefectures: [{ code: 'tokyo', name_en: 'Tokyo', name_ja: '東京都', region: 'kanto' }],
+  regions: ['kanto'],
+  fields: ['it', 'business', 'design', 'japanese', 'engineering'],
+  school_types: ['university', 'junior_college', 'vocational', 'college'],
+  ownerships: ['private'],
+  exam_types: ['eju'],
+  provider_types: ['government'],
+}
+
+const campus = { id: 1, name_ja: '芝浦キャンパス', name_en: 'Shibaura', prefecture: 'tokyo', city_ja: '港区', city_en: 'Minato' }
+const major = {
+  id: 10, code: 'cs', faculty_ja: '情報科学部', faculty_en: 'Faculty of Informatics', name_ja: '情報科学科',
+  name_en: 'Computer Science', field: 'it', degree: 'bachelor', duration_years: 4, capacity: 1200,
+  intl_quota: 20, tuition_yearly: 1_380_000, entrance_fee: 250_000, campus, last_verified_at: null, source_url: null,
+}
+const SCHOOL: SchoolDetail = {
+  id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato International University',
+  ownership: 'private', prefecture: 'tokyo', city_ja: '港区', city_en: 'Minato', has_english_program: true,
+  has_dormitory: true, emblem_url: null, majors_count: 1, tuition_min: 1_380_000, next_deadline: '2099-01-09',
+  next_open_campus: new Date(Date.now() + 5 * 86_400_000).toISOString(), jlpt_easiest: 'N2', eju_required: true,
+  last_verified_at: '2026-11-30T00:00:00Z', source_url: 'https://example.com/a', website: 'https://example.com',
+  intl_student_page: 'https://example.com/intl', description_ja: '東京都心の大学です。', description_en: 'A university.',
+  photo_url: null, campuses: [campus], majors: [major],
+  upcoming_events: [{
+    id: 5, title_ja: '留学生向けオープンキャンパス', title_en: 'Open Campus', start_at: '2099-12-12T01:00:00Z',
+    end_at: '2099-12-12T06:00:00Z', place_ja: '芝浦キャンパス', place_en: 'Shibaura', is_online: false,
+    for_international: true, reservation_url: 'https://example.com/oc', last_verified_at: null, source_url: null,
+  }],
+  scholarships: [{
+    id: 3, slug: 'reduction', name_ja: '授業料減免', name_en: 'Tuition Reduction', provider_type: 'school',
+    amount_type: 'tuition_reduction', amount: null, reduction_rate: 30, period_ja: '1年間', period_en: '1 year',
+    application_end: null,
+  }],
+}
+const MAJOR: MajorDetail = {
+  ...major, description_ja: null, description_en: null,
+  school: { id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato', prefecture: 'tokyo' },
+  admissions: [{
+    id: 100, year: 2027, name_ja: '私費外国人留学生入試', name_en: 'International admission',
+    exam_types: ['eju', 'own_exam', 'interview', 'essay', 'documents'], eju_required: true,
+    eju_subjects: ['japanese', 'science', 'japan_and_world', 'math1', 'math2'], jlpt_min_level: 'N2',
+    application_start: '2099-01-01', application_end: '2099-01-09', exam_date: '2099-01-29',
+    result_date: '2099-02-13', last_verified_at: null, source_url: null,
+  }],
+}
+const SCHOLARSHIP: ScholarshipDetail = {
+  id: 1, slug: 'sakura', name_ja: 'さくら奨学金', name_en: 'Sakura Scholarship', provider_type: 'private_foundation',
+  provider_ja: 'さくら財団', provider_en: 'Sakura Foundation', amount_type: 'monthly', amount: 50_000,
+  reduction_rate: null, period_ja: '2年間', period_en: '2 years', language_school_ok: true, apply_before_entry: true,
+  can_combine: false, jlpt_min_level: 'N2', tags_en: ['Interview'], tags_ja: ['面接あり'],
+  application_start: '2099-01-01', application_end: '2099-12-21', last_verified_at: '2026-11-30T00:00:00Z',
+  source_url: 'https://example.com/s', description_ja: '留学生のための奨学金です。', description_en: 'A scholarship.',
+  url: 'https://example.com/s', schools: [{ id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato', prefecture: 'tokyo' }],
+}
+
+const page = <T,>(items: T[]) => [200, { items, total: 45, page: 1, per_page: 20 }] as [number, unknown]
+
+const API: Record<string, [number, unknown]> = {
+  'GET /meta': [200, META],
+  'GET /schools': page([SCHOOL]),
+  'GET /schools/minato-intl': [200, SCHOOL],
+  'GET /schools/1': [200, SCHOOL],
+  'GET /majors/10': [200, MAJOR],
+  'GET /scholarships': page([SCHOLARSHIP]),
+  'GET /scholarships/sakura': [200, SCHOLARSHIP],
+}
+
+// ---------- The check, page by page ----------
+
+beforeEach(async () => {
+  await i18n.changeLanguage('ja')
+})
+
+describe('every page in Japanese has no English left', () => {
+  it.each([
+    ['/', 'NxtStep'],
+    ['/schools', '港国際大学'],
+    ['/schools/minato-intl', '数学コース1'],
+    ['/scholarships?school=1', 'さくら奨学金'],
+    ['/scholarships/sakura', '留学生のための奨学金です。'],
+    ['/signin', 'パスワードを忘れた方'],
+    ['/signup', 'アカウントを作成'],
+    ['/forgot-password', '再設定リンクを送る'],
+    ['/reset-password?token=x', '新しいパスワードを設定'],
+    ['/verify-email', 'リンクが正しくありません'],
+    ['/compare', '比較'],
+    ['/does-not-exist', 'ページが見つかりません'],
+  ])('%s', async (path, waitForText) => {
+    await renderApp(path, { api: API })
+    // Wait until the page's data is shown, then look for English.
+    await screen.findAllByText(new RegExp(waitForText))
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it('signed-in pages (header menu, My page, unconfirmed-email bar)', async () => {
+    await renderApp('/me', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja', email_verified: false })) } })
+    await screen.findByText(/メールアドレスを確認してください/)
+    screen.getByRole('button', { name: /マイページ/ }).click()
+    await screen.findByRole('menuitem', { name: 'ログアウト' })
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it('admin area', async () => {
+    await renderApp('/admin', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })) } })
+    await screen.findByRole('heading', { name: '管理ダッシュボード' })
+
+    expect(englishWords()).toEqual([])
+  })
+})

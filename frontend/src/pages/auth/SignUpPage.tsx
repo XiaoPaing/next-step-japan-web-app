@@ -36,7 +36,7 @@ export function SignUpPage() {
         agree_privacy: agree,
       }),
     onSuccess: () => navigate(next, { replace: true }),
-    onError: (error) => setErrors(fieldErrors(error)),
+    onError: (error) => setErrors(fieldErrors(error, t, currentLanguage())),
   })
 
   if (auth.status === 'signedIn' && !mutation.isPending) return <Navigate to={next} replace />
@@ -53,7 +53,8 @@ export function SignUpPage() {
   }
 
   // A 422 is shown next to each field; other errors (e.g. email taken) at the top.
-  const showTopError = mutation.isError && Object.keys(fieldErrors(mutation.error)).length === 0
+  const showTopError =
+    mutation.isError && Object.keys(fieldErrors(mutation.error, t, currentLanguage())).length === 0
 
   return (
     <>
@@ -111,7 +112,8 @@ export function SignUpPage() {
                   onChange={() => setLang(value)}
                   className="sr-only"
                 />
-                {value === 'en' ? 'English' : '日本語'}
+                {/* Each language's name in that language, marked so screen readers say it right */}
+                <span lang={value}>{value === 'en' ? 'English' : '日本語'}</span>
               </label>
             ))}
           </div>

@@ -26,7 +26,8 @@ export interface ScholarshipCard extends ScholarshipSummary {
   apply_before_entry: boolean
   can_combine: boolean
   jlpt_min_level: JlptLevel | null
-  tags: string[]
+  tags_en: string[]
+  tags_ja: string[]
   application_start: string | null
   last_verified_at: string | null
   source_url: string | null

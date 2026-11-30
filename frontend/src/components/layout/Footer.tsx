@@ -16,7 +16,7 @@ export function Footer() {
             <Logo />
             <p className="mt-3 text-sm leading-relaxed text-muted">{t('footer.disclaimer')}</p>
           </div>
-          <nav aria-label="Footer">
+          <nav aria-label={t('nav.footer')}>
             <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
               {MAIN_NAV.map((item) => (
                 <li key={item.to}>
