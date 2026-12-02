@@ -169,3 +169,64 @@ export function useProposals(status: ProposalStatus = 'pending') {
     queryFn: ({ signal }) => api.get<Page<ProposalRow>>(`/admin/proposals?status=${status}`, signal),
   })
 }
+
+// ---------- CSV import (step 1.10) ----------
+
+export const IMPORT_KINDS = [
+  'schools',
+  'campuses',
+  'majors',
+  'admissions',
+  'scholarships',
+  'open_campus_events',
+] as const
+export type ImportKind = (typeof IMPORT_KINDS)[number]
+
+export interface RowError {
+  row: number
+  column: string
+  message: string
+}
+
+export interface ImportResult {
+  dry_run: boolean
+  job_id: number | null
+  rows_total: number
+  created: number
+  updated: number
+  proposed: number
+  unchanged: number
+  failed: number
+  errors: RowError[]
+}
+
+export interface ImportJob {
+  id: number
+  target_table: ImportKind
+  filename: string | null
+  status: 'running' | 'succeeded' | 'failed'
+  rows_total: number
+  rows_ok: number
+  rows_failed: number
+  started_at: string
+  finished_at: string | null
+  started_by_name: string | null
+  error_log: RowError[]
+}
+
+export type TemplateColumns = Record<ImportKind, { name: string; required: boolean }[]>
+
+export function useImportColumns() {
+  return useQuery({
+    queryKey: ['admin', 'imports', 'columns'],
+    queryFn: ({ signal }) => api.get<TemplateColumns>('/admin/imports/columns', signal),
+    staleTime: Infinity,
+  })
+}
+
+export function useImportHistory() {
+  return useQuery({
+    queryKey: ['admin', 'imports', 'history'],
+    queryFn: ({ signal }) => api.get<ImportJob[]>('/admin/imports', signal),
+  })
+}

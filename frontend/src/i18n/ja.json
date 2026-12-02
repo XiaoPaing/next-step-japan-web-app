@@ -273,6 +273,59 @@
       "unpublish": "非公開にする",
       "unpublished": "学生に非表示にしました。再度公開すると表示されます。",
       "confirmUnpublish": "学生にすぐ非表示にしますか？"
+    },
+    "import": {
+      "intro": "CSVテンプレートから、まとめてデータを追加・更新します。まずファイルを確認してください。インポートするまで何も保存されません。",
+      "kind": "インポートする種類",
+      "kinds": {
+        "schools": "学校",
+        "campuses": "キャンパス",
+        "majors": "学科",
+        "admissions": "入試方式",
+        "scholarships": "奨学金",
+        "open_campus_events": "オープンキャンパス"
+      },
+      "template": "テンプレートをダウンロード",
+      "file": "CSVファイル",
+      "check": "ファイルを確認",
+      "import": "インポート",
+      "headerProblem": "列がテンプレートと一致しません。",
+      "missingColumns": "足りない列",
+      "unknownColumns": "テンプレートにない列",
+      "checked_one": "{{count}}行を確認しました。まだ保存されていません。",
+      "checked_other": "{{count}}行を確認しました。まだ保存されていません。",
+      "done_one": "{{count}}行をインポートしました。",
+      "done_other": "{{count}}行をインポートしました。",
+      "stat": {
+        "created": "新しい下書き",
+        "updated": "更新した下書き",
+        "proposed": "確認に送信",
+        "unchanged": "変更なし",
+        "failed": "エラーのある行"
+      },
+      "goReview": "変更の確認へ",
+      "errors": "エラーのある行（スキップしました）",
+      "col": {
+        "row": "行",
+        "column": "列",
+        "problem": "問題",
+        "date": "日付",
+        "file": "ファイル",
+        "kind": "種類",
+        "rows": "行数",
+        "by": "実行者"
+      },
+      "rowsOk_one": "{{count}}行成功",
+      "rowsOk_other": "{{count}}行成功",
+      "rowsFailed_one": "{{count}}行エラー",
+      "rowsFailed_other": "{{count}}行エラー",
+      "history": "インポート履歴",
+      "noHistory": "まだインポートしていません。",
+      "howTitle": "ポイント",
+      "howOrder": "学校 → キャンパス → 学科 → 入試方式 → 奨学金 → イベントの順にインポートしてください。",
+      "howNew": "新しい行は下書きになります。公開中のデータの行は「変更の確認」に送られます。",
+      "howEmpty": "空欄のセルで値が消えることはありません。エラーのある行はスキップされます。",
+      "howExcel": "CSV UTF-8 と日本語Excel（Shift-JIS）のどちらでも使えます。最大5MB。"
     }
   },
   "authPanel": {
@@ -314,7 +367,12 @@
     "link_invalid": "リンクが正しくありません。リンク全体をコピーしたか確認してください。",
     "link_used": "このリンクはすでに使用されています。新しいリンクを受け取ってください。",
     "csrf_failed": "セキュリティチェックに失敗しました。もう一度ログインしてください。",
-    "validation_error": "正しく入力されていない項目があります。"
+    "validation_error": "正しく入力されていない項目があります。",
+    "csv_type": ".csvファイルを選んでください。",
+    "csv_empty": "ファイルが空です。",
+    "csv_encoding": "ファイルを CSV UTF-8 で保存してください。",
+    "csv_too_many_rows": "1ファイル5,000行までです。",
+    "file_too_large": "ファイルが5MBを超えています。"
   },
   "forbidden": {
     "title": "管理者専用",

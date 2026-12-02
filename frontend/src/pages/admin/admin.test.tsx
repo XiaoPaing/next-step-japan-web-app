@@ -59,9 +59,10 @@ describe('admin layout', () => {
     const nav = await screen.findByRole('navigation', { name: 'Admin menu' })
     expect(await within(nav).findByRole('link', { name: /Review changes\s*3/ })).toHaveAttribute('href', '/admin/review')
     expect(within(nav).getByRole('link', { name: /Schools & majors\s*1/ })).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: 'CSV import' })).toHaveAttribute('href', '/admin/import')
     // Later steps are shown but not clickable yet
-    expect(within(nav).queryByRole('link', { name: /CSV import/ })).not.toBeInTheDocument()
-    expect(within(nav).getByText('CSV import')).toBeInTheDocument()
+    expect(within(nav).queryByRole('link', { name: /Hot topics/ })).not.toBeInTheDocument()
+    expect(within(nav).getByText('Hot topics')).toBeInTheDocument()
     expect(within(nav).getByText('Admin Hset')).toBeInTheDocument()
   })
 })

@@ -55,14 +55,21 @@ export interface RequestOptions {
 
 async function send(method: Method, path: string, options: RequestOptions): Promise<Response> {
   const headers: Record<string, string> = { ...options.headers }
-  if (options.body !== undefined) headers['Content-Type'] = 'application/json'
+  // A file upload (FormData) sets its own Content-Type; everything else is JSON.
+  const isUpload = options.body instanceof FormData
+  if (options.body !== undefined && !isUpload) headers['Content-Type'] = 'application/json'
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`
   try {
     return await fetch(`${API_BASE}${path}`, {
       method,
       credentials: 'include',
       headers,
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      body:
+        options.body === undefined
+          ? undefined
+          : isUpload
+            ? (options.body as FormData)
+            : JSON.stringify(options.body),
       signal: options.signal,
     })
   } catch (err) {
@@ -111,4 +118,6 @@ export const api = {
   post: <T>(path: string, body?: unknown) => request<T>('POST', path, { body }),
   patch: <T>(path: string, body?: unknown) => request<T>('PATCH', path, { body }),
   delete: <T>(path: string) => request<T>('DELETE', path),
+  /** Send a file: api.upload('/admin/imports', formData) */
+  upload: <T>(path: string, form: FormData) => request<T>('POST', path, { body: form }),
 }

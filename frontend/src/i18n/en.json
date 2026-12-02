@@ -273,6 +273,59 @@
       "unpublish": "Unpublish",
       "unpublished": "Hidden from students. Publish again to show it.",
       "confirmUnpublish": "Hide this from students right away?"
+    },
+    "import": {
+      "intro": "Add or update many records at once from a CSV template. Check the file first: nothing is saved until you import.",
+      "kind": "What to import",
+      "kinds": {
+        "schools": "Schools",
+        "campuses": "Campuses",
+        "majors": "Majors",
+        "admissions": "Admission routes",
+        "scholarships": "Scholarships",
+        "open_campus_events": "Open campus events"
+      },
+      "template": "Download template",
+      "file": "CSV file",
+      "check": "Check file",
+      "import": "Import",
+      "headerProblem": "The columns don’t match the template.",
+      "missingColumns": "Missing",
+      "unknownColumns": "Not in the template",
+      "checked_one": "Checked {{count}} row. Nothing was saved yet.",
+      "checked_other": "Checked {{count}} rows. Nothing was saved yet.",
+      "done_one": "Imported {{count}} row.",
+      "done_other": "Imported {{count}} rows.",
+      "stat": {
+        "created": "New drafts",
+        "updated": "Drafts updated",
+        "proposed": "Sent to review",
+        "unchanged": "Unchanged",
+        "failed": "Rows with errors"
+      },
+      "goReview": "Go to Review changes",
+      "errors": "Rows with errors (skipped)",
+      "col": {
+        "row": "Row",
+        "column": "Column",
+        "problem": "Problem",
+        "date": "Date",
+        "file": "File",
+        "kind": "Type",
+        "rows": "Rows",
+        "by": "By"
+      },
+      "rowsOk_one": "{{count}} ok",
+      "rowsOk_other": "{{count}} ok",
+      "rowsFailed_one": "{{count}} error",
+      "rowsFailed_other": "{{count}} errors",
+      "history": "Import history",
+      "noHistory": "No imports yet.",
+      "howTitle": "Good to know",
+      "howOrder": "Import in this order: schools → campuses → majors → admission routes → scholarships → events.",
+      "howNew": "New rows become drafts. Rows for published records go to Review changes.",
+      "howEmpty": "An empty cell never deletes a value. Rows with errors are skipped.",
+      "howExcel": "CSV UTF-8 and Japanese Excel (Shift-JIS) files both work. Max 5 MB."
     }
   },
   "authPanel": {
@@ -314,7 +367,12 @@
     "link_invalid": "This link is not valid. Please check you copied the whole link.",
     "link_used": "This link was already used. Please ask for a new one.",
     "csrf_failed": "Security check failed. Please sign in again.",
-    "validation_error": "Some fields are not filled in correctly."
+    "validation_error": "Some fields are not filled in correctly.",
+    "csv_type": "Please choose a .csv file.",
+    "csv_empty": "The file is empty.",
+    "csv_encoding": "Please save the file as CSV UTF-8.",
+    "csv_too_many_rows": "At most 5,000 rows per file.",
+    "file_too_large": "The file is larger than 5 MB."
   },
   "forbidden": {
     "title": "Admins only",

@@ -57,4 +57,15 @@ Every row should have a `source_url`: the official page or 募集要項 PDF you 
 - **Excel changes `2027-01-09` to `2027/1/9`?** That's fine. The importer accepts both.
 - **Excel removes leading zeros or turns long numbers into `1.38E+06`?** Format the column as *Text* before typing.
 - One school can have many majors, and one major can have several admission routes (e.g. 一般 and 推薦). Use one row for each.
-- Uploading a file again doesn't create duplicates. Rows are matched by their codes, and only the changed fields go to the admin review queue (step 1.10).
+## Importing (admin page → CSV import)
+
+1. Choose the type, choose the file, click **Check file**. Nothing is saved yet: you see how many rows are new, changed or unchanged, and every error with its row and column.
+2. Fix the errors in the file (or not: rows with errors are simply skipped), then click **Import**.
+3. New rows become **drafts**. Rows for records that are already **published** don't change them: they go to **Review changes** for approval.
+
+Good to know:
+
+- **An empty cell means "not provided": it never deletes an existing value.** To clear a value, edit it on the admin page.
+- Uploading a file again doesn't create duplicates. Rows are matched by their codes (`slug`; school + `code` for majors; major + year + `name_ja` for admission routes; school + `title_ja` + `start_at` for events).
+- Files saved by Japanese Excel (Shift-JIS) work as well as CSV UTF-8.
+- At most 5 MB and 5,000 rows per file.

@@ -28,6 +28,7 @@ CODES = {
     403: "forbidden",
     404: "not_found",
     409: "conflict",
+    413: "file_too_large",
     422: "validation_error",
     429: "rate_limited",
     500: "internal_error",

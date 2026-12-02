@@ -75,19 +75,27 @@ def apply_values(table: str, obj, values: dict) -> None:
             setattr(obj, key, value)
 
 
-def create(table: str, obj, admin: User) -> None:
+def create(table: str, obj, admin: User, **audit_details) -> None:
     """Save a new record. It always starts as a draft."""
     obj.status = PublishStatus.DRAFT
     obj.updated_by = admin.id
     db.session.add(obj)
     db.session.flush()  # gives obj.id
-    audit(admin, "create", table, obj.id)
+    audit(admin, "create", table, obj.id, **audit_details)
 
 
-def save(table: str, obj, data: dict, admin: User) -> SaveResult:
-    """Save an admin's edit: directly for drafts, as proposals for published records.
+def save(
+    table: str,
+    obj,
+    data: dict,
+    admin: User,
+    source: ProposalSource = ProposalSource.ADMIN_EDIT,
+    import_job_id: int | None = None,
+) -> SaveResult:
+    """Save an edit: directly for drafts, as proposals for published records.
 
-    `data` holds only the fields the admin sent, already checked by the schema.
+    `data` holds only the fields that were sent, already checked by the schema.
+    `source` / `import_job_id` say where the change came from (admin form or CSV).
     """
     old = as_json(table, obj)
     new = as_json(table, data)
@@ -99,7 +107,7 @@ def save(table: str, obj, data: dict, admin: User) -> SaveResult:
     if obj.status == PublishStatus.DRAFT:
         apply_values(table, obj, {key: data[key] for key in changed})
         obj.updated_by = admin.id
-        audit(admin, "update_draft", table, obj.id, fields=changed)
+        audit(admin, "update_draft", table, obj.id, fields=changed, source=str(source))
         return SaveResult(applied=True, changed_fields=changed)
 
     change_set_id = str(uuid.uuid4())
@@ -121,7 +129,8 @@ def save(table: str, obj, data: dict, admin: User) -> SaveResult:
                 field=key,
                 old_value=old.get(key),
                 new_value=new[key],
-                source=ProposalSource.ADMIN_EDIT,
+                source=source,
+                import_job_id=import_job_id,
                 created_by=admin.id,
             )
         )

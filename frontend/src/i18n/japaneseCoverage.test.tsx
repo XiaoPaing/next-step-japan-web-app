@@ -6,6 +6,7 @@
  * a word that is really English on purpose, wrap it in an element with lang="en").
  */
 import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import i18n from 'i18next'
 import { beforeEach, describe, expect, it } from 'vitest'
 
@@ -16,7 +17,7 @@ import { renderApp } from '@/test/render'
 
 /** Words that are fine on a Japanese page. */
 const ALLOWED = new Set([
-  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV',
+  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB',
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */
@@ -157,6 +158,24 @@ describe('every page in Japanese has no English left', () => {
   it('admin area', async () => {
     await renderApp('/admin', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })) } })
     await screen.findByRole('heading', { name: '管理ダッシュボード' })
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it('admin: CSV import (with a result and row errors)', async () => {
+    await renderApp('/admin/import', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })),
+        'GET /admin/summary': [200, { pending_proposals: 0, draft_schools: 0, draft_scholarships: 0 }],
+        'GET /admin/imports/columns': [200, { schools: [{ name: 'slug', required: true }], campuses: [], majors: [], admissions: [], scholarships: [], open_campus_events: [] }],
+        'GET /admin/imports': [200, [{ id: 1, target_table: 'majors', filename: '学科.csv', status: 'succeeded', rows_total: 3, rows_ok: 2, rows_failed: 1, started_at: '2026-11-30T00:00:00Z', finished_at: null, started_by_name: 'さくら', error_log: [] }]],
+        'POST /admin/imports': [200, { dry_run: true, job_id: null, rows_total: 3, created: 1, updated: 0, proposed: 1, unchanged: 0, failed: 1, errors: [{ row: 3, column: 'prefecture', message: 'Must be one of: aichi, akita.' }] }],
+      },
+    })
+    await userEvent.setup().upload(await screen.findByLabelText(/CSVファイル/), new File(['slug\n'], 'a.csv'))
+    screen.getByRole('button', { name: 'ファイルを確認' }).click()
+    await screen.findByText(/3行を確認しました/)
 
     expect(englishWords()).toEqual([])
   })

@@ -81,6 +81,9 @@ class BaseConfig:
     MAIL_BACKEND = os.environ.get("MAIL_BACKEND", "console")
     MAIL_FROM = os.environ.get("MAIL_FROM", "NxtStep <no-reply@nxtstep.local>")
 
+    # Uploads (CSV import): at most 5 MB per request (HLD §10).
+    MAX_CONTENT_LENGTH = 5 * 1024 * 1024 + 64 * 1024  # + room for the form fields
+
     # Rate limits (Flask-Limiter). Counts are kept in memory (one server process).
     RATELIMIT_STORAGE_URI = "memory://"
     RATELIMIT_HEADERS_ENABLED = True

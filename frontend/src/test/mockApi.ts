@@ -43,7 +43,7 @@ export function mockApi(routes: Record<string, Route> = {}) {
       method: init.method ?? 'GET',
       path: pathOnly + url.search,
       query: url.searchParams,
-      body: init.body ? JSON.parse(String(init.body)) : undefined,
+      body: readBody(init.body),
       headers: (init.headers as Record<string, string>) ?? {},
     }
     calls.push(call)
@@ -64,6 +64,17 @@ export function mockApi(routes: Record<string, Route> = {}) {
     calls: (key?: string) =>
       key ? calls.filter((c) => `${c.method} ${c.path.split('?')[0]}` === key) : calls,
   }
+}
+
+/** JSON bodies are parsed; a file upload (FormData) becomes { field: value, file: "name.csv" }. */
+function readBody(body: RequestInit['body']): unknown {
+  if (!body) return undefined
+  if (body instanceof FormData) {
+    return Object.fromEntries(
+      [...body.entries()].map(([key, value]) => [key, value instanceof File ? value.name : value]),
+    )
+  }
+  return JSON.parse(String(body))
 }
 
 export function makeUser(overrides: Partial<User> = {}): User {

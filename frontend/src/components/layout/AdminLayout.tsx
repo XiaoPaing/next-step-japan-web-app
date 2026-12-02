@@ -35,7 +35,7 @@ export function AdminLayout() {
     { to: '/admin/schools', labelKey: 'admin.nav.schools', badge: summary.data?.draft_schools },
     { to: '/admin/scholarships', labelKey: 'admin.nav.scholarships', badge: summary.data?.draft_scholarships },
     { to: '/admin/review', labelKey: 'admin.nav.review', badge: summary.data?.pending_proposals },
-    { to: '/admin/import', labelKey: 'admin.nav.import', step: '1.10' },
+    { to: '/admin/import', labelKey: 'admin.nav.import' },
     { to: '/admin/hot-topics', labelKey: 'admin.nav.hotTopics', step: '3.3' },
     { to: '/admin/reports', labelKey: 'admin.nav.reports', step: '3.4' },
   ]
