@@ -793,5 +793,56 @@
   "role": {
     "student": "学生",
     "admin": "管理者"
+  },
+  "compare": {
+    "title": "比較",
+    "add": "比較に追加",
+    "added": "追加済み",
+    "thisMajor": "この学科を比較",
+    "button": "比較：{{name}}",
+    "full": "比較できるのは{{max}}件までです。先に1件外してください。",
+    "tray_one": "比較 {{count}} / {{max}}",
+    "tray_other": "比較 {{count}} / {{max}}",
+    "remove": "{{name}}を比較から外す",
+    "emptySlot": "空き",
+    "now": "今すぐ比較",
+    "addOneMore": "もう1件追加すると比較できます",
+    "back": "検索に戻る",
+    "heading": {
+      "major": "学科を比較",
+      "school": "学校を比較"
+    },
+    "subtitle": "最大{{max}}件を並べて比較。情報がない項目は「データなし」と表示します。",
+    "tab": {
+      "major": "学科",
+      "school": "学校"
+    },
+    "highlight": "違いを強調",
+    "selected_one": "{{max}}件中{{count}}件を選択",
+    "selected_other": "{{max}}件中{{count}}件を選択",
+    "differs": "違いあり",
+    "row": {
+      "location": "所在地",
+      "jlpt": "JLPTレベル",
+      "deadline": "出願締め切り",
+      "openCampus": "次のオープンキャンパス",
+      "tuitionFrom": "学費／年（最低）",
+      "ownership": "設置区分"
+    },
+    "eju": {
+      "required": "必要",
+      "not_required": "不要",
+      "some": "選考方法による"
+    },
+    "onCampus": "キャンパスで開催",
+    "details": "詳細を見る",
+    "detailsFor": "詳細を見る：{{name}}",
+    "note": "各校の公式ページの情報を、NxtStepチームが確認しています。出願前に必ず学校のサイトで確認してください。",
+    "missing": "選んだ項目の一部は公開が終了したため、表示していません。",
+    "empty": "まだ比較するものがありません",
+    "emptyHint": {
+      "major": "学校のページで、最大3つの学科の「この学科を比較」を押してください。",
+      "school": "検索結果で、最大3校の「比較に追加」を押してください。"
+    }
   }
 }

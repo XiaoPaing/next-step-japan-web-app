@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
+import { CompareButton } from '@/components/CompareButton'
 import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
@@ -46,7 +47,15 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
         <h2 id="major-heading" className="text-2xl">
           <LocalizedText ja={major.name_ja} en={major.name_en} />
         </h2>
-        <FavoriteButton type="major" id={major.id} name={pickText(major.name_ja, major.name_en, lang).text} size="sm" />
+        <div className="flex items-start gap-2">
+          <CompareButton
+            type="major"
+            id={major.id}
+            name={pickText(major.name_ja, major.name_en, lang).text}
+            text={t('compare.thisMajor')}
+          />
+          <FavoriteButton type="major" id={major.id} name={pickText(major.name_ja, major.name_en, lang).text} size="sm" />
+        </div>
       </div>
       {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
 

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
+import { CompareTray } from '@/components/CompareTray'
 import { Alert } from '@/components/form/Alert'
 import { Pagination } from '@/components/Pagination'
 import { SearchBox } from '@/components/SearchBox'
@@ -86,6 +87,7 @@ export function SchoolSearchPage() {
         </aside>
 
         <section aria-labelledby="results-heading" aria-busy={search.isFetching}>
+          <CompareTray type="school" />
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="results-heading" className="text-sm text-muted" aria-live="polite">
               {search.data && (

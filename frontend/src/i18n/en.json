@@ -793,5 +793,56 @@
   "role": {
     "student": "Student",
     "admin": "Admin"
+  },
+  "compare": {
+    "title": "Compare",
+    "add": "Compare",
+    "added": "Added",
+    "thisMajor": "Compare this major",
+    "button": "Compare: {{name}}",
+    "full": "You can compare up to {{max}}. Remove one first.",
+    "tray_one": "Compare {{count}} of {{max}}",
+    "tray_other": "Compare {{count}} of {{max}}",
+    "remove": "Remove {{name}} from compare",
+    "emptySlot": "Empty slot",
+    "now": "Compare now",
+    "addOneMore": "Add one more to compare",
+    "back": "Back to search",
+    "heading": {
+      "major": "Compare majors",
+      "school": "Compare schools"
+    },
+    "subtitle": "Up to {{max}}, side by side. Empty values show “No data”.",
+    "tab": {
+      "major": "Majors",
+      "school": "Schools"
+    },
+    "highlight": "Highlight differences",
+    "selected_one": "{{count}} of {{max}} selected",
+    "selected_other": "{{count}} of {{max}} selected",
+    "differs": "differs",
+    "row": {
+      "location": "Location",
+      "jlpt": "JLPT level",
+      "deadline": "Application deadline",
+      "openCampus": "Next open campus",
+      "tuitionFrom": "Tuition / year (from)",
+      "ownership": "Ownership"
+    },
+    "eju": {
+      "required": "Required",
+      "not_required": "Not required",
+      "some": "Some routes"
+    },
+    "onCampus": "On campus",
+    "details": "View details",
+    "detailsFor": "View details: {{name}}",
+    "note": "Values are from each school’s official pages, checked by the NxtStep team. Always confirm on the school’s site.",
+    "missing": "Some items you picked are no longer available, so they are not shown.",
+    "empty": "Nothing to compare yet",
+    "emptyHint": {
+      "major": "Open a school and press “Compare this major” on up to 3 majors.",
+      "school": "Press “Compare” on up to 3 schools in the search."
+    }
   }
 }

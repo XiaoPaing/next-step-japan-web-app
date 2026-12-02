@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
 
+import { CompareTray } from '@/components/CompareTray'
+import { CompareButton } from '@/components/CompareButton'
 import { FavoriteButton } from '@/components/FavoriteButton'
 import { Alert } from '@/components/form/Alert'
 import { LocalizedText } from '@/components/LocalizedText'
@@ -134,6 +136,7 @@ function SchoolView({ school }: { school: SchoolDetail }) {
                   {t('schoolDetail.officialSite')} <ExternalLink className="size-4" aria-hidden="true" />
                 </a>
               )}
+              <CompareButton type="school" id={school.id} name={name} />
               <FavoriteButton type="school" id={school.id} name={name} />
             </div>
           </div>
@@ -228,6 +231,7 @@ function SchoolView({ school }: { school: SchoolDetail }) {
       {/* ---------- Major + side cards ---------- */}
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-6">
+          <CompareTray type="major" />
           {major.data ? (
             <MajorPanel major={major.data} loading={major.isPlaceholderData || major.isFetching} />
           ) : major.isError ? (

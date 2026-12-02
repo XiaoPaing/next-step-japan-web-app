@@ -136,7 +136,6 @@ describe('every page in Japanese has no English left', () => {
     ['/forgot-password', '再設定リンクを送る'],
     ['/reset-password?token=x', '新しいパスワードを設定'],
     ['/verify-email', 'リンクが正しくありません'],
-    ['/compare', '比較'],
     ['/does-not-exist', 'ページが見つかりません'],
   ])('%s', async (path, waitForText) => {
     await renderApp(path, { api: API })
@@ -174,6 +173,26 @@ describe('every page in Japanese has no English left', () => {
     })
     await screen.findByText('現在は公開されていません')
     await screen.findByText(/東京都/)
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it('compare page (majors, with differences and "No data")', async () => {
+    const ref = { id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato', prefecture: 'tokyo', city_ja: '港区', city_en: 'Minato', ownership: 'private' }
+    const item = (id: number, extra: object) => ({
+      id, name_ja: '情報科学科', name_en: 'CS', school: ref, tuition: 1_000_000, entrance_fee: null, capacity: 100, intl_quota: null,
+      exam_types: ['eju', 'interview'], jlpt_easiest: 'N2', eju: 'required', next_deadline: '2099-01-09',
+      next_open_campus: { start_at: '2099-12-12T01:00:00Z', is_online: true }, last_verified_at: '2026-11-30T00:00:00Z', ...extra,
+    })
+    await renderApp('/compare?type=major', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja' })),
+        'GET /compare/lists': [200, { school: [], major: [1, 2] }],
+        'GET /compare': [200, { type: 'major', items: [item(1, {}), item(2, { eju: 'some', next_open_campus: null, tuition: 900_000 })], missing: [3] }],
+      },
+    })
+    await screen.findAllByText('違いあり')
 
     expect(englishWords()).toEqual([])
   })

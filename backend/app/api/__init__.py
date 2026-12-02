@@ -4,6 +4,7 @@ from app.api import (
     admin,
     admin_imports,
     auth,
+    compare,
     favorites,
     health,
     japanese,
@@ -22,6 +23,7 @@ BLUEPRINTS = [
     scholarships.blp,
     japanese.blp,
     favorites.blp,
+    compare.blp,
     admin.blp,
     admin_imports.blp,
 ]

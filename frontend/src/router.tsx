@@ -45,7 +45,6 @@ export const routes: RouteObject[] = [
             Component: m.ScholarshipDetailPage,
           })),
       },
-      { path: 'compare', element: <PlaceholderPage page="compare" step="2.2" /> },
       { path: 'open-campus', element: <PlaceholderPage page="openCampus" step="2.3" /> },
       { path: 'japanese', element: <PlaceholderPage page="japanese" step="3.2" /> },
       { path: 'privacy', element: <PlaceholderPage page="privacy" step="Final" /> },
@@ -56,6 +55,10 @@ export const routes: RouteObject[] = [
           {
             path: 'me',
             lazy: () => import('@/pages/me/MyPage').then((m) => ({ Component: m.MyPage })),
+          },
+          {
+            path: 'compare',
+            lazy: () => import('@/pages/compare/ComparePage').then((m) => ({ Component: m.ComparePage })),
           },
         ],
       },

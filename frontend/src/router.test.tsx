@@ -10,7 +10,6 @@ describe('pages', () => {
     ['/scholarships', 'Find money for your studies.'],
     ['/open-campus', 'Open campus calendar'],
     ['/japanese', 'Study Japanese, a little every day.'],
-    ['/compare', 'Compare'],
   ])('%s shows its title', async (path, title) => {
     await renderApp(path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)
@@ -42,6 +41,13 @@ describe('protected pages', () => {
     await renderApp('/me', { api: signedInAs(makeUser()) })
 
     expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('My page')
+  })
+
+  it('compare needs sign-in too, and comes back afterwards', async () => {
+    const { router } = await renderApp('/compare?type=school')
+
+    expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
+    expect(router.state.location.search).toBe('?next=%2Fcompare%3Ftype%3Dschool')
   })
 
   it('admin area refuses students', async () => {

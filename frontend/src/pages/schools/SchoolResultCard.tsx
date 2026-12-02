@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import { CompareButton } from '@/components/CompareButton'
 import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
@@ -85,7 +86,10 @@ export function SchoolResultCard({ school, meta }: { school: SchoolCard; meta?: 
         </dl>
       </div>
 
-      <FavoriteButton type="school" id={school.id} name={pickText(school.name_ja, school.name_en, lang).text} />
+      <div className="flex shrink-0 flex-col items-end justify-between gap-3">
+        <FavoriteButton type="school" id={school.id} name={pickText(school.name_ja, school.name_en, lang).text} />
+        <CompareButton type="school" id={school.id} name={pickText(school.name_ja, school.name_en, lang).text} />
+      </div>
     </article>
   )
 }
