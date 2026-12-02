@@ -417,3 +417,28 @@ def test_import_history(client, admin, db, catalog):  # noqa: F811
     assert (job["filename"], job["rows_ok"], job["rows_failed"]) == ("schools-2027.csv", 1, 1)
     detail = client.get(f"{A}/imports/{job['id']}", headers=admin).get_json()
     assert detail["error_log"][0]["column"] == "slug"
+
+
+REAL_DATA = TEMPLATES.parent / "real"
+
+
+def test_the_real_school_data_imports_cleanly(client, db, admin):  # noqa: F811
+    """data/real/*.csv (step 1.12) stays importable while the team edits it."""
+    for kind in [
+        "schools",
+        "campuses",
+        "majors",
+        "scholarships",
+        "admissions",
+        "open_campus_events",
+    ]:
+        path = REAL_DATA / f"{kind}.csv"
+        if not path.exists():  # admissions and events are added by the team
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        body = upload(client, admin, kind, text, filename=path.name).get_json()
+        assert body["errors"] == [], f"{path.name}: {body['errors'][:5]}"
+
+    assert db.session.scalar(sa.select(sa.func.count()).select_from(School)) >= 25
+    slugs = set(db.session.scalars(sa.select(School.slug)))
+    assert {"tokyo-univ-technology", "nihon-kogakuin"} <= slugs  # the team's own schools

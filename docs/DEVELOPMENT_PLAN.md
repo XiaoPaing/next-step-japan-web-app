@@ -113,3 +113,5 @@ Claude does not find and enter the schools by itself. The HLD (§8) requires sch
 3. **Claude (optional):** draft rows for each school from its official pages, with a source URL on every row and unsure values left blank.
 4. **Team:** check each row against the school's 募集要項 and official site, and fix it.
 5. **Team admin:** import the CSV through the admin page and approve it (step 1.12).
+
+**Status (2026-12-02):** steps 1 and 3 are done. The draft is in `data/real/`: 25 schools, 10 campuses, 44 majors and 10 scholarships, with blank tuition, admissions and open campus dates. All 89 rows import with no errors (test `test_the_real_school_data_imports_cleanly`). Steps 4 and 5 are the team's, using `data/real/CHECKLIST.md`.
