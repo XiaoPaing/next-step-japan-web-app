@@ -78,3 +78,9 @@ export function eventDateParts(start: string, lang: Language): { month: string; 
     day: new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: 'Asia/Tokyo' }).format(date),
   }
 }
+
+/** "2026-12-12T01:00:00Z" or "2026-12-12" -> "2026-12-12" in Japan time. */
+export function japanDay(value: string): string {
+  if (value.length === 10) return value
+  return new Date(new Date(value).getTime() + 9 * 3600_000).toISOString().slice(0, 10)
+}

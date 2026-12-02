@@ -17,7 +17,7 @@ import { renderApp } from '@/test/render'
 
 /** Words that are fine on a Japanese page. */
 const ALLOWED = new Set([
-  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB',
+  'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB', 'Apple', 'Outlook', 'ics',
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */

@@ -13,7 +13,7 @@ import { AuthLayout } from '@/components/layout/AuthLayout'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { PageLoading } from '@/components/PageLoading'
 import { PlaceholderPage } from '@/components/PlaceholderPage'
-import { HomePage } from '@/pages/HomePage'
+import { HomePage } from '@/pages/home/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export const routes: RouteObject[] = [

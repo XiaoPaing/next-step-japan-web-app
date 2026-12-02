@@ -45,7 +45,96 @@
     "badge": "For international students in Japan",
     "titleStart": "Your next step in Japan,",
     "titleHighlight": "made clear.",
-    "subtitle": "Find and compare universities, colleges, 短期大学 and scholarships. Never miss an open campus or a deadline. Study Japanese for JLPT N3–N1 every day."
+    "subtitle": "Find and compare universities, colleges, 短期大学 and scholarships. Never miss an open campus or a deadline. Study Japanese for JLPT N3–N1 every day.",
+    "search": {
+      "label": "Find a school",
+      "type": "School type",
+      "allTypes": "All types",
+      "anywhere": "Anywhere",
+      "allFields": "All fields",
+      "button": "Search"
+    },
+    "popular": {
+      "label": "Popular:",
+      "itTokyo": "IT in Tokyo",
+      "noEju": "No EJU required"
+    },
+    "officialPage": "Official page",
+    "ocInDays_one": "Open campus in {{count}} day",
+    "ocInDays_other": "Open campus in {{count}} days",
+    "trust": {
+      "checked": "Every record checked by an admin",
+      "lastChecked": "“Last checked” date + official link",
+      "bilingual": "English / 日本語",
+      "free": "Free for students"
+    },
+    "features": {
+      "eyebrow": "What you can do",
+      "title": "Everything for your next step, in one place.",
+      "search": {
+        "title": "Search & filter",
+        "text": "Universities, colleges, 短期大学 and scholarships. Filter by region, field, tuition, EJU and JLPT level."
+      },
+      "compare": {
+        "title": "Compare up to 3",
+        "text": "Tuition, entrance fee, exam types, capacity and deadlines side by side in one table."
+      },
+      "dates": {
+        "title": "Never miss a date",
+        "text": "Open campus calendar, email reminders 7 days and 1 day before, Google Calendar or .ics export."
+      },
+      "japanese": {
+        "title": "Japanese every day",
+        "text": "Vocab, kanji, grammar and reading for N3–N1, plus 3 fresh hot topics a day. No account needed."
+      }
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps to your school.",
+      "text": "Browse without an account. Sign up when you want to save favorites and get reminders.",
+      "find": {
+        "title": "Find",
+        "text": "Set your conditions and see schools that match."
+      },
+      "compare": {
+        "title": "Compare",
+        "text": "Pick up to 3 and check every detail side by side."
+      },
+      "remind": {
+        "title": "Save & get reminded",
+        "text": "Favorite it, and we email you before open campus and deadlines."
+      }
+    },
+    "jp": {
+      "eyebrow": "Japanese learning",
+      "title": "Study a little every day. No account needed.",
+      "text": "Pick your JLPT level and study vocab, kanji, grammar and reading. Sign in to save words, and they stay even after the daily topics change.",
+      "vocab": "Vocabulary",
+      "kanji": "Kanji",
+      "grammar": "Grammar",
+      "reading": "Reading",
+      "hotTopics": "Today’s hot topics",
+      "newEveryMorning": "New every morning · 3 topics",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "level": "{{level}} level",
+      "noTopics": "Today’s topics are being prepared. Please come back later.",
+      "startStudying": "Start studying Japanese"
+    },
+    "calendar": {
+      "eyebrow": "Open campus calendar",
+      "title": "Every open campus and deadline, on your calendar.",
+      "text": "Filter to your favorites, then add events to Google Calendar or download an .ics file for Apple and Outlook.",
+      "openCampus": "Open campus",
+      "deadline": "Application deadline",
+      "eventTitle": "{{school}} Open Campus",
+      "google": "Google Calendar",
+      "open": "Open the calendar"
+    },
+    "cta": {
+      "title": "Ready for your next step?",
+      "text": "Create a free account to save favorites, compare schools and get reminders."
+    }
   },
   "pages": {
     "schools": {
