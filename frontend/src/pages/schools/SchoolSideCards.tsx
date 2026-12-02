@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import { googleCalendarUrl } from '@/lib/calendar'
@@ -43,13 +44,14 @@ export function NextOpenCampusCard({ event, school }: { event: OpenCampusEvent; 
           <span className="text-[10px] font-bold leading-none text-brand-600">{month}</span>
           <span className="text-xl font-extrabold leading-tight">{day}</span>
         </div>
-        <div>
+        <div className="min-w-0 flex-1">
           <p className="font-bold leading-snug">{title}</p>
           <p className="mt-1 text-sm text-white/70">
             {formatEventTime(event.start_at, event.end_at, lang)}
             {place && ` · ${place}`}
           </p>
         </div>
+        <FavoriteButton type="event" id={event.id} name={title} size="sm" />
       </div>
       <a
         href={calendarLink}

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import type { Meta, SchoolCard } from '@/lib/catalog'
@@ -83,6 +84,8 @@ export function SchoolResultCard({ school, meta }: { school: SchoolCard; meta?: 
           )}
         </dl>
       </div>
+
+      <FavoriteButton type="school" id={school.id} name={pickText(school.name_ja, school.name_en, lang).text} />
     </article>
   )
 }

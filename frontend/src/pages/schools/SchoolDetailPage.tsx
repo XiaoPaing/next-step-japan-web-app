@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
 
+import { FavoriteButton } from '@/components/FavoriteButton'
 import { Alert } from '@/components/form/Alert'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
@@ -127,11 +128,14 @@ function SchoolView({ school }: { school: SchoolDetail }) {
                 </span>
               )}
             </div>
-            {school.website && (
-              <a href={school.website} target="_blank" rel="noreferrer" className="btn-outline">
-                {t('schoolDetail.officialSite')} <ExternalLink className="size-4" aria-hidden="true" />
-              </a>
-            )}
+            <div className="flex items-center gap-2">
+              {school.website && (
+                <a href={school.website} target="_blank" rel="noreferrer" className="btn-outline">
+                  {t('schoolDetail.officialSite')} <ExternalLink className="size-4" aria-hidden="true" />
+                </a>
+              )}
+              <FavoriteButton type="school" id={school.id} name={name} />
+            </div>
           </div>
 
           <div className="mt-5 flex items-center gap-4">

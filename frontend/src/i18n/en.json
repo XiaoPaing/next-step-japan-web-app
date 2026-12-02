@@ -757,5 +757,41 @@
     "yearly": "Yearly",
     "one_time": "One time",
     "tuition_reduction": "Tuition reduction"
+  },
+  "favorites": {
+    "button": "Favorite: {{name}}",
+    "add": "Add to favorites",
+    "remove": "Remove from favorites",
+    "signIn": "Sign in to save favorites",
+    "title": "Favorites",
+    "tab": {
+      "all": "All",
+      "school": "Schools",
+      "major": "Majors",
+      "scholarship": "Scholarships",
+      "event": "Events"
+    },
+    "type": {
+      "school": "School",
+      "major": "Major",
+      "scholarship": "Scholarship",
+      "event": "Event"
+    },
+    "empty": "No favorites yet",
+    "emptyTab": "Nothing saved here yet",
+    "emptyHint": "Tap the heart on a school, major, scholarship or open campus to save it here.",
+    "unavailable": "No longer available",
+    "openCampus": "Open campus {{date}}",
+    "deadline": "Deadline {{date}}"
+  },
+  "myPage": {
+    "savedWords": "Saved words",
+    "reminders": "Reminders",
+    "account": "Account",
+    "soon": "Soon"
+  },
+  "role": {
+    "student": "Student",
+    "admin": "Admin"
   }
 }

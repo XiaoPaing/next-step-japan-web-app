@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import { daysUntil, formatDate, pickList, pickText } from '@/lib/format'
@@ -36,9 +37,17 @@ export function ScholarshipResultCard({ scholarship }: { scholarship: Scholarshi
 
   return (
     <article className="card flex h-full flex-col p-5">
-      <span className="chip w-fit bg-brand-50 text-brand-700">
-        {t(`providerType.${scholarship.provider_type}`)}
-      </span>
+      <div className="flex items-start justify-between gap-3">
+        <span className="chip w-fit bg-brand-50 text-brand-700">
+          {t(`providerType.${scholarship.provider_type}`)}
+        </span>
+        <FavoriteButton
+          type="scholarship"
+          id={scholarship.id}
+          name={pickText(scholarship.name_ja, scholarship.name_en, lang).text}
+          size="sm"
+        />
+      </div>
       <h2 className="mt-3 text-lg font-bold leading-snug">
         <Link to={`/scholarships/${scholarship.slug}`} className="hover:text-brand-600">
           <LocalizedText ja={scholarship.name_ja} en={scholarship.name_en} />

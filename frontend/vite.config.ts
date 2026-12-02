@@ -11,6 +11,22 @@ export default defineConfig({
     // Write `@/components/Header` instead of `../../components/Header`.
     alias: { '@': path.resolve(import.meta.dirname, 'src') },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // The core libraries every page needs go in their own "vendor" file. They change
+        // much less often than our code, so browsers keep them cached across our updates.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor',
+              test: /node_modules[\\/](\.pnpm[\\/])?(react|react-dom|react-router|scheduler|@tanstack|i18next|react-i18next)/,
+            },
+          ],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     // In development, send /api/... requests to the Flask backend.

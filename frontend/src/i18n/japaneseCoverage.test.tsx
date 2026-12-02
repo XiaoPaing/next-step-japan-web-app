@@ -155,6 +155,29 @@ describe('every page in Japanese has no English left', () => {
     expect(englishWords()).toEqual([])
   })
 
+  it('My page with favorites of every type', async () => {
+    const ref = { id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato', prefecture: 'tokyo' }
+    const favorites = [
+      { id: 1, target_type: 'school', target_id: 1, created_at: '', item: { name_ja: '港国際大学', name_en: 'Minato', school: ref, city_ja: '港区', city_en: 'Minato', next_open_campus: '2099-12-12T01:00:00Z', next_deadline: null } },
+      { id: 2, target_type: 'major', target_id: 10, created_at: '', item: { name_ja: '情報科学科', name_en: 'CS', school: ref, next_deadline: '2099-01-09' } },
+      { id: 3, target_type: 'scholarship', target_id: 1, created_at: '', item: { name_ja: 'さくら奨学金', name_en: 'Sakura', slug: 'sakura', provider_ja: 'さくら財団', provider_en: 'Sakura', provider_type: 'private_foundation', amount_type: 'monthly', amount: 50_000, reduction_rate: null, next_deadline: '2099-12-21' } },
+      { id: 4, target_type: 'event', target_id: 5, created_at: '', item: { name_ja: '説明会', name_en: 'Info session', school: ref, start_at: '2099-12-19T01:00:00Z', end_at: null, is_online: true } },
+      { id: 5, target_type: 'event', target_id: 6, created_at: '', item: null },
+    ]
+    await renderApp('/me', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja', jlpt_level: 'N2' })),
+        'GET /favorites': [200, favorites],
+        'GET /favorites/ids': [200, favorites.map(({ id, target_type, target_id }) => ({ id, target_type, target_id }))],
+      },
+    })
+    await screen.findByText('現在は公開されていません')
+    await screen.findByText(/東京都/)
+
+    expect(englishWords()).toEqual([])
+  })
+
   it('admin area', async () => {
     await renderApp('/admin', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })) } })
     await screen.findByRole('heading', { name: '管理ダッシュボード' })

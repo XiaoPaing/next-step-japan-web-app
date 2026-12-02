@@ -757,5 +757,41 @@
     "yearly": "年額",
     "one_time": "一括",
     "tuition_reduction": "授業料減免"
+  },
+  "favorites": {
+    "button": "お気に入り：{{name}}",
+    "add": "お気に入りに追加",
+    "remove": "お気に入りから外す",
+    "signIn": "ログインするとお気に入りに保存できます",
+    "title": "お気に入り",
+    "tab": {
+      "all": "すべて",
+      "school": "学校",
+      "major": "学科",
+      "scholarship": "奨学金",
+      "event": "イベント"
+    },
+    "type": {
+      "school": "学校",
+      "major": "学科",
+      "scholarship": "奨学金",
+      "event": "イベント"
+    },
+    "empty": "まだお気に入りはありません",
+    "emptyTab": "ここにはまだ何もありません",
+    "emptyHint": "学校・学科・奨学金・オープンキャンパスのハートを押すと、ここに保存されます。",
+    "unavailable": "現在は公開されていません",
+    "openCampus": "オープンキャンパス {{date}}",
+    "deadline": "締め切り {{date}}"
+  },
+  "myPage": {
+    "savedWords": "保存した単語",
+    "reminders": "リマインダー",
+    "account": "アカウント",
+    "soon": "準備中"
+  },
+  "role": {
+    "student": "学生",
+    "admin": "管理者"
   }
 }

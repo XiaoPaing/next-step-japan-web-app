@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router'
 
+import { FavoriteButton } from '@/components/FavoriteButton'
 import { Alert } from '@/components/form/Alert'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
@@ -80,7 +81,10 @@ function ScholarshipView({ scholarship: s }: { scholarship: ScholarshipDetail })
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_320px]">
         <article className="card p-5 sm:p-8">
-          <span className="chip bg-brand-50 text-brand-700">{t(`providerType.${s.provider_type}`)}</span>
+          <div className="flex items-start justify-between gap-3">
+            <span className="chip bg-brand-50 text-brand-700">{t(`providerType.${s.provider_type}`)}</span>
+            <FavoriteButton type="scholarship" id={s.id} name={name} />
+          </div>
           <h1 className="mt-3 text-2xl sm:text-3xl">
             <LocalizedText ja={s.name_ja} en={s.name_en} />
           </h1>

@@ -13,7 +13,6 @@ import { AuthLayout } from '@/components/layout/AuthLayout'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { PageLoading } from '@/components/PageLoading'
 import { PlaceholderPage } from '@/components/PlaceholderPage'
-import { HomePage } from '@/pages/home/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export const routes: RouteObject[] = [
@@ -21,7 +20,7 @@ export const routes: RouteObject[] = [
     element: <RootLayout />,
     hydrateFallbackElement: <PageLoading />,
     children: [
-      { index: true, element: <HomePage /> },
+      { index: true, lazy: () => import('@/pages/home/HomePage').then((m) => ({ Component: m.HomePage })) },
       {
         path: 'schools',
         lazy: () =>
@@ -53,7 +52,12 @@ export const routes: RouteObject[] = [
       // Signed-in users only
       {
         element: <RequireAuth />,
-        children: [{ path: 'me', element: <PlaceholderPage page="myPage" step="2.1" /> }],
+        children: [
+          {
+            path: 'me',
+            lazy: () => import('@/pages/me/MyPage').then((m) => ({ Component: m.MyPage })),
+          },
+        ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],
