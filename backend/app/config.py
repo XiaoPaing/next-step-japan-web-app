@@ -77,9 +77,15 @@ class BaseConfig:
     # Links in emails (verify email, reset password) point to the website.
     EMAIL_VERIFY_MAX_AGE = timedelta(days=3)
     PASSWORD_RESET_MAX_AGE = timedelta(hours=1)
-    # "console" prints emails in the terminal. A real email service is added in step 2.4.
+    # "console" prints emails in the terminal; "brevo" or "resend" really send them.
     MAIL_BACKEND = os.environ.get("MAIL_BACKEND", "console")
     MAIL_FROM = os.environ.get("MAIL_FROM", "NxtStep <no-reply@nxtstep.local>")
+    BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "")
+    RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "")
+
+    # Daily jobs (reminder emails): the scheduler must send this in the X-Job-Secret
+    # header. Empty = the job address is switched off.
+    JOB_SECRET = os.environ.get("JOB_SECRET", "")
 
     # Uploads (CSV import): at most 5 MB per request (HLD §10).
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024 + 64 * 1024  # + room for the form fields
@@ -87,6 +93,9 @@ class BaseConfig:
     # Rate limits (Flask-Limiter). Counts are kept in memory (one server process).
     RATELIMIT_STORAGE_URI = "memory://"
     RATELIMIT_HEADERS_ENABLED = True
+
+    # Proxies in front of the API (production: Vercel + Render = 2). 0 = none (locally).
+    PROXY_COUNT = int(os.environ.get("PROXY_COUNT", "0"))
 
 
 class DevelopmentConfig(BaseConfig):
@@ -118,6 +127,15 @@ class ProductionConfig(BaseConfig):
             raise RuntimeError("SECRET_KEY must be at least 32 characters in production.")
         if not cls.SQLALCHEMY_DATABASE_URI:
             raise RuntimeError("DATABASE_URL must be set in production.")
+        if not cls.FRONTEND_ORIGIN.startswith("https://"):
+            raise RuntimeError("FRONTEND_ORIGIN must be the https:// address of the website.")
+        for backend, key in [("brevo", cls.BREVO_API_KEY), ("resend", cls.RESEND_API_KEY)]:
+            if cls.MAIL_BACKEND == backend and not key:
+                raise RuntimeError(
+                    f"{backend.upper()}_API_KEY must be set for MAIL_BACKEND={backend}."
+                )
+        if cls.JOB_SECRET and len(cls.JOB_SECRET) < 32:
+            raise RuntimeError("JOB_SECRET must be at least 32 characters.")
 
 
 CONFIGS = {

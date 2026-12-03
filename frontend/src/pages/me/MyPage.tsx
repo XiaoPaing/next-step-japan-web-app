@@ -1,7 +1,7 @@
 import { Bell, BookmarkCheck, Heart, Settings, Star } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useSearchParams } from 'react-router'
+import { Link, NavLink, Outlet, useSearchParams } from 'react-router'
 
 import { Alert } from '@/components/form/Alert'
 import { FavoriteButton } from '@/components/FavoriteButton'
@@ -18,7 +18,12 @@ function useLang(): Language {
   return i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
 }
 
-/** My page (design p.13). Step 2.1: profile + favorites; the other sections come later. */
+/**
+ * My page (design p.13): the sidebar stays, the right side is one of
+ *   /me             favorites (step 2.1)
+ *   /me/reminders   reminder emails (step 2.4)
+ *   /me/account     profile and delete account (step 2.4)
+ */
 export function MyPage() {
   const { t } = useTranslation()
   const favorites = useFavorites()
@@ -27,20 +32,29 @@ export function MyPage() {
     <div className="container-page grid gap-6 py-8 lg:grid-cols-[280px_1fr] lg:py-10">
       <h1 className="sr-only">{t('nav.myPage')}</h1>
       <Sidebar favoritesCount={favorites.data?.length} />
-
-      <section aria-labelledby="favorites" className="min-w-0">
-        <h2 id="favorites" className="text-3xl">
-          {t('favorites.title')}
-        </h2>
-        {favorites.isError ? (
-          <div className="mt-6">
-            <Alert tone="error">{errorMessage(favorites.error, t)}</Alert>
-          </div>
-        ) : (
-          <FavoritesList favorites={favorites.data} />
-        )}
-      </section>
+      <div className="min-w-0">
+        <Outlet />
+      </div>
     </div>
+  )
+}
+
+export function MyFavorites() {
+  const { t } = useTranslation()
+  const favorites = useFavorites()
+  return (
+    <section aria-labelledby="favorites">
+      <h2 id="favorites" className="text-3xl">
+        {t('favorites.title')}
+      </h2>
+      {favorites.isError ? (
+        <div className="mt-6">
+          <Alert tone="error">{errorMessage(favorites.error, t)}</Alert>
+        </div>
+      ) : (
+        <FavoritesList favorites={favorites.data} />
+      )}
+    </section>
   )
 }
 
@@ -68,18 +82,31 @@ function Sidebar({ favoritesCount }: { favoritesCount?: number }) {
 
       <nav aria-label={t('nav.myPage')} className="mt-5 border-t border-line pt-4">
         <ul className="space-y-1 text-sm font-medium">
-          <li>
-            <span aria-current="page" className="flex items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5 text-brand-700">
-              <Heart className="size-4" aria-hidden="true" /> {t('favorites.title')}
-              {favoritesCount !== undefined && <span className="ml-auto text-xs">{favoritesCount}</span>}
-            </span>
-          </li>
+          <MenuLink to="/me" icon={<Heart className="size-4" />} label={t('favorites.title')} count={favoritesCount} />
           <SoonItem icon={<BookmarkCheck className="size-4" />} label={t('myPage.savedWords')} step="3.2" />
-          <SoonItem icon={<Bell className="size-4" />} label={t('myPage.reminders')} step="2.4" />
-          <SoonItem icon={<Settings className="size-4" />} label={t('myPage.account')} step="2.4" />
+          <MenuLink to="/me/reminders" icon={<Bell className="size-4" />} label={t('myPage.reminders')} />
+          <MenuLink to="/me/account" icon={<Settings className="size-4" />} label={t('myPage.account')} />
         </ul>
       </nav>
     </aside>
+  )
+}
+
+function MenuLink({ to, icon, label, count }: { to: string; icon: ReactNode; label: string; count?: number }) {
+  return (
+    <li>
+      {/* NavLink adds aria-current="page" by itself when its address is open. `end`: /me only for /me. */}
+      <NavLink
+        to={to}
+        end
+        className={({ isActive }) =>
+          'flex items-center gap-3 rounded-xl px-3 py-2.5 ' + (isActive ? 'bg-brand-50 text-brand-700' : 'hover:bg-page')
+        }
+      >
+        <span aria-hidden="true">{icon}</span> {label}
+        {count !== undefined && <span className="ml-auto text-xs">{count}</span>}
+      </NavLink>
+    </li>
   )
 }
 

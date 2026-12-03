@@ -1,0 +1,42 @@
+# Sends the reminder emails every morning (step 2.4 / 2.5).
+#
+# GitHub runs this at 23:00 UTC = 08:00 in Japan. It calls the API's job address
+# with the secret header; the API does the work (see backend/app/notifications.py).
+#
+# Needs, in GitHub → Settings → Secrets and variables → Actions:
+#   Variables tab:  API_ORIGIN  e.g. https://nxtstep-api.onrender.com
+#   Secrets tab:    JOB_SECRET  the same value as JOB_SECRET on Render
+# Until API_ORIGIN is set, the job is skipped (no red ✗ before deployment).
+#
+# Run it by hand: Actions → Daily reminders → Run workflow.
+# Note: GitHub pauses schedules in repositories with no commits for 60 days.
+
+name: Daily reminders
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  remind:
+    if: vars.API_ORIGIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Send today's reminders
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+        run: |
+          # The free Render server sleeps when nobody uses it and needs up to a
+          # minute to wake up, so wait long enough and try again on failure.
+          result=$(curl --fail-with-body --silent --show-error \
+            --max-time 120 --retry 3 --retry-delay 30 --retry-all-errors \
+            -X POST -H "X-Job-Secret: $JOB_SECRET" \
+            "$API_ORIGIN/internal/jobs/daily-reminders")
+          echo "$result"
+          # Fail (red ✗, GitHub emails you) if any email could not be sent.
+          echo "$result" | jq -e '.errors == 0' > /dev/null

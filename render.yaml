@@ -1,0 +1,51 @@
+# Render "Blueprint": Render reads this file and creates the API server (step 2.5).
+# Render dashboard → New → Blueprint → pick this GitHub repository.
+# Step-by-step guide: docs/DEPLOY.md
+#
+# Values marked `sync: false` are secrets: Render asks for them once, in its
+# dashboard. They are never written in this file or in git.
+
+services:
+  - type: web
+    name: nxtstep-api
+    runtime: python
+    plan: free
+    region: singapore # closest Render region to Japan
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Every start: update the database tables, make sure the demo accounts exist,
+    # then start the web server. (The free plan has no "pre-deploy" step or shell.)
+    startCommand: >-
+      flask db upgrade &&
+      flask demo-accounts &&
+      gunicorn --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT "app:create_app('production')"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12" # the same Python as GitHub Actions CI
+      - key: APP_ENV
+        value: production
+      - key: FLASK_APP
+        value: app:create_app('production')
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PROXY_COUNT
+        value: "2" # Vercel + Render
+      - key: SECRET_KEY
+        generateValue: true # Render makes a long random one
+      - key: JOB_SECRET
+        generateValue: true # copy it to GitHub → Settings → Secrets → JOB_SECRET
+      - key: DATABASE_URL
+        sync: false # the PRODUCTION Neon database (not your dev one)
+      - key: FRONTEND_ORIGIN
+        sync: false # e.g. https://nxtstep.vercel.app
+      - key: SEED_DEMO_PASSWORD
+        sync: false # password for demo.admin / demo.student
+      - key: MAIL_BACKEND
+        value: console # change to "brevo" once BREVO_API_KEY is set
+      - key: MAIL_FROM
+        sync: false # e.g. NxtStep <your.team@gmail.com> (the verified Brevo sender)
+      - key: BREVO_API_KEY
+        sync: false

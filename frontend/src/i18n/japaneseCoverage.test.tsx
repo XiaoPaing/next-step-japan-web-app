@@ -137,6 +137,7 @@ describe('every page in Japanese has no English left', () => {
     ['/reset-password?token=x', '新しいパスワードを設定'],
     ['/verify-email', 'リンクが正しくありません'],
     ['/does-not-exist', 'ページが見つかりません'],
+    ['/unsubscribe?token=x', 'すべてのメールを止める'],
   ])('%s', async (path, waitForText) => {
     await renderApp(path, { api: API })
     // Wait until the page's data is shown, then look for English.
@@ -173,6 +174,23 @@ describe('every page in Japanese has no English left', () => {
     })
     await screen.findByText('現在は公開されていません')
     await screen.findByText(/東京都/)
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it.each([
+    ['/me/reminders', '出願締め切り'],
+    ['/me/account', 'アカウントの削除'],
+  ])('My page settings %s', async (path, waitForText) => {
+    await renderApp(path, {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja', email_verified: false })),
+        'GET /favorites': [200, []],
+        'GET /me/notifications': [200, { email_enabled: true, remind_open_campus_days: [7, 1], remind_deadline_days: [7, 1], notify_data_change: true }],
+      },
+    })
+    await screen.findAllByText(waitForText)
 
     expect(englishWords()).toEqual([])
   })

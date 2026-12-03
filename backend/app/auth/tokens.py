@@ -66,6 +66,7 @@ def revoke_all_refresh_tokens(user_id: int) -> None:
 
 VERIFY_SALT = "verify-email"
 RESET_SALT = "password-reset"
+UNSUBSCRIBE_SALT = "unsubscribe"
 
 
 def _serializer(salt: str) -> URLSafeTimedSerializer:
@@ -113,4 +114,21 @@ def read_reset_token(token: str) -> User:
     user = db.session.get(User, data.get("uid"))
     if user is None or user.password_hash[-16:] != data.get("ph"):
         raise LinkTokenError("link_used", "This link was already used. Ask for a new one.")
+    return user
+
+
+def make_unsubscribe_token(user: User) -> str:
+    """For the "stop all emails" link in every reminder. It never expires (like most
+    newsletters), but it can only turn emails off, so a leaked link can't do harm."""
+    return _serializer(UNSUBSCRIBE_SALT).dumps({"uid": user.id})
+
+
+def read_unsubscribe_token(token: str) -> User:
+    try:
+        data = _serializer(UNSUBSCRIBE_SALT).loads(token)
+    except BadSignature:
+        raise LinkTokenError("link_invalid", "This link is not valid.") from None
+    user = db.session.get(User, data.get("uid"))
+    if user is None:
+        raise LinkTokenError("link_invalid", "This link is not valid.")
     return user

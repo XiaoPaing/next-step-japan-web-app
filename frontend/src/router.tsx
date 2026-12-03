@@ -51,6 +51,10 @@ export const routes: RouteObject[] = [
       },
       { path: 'japanese', element: <PlaceholderPage page="japanese" step="3.2" /> },
       { path: 'privacy', element: <PlaceholderPage page="privacy" step="Final" /> },
+      {
+        path: 'unsubscribe',
+        lazy: () => import('@/pages/me/UnsubscribePage').then((m) => ({ Component: m.UnsubscribePage })),
+      },
       // Signed-in users only
       {
         element: <RequireAuth />,
@@ -58,6 +62,17 @@ export const routes: RouteObject[] = [
           {
             path: 'me',
             lazy: () => import('@/pages/me/MyPage').then((m) => ({ Component: m.MyPage })),
+            children: [
+              { index: true, lazy: () => import('@/pages/me/MyPage').then((m) => ({ Component: m.MyFavorites })) },
+              {
+                path: 'reminders',
+                lazy: () => import('@/pages/me/MySettings').then((m) => ({ Component: m.MyReminders })),
+              },
+              {
+                path: 'account',
+                lazy: () => import('@/pages/me/MySettings').then((m) => ({ Component: m.MyAccount })),
+              },
+            ],
           },
           {
             path: 'compare',

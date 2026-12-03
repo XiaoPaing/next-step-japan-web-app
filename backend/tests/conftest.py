@@ -37,14 +37,19 @@ def client(app):
     # Start every test with fresh rate-limit counters (e.g. "5 logins per minute").
     with app.app_context():
         limiter.reset()
-    app.extensions["nxtstep_outbox"] = []  # emails sent during this test
+    app.extensions.setdefault("nxtstep_outbox", []).clear()  # emails sent during this test
     return app.test_client()
 
 
 @pytest.fixture
 def outbox(app):
-    """Emails "sent" during the test (MAIL_BACKEND = memory)."""
-    return app.extensions.setdefault("nxtstep_outbox", [])
+    """Emails "sent" during the test (MAIL_BACKEND = memory). Starts empty.
+
+    The same list is cleared, never replaced, so it works with or without `client`.
+    """
+    emails = app.extensions.setdefault("nxtstep_outbox", [])
+    emails.clear()
+    return emails
 
 
 @pytest.fixture

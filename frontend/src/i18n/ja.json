@@ -461,7 +461,9 @@
     "csv_empty": "ファイルが空です。",
     "csv_encoding": "ファイルを CSV UTF-8 で保存してください。",
     "csv_too_many_rows": "1ファイル5,000行までです。",
-    "file_too_large": "ファイルが5MBを超えています。"
+    "file_too_large": "ファイルが5MBを超えています。",
+    "wrong_password": "パスワードが正しくありません。",
+    "last_admin": "管理者があなた一人です。先に他の人を管理者にしてください。"
   },
   "forbidden": {
     "title": "管理者専用",
@@ -484,7 +486,8 @@
     "pagination": "ページ",
     "pageN": "{{page}}ページ",
     "yes": "はい",
-    "no": "いいえ"
+    "no": "いいえ",
+    "cancel": "キャンセル"
   },
   "schoolType": {
     "university": "大学",
@@ -878,5 +881,46 @@
       "resetYes": "新しいリンクを作る",
       "cancel": "キャンセル"
     }
+  },
+  "reminders": {
+    "intro": "お気に入りの学校のオープンキャンパスや出願締め切りの前に、メールでお知らせします。",
+    "confirmFirst": "先にメールアドレスを確認してください。確認済みのアドレスにだけ送ります。",
+    "emailEnabled": "リマインダーメール",
+    "emailEnabledHint": "{{email}} に送ります。まとめて1日1通までです。",
+    "when": "お知らせのタイミング",
+    "openCampus": "オープンキャンパス",
+    "deadlines": "出願締め切り",
+    "daysBefore_one": "{{count}}日前",
+    "daysBefore_other": "{{count}}日前",
+    "none": "お知らせしません。",
+    "dataChange": "お気に入りの情報が更新されたとき",
+    "dataChangeHint": "学費や日程などが変わり、チームが確認したあとにお知らせします。",
+    "saving": "保存しています…",
+    "saved": "保存しました。",
+    "sendTime": "リマインダーは毎朝8時ごろ（日本時間）に送ります。"
+  },
+  "account": {
+    "profile": "プロフィール",
+    "language": "サイトとメールの言語",
+    "jlpt": "JLPTレベル",
+    "jlptNone": "まだ",
+    "save": "保存",
+    "saved": "保存しました。",
+    "signInTitle": "ログイン情報",
+    "email": "メールアドレス",
+    "passwordHint": "パスワードを変えるには、ログアウトしてから次を使ってください：",
+    "deleteTitle": "アカウントの削除",
+    "deleteExplain": "お気に入り、保存した単語、比較リスト、設定は削除されます。書いたコメントは名前なしで残ります。",
+    "deleteButton": "アカウントを削除する…",
+    "deleteWarning": "元に戻すことはできません。",
+    "confirmPassword": "確認のためパスワードを入力",
+    "deleteConfirm": "アカウントを完全に削除"
+  },
+  "unsubscribe": {
+    "title": "NxtStepのメールを止める",
+    "explain": "リマインダーと更新のお知らせメールが届かなくなります。パスワード再設定など、自分で頼んだメールは届きます。",
+    "button": "すべてのメールを止める",
+    "done": "完了しました。今後リマインダーメールは送りません。",
+    "changeMind": "また受け取りたいときは、こちらでオンにできます："
   }
 }

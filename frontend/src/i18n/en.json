@@ -461,7 +461,9 @@
     "csv_empty": "The file is empty.",
     "csv_encoding": "Please save the file as CSV UTF-8.",
     "csv_too_many_rows": "At most 5,000 rows per file.",
-    "file_too_large": "The file is larger than 5 MB."
+    "file_too_large": "The file is larger than 5 MB.",
+    "wrong_password": "The password is not correct.",
+    "last_admin": "You are the only admin. Make someone else an admin first."
   },
   "forbidden": {
     "title": "Admins only",
@@ -484,7 +486,8 @@
     "pagination": "Pages",
     "pageN": "Page {{page}}",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "cancel": "Cancel"
   },
   "schoolType": {
     "university": "University",
@@ -878,5 +881,46 @@
       "resetYes": "Make a new link",
       "cancel": "Cancel"
     }
+  },
+  "reminders": {
+    "intro": "We email you before the open campus days and application deadlines of your favorites.",
+    "confirmFirst": "Confirm your email address first: reminders are only sent to confirmed addresses.",
+    "emailEnabled": "Reminder emails",
+    "emailEnabledHint": "Sent to {{email}}, at most one summary email a day.",
+    "when": "When to remind me",
+    "openCampus": "Open campus days",
+    "deadlines": "Application deadlines",
+    "daysBefore_one": "{{count}} day before",
+    "daysBefore_other": "{{count}} days before",
+    "none": "No reminders for these.",
+    "dataChange": "When a favorite updates its info",
+    "dataChangeHint": "For example new tuition or new dates, after our team checks them.",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "sendTime": "Reminders are sent every morning at about 8:00 (Japan time)."
+  },
+  "account": {
+    "profile": "Profile",
+    "language": "Language for the site and emails",
+    "jlpt": "My JLPT level",
+    "jlptNone": "Not yet",
+    "save": "Save",
+    "saved": "Saved.",
+    "signInTitle": "Sign-in",
+    "email": "Email",
+    "passwordHint": "To change your password, sign out and use",
+    "deleteTitle": "Delete my account",
+    "deleteExplain": "Your favorites, saved words, compare lists and settings are deleted. Comments you wrote stay, but without your name.",
+    "deleteButton": "Delete my account…",
+    "deleteWarning": "This cannot be undone.",
+    "confirmPassword": "Your password, to confirm",
+    "deleteConfirm": "Delete my account for good"
+  },
+  "unsubscribe": {
+    "title": "Stop NxtStep emails",
+    "explain": "You will no longer get reminder or update emails. Emails you ask for yourself (like a password reset) still work.",
+    "button": "Stop all emails",
+    "done": "Done. We won't send you reminder emails any more.",
+    "changeMind": "Changed your mind? Switch them on again in"
   }
 }

@@ -36,6 +36,7 @@ Campuses have no draft/published status, so campus edits are saved directly
 import sqlalchemy as sa
 from flask_smorest import Blueprint
 
+from app import notifications
 from app.admin.changes import (
     MODELS,
     apply_values,
@@ -639,8 +640,9 @@ def approve_one(data, proposal_id):
     """Approve one change. Send `new_value` to correct the value first."""
     proposal = _proposals([proposal_id])[0]
     overrides = {proposal.id: data["new_value"]} if "new_value" in data else {}
-    approve([proposal], current_user(), overrides)
+    changed = approve([proposal], current_user(), overrides)
     db.session.commit()
+    notifications.data_changed(changed)  # "this school updated its info" emails
 
 
 @blp.route("/proposals/<int:proposal_id>/reject", methods=["POST"])
@@ -660,8 +662,9 @@ def reject_one(proposal_id):
 @admin_required
 def approve_many(data):
     """Approve several changes together (e.g. one whole save). All or nothing."""
-    approve(_proposals(data["ids"]), current_user(), {})
+    changed = approve(_proposals(data["ids"]), current_user(), {})
     db.session.commit()
+    notifications.data_changed(changed)
 
 
 @blp.route("/proposals/reject", methods=["POST"])

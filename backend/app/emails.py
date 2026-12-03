@@ -3,13 +3,20 @@
 MAIL_BACKEND decides where emails go:
   "console"  print them in the `flask run` terminal (development)
   "memory"   keep them in a list that tests can read (testing)
-A real email service (Resend / Brevo) is added in step 2.4.
+  "brevo"    really send them with Brevo (https://brevo.com, free plan: 300 a day),
+             using BREVO_API_KEY. Works with a single verified sender address
+             (e.g. a Gmail address), no own domain needed.
+  "resend"   really send them with Resend (https://resend.com, free plan: 100 a day),
+             using RESEND_API_KEY. Needs your own domain to email other people.
 
 Emails are written in the user's preferred language (English or Japanese).
 """
 
+import json
 import logging
-from dataclasses import dataclass
+import urllib.request
+from dataclasses import dataclass, field
+from email.utils import parseaddr
 
 from flask import current_app
 
@@ -17,12 +24,16 @@ from app.models import User
 
 log = logging.getLogger(__name__)
 
+RESEND_URL = "https://api.resend.com/emails"
+BREVO_URL = "https://api.brevo.com/v3/smtp/email"
+
 
 @dataclass
 class Email:
     to: str
     subject: str
     text: str
+    headers: dict[str, str] = field(default_factory=dict)
 
 
 def outbox() -> list[Email]:
@@ -30,16 +41,59 @@ def outbox() -> list[Email]:
     return current_app.extensions.setdefault("nxtstep_outbox", [])
 
 
-def send_email(to: str, subject: str, text: str) -> None:
-    email = Email(to=to, subject=subject, text=text)
+def send_email(to: str, subject: str, text: str, headers: dict[str, str] | None = None) -> None:
+    email = Email(to=to, subject=subject, text=text, headers=headers or {})
     backend = current_app.config["MAIL_BACKEND"]
     if backend == "memory":
         outbox().append(email)
     elif backend == "console":
         line = "=" * 60
         print(f"\n{line}\nEMAIL to {to}\nSubject: {subject}\n\n{text}\n{line}\n", flush=True)
+    elif backend == "brevo":
+        _send_with_brevo(email)
+    elif backend == "resend":
+        _send_with_resend(email)
     else:
         raise RuntimeError(f"Unknown MAIL_BACKEND '{backend}'")
+
+
+def _post_json(url: str, body: dict, headers: dict[str, str]) -> int:
+    """One HTTPS request to an email service. Raises an error if the service refuses."""
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json", "User-Agent": "NxtStep", **headers},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:  # noqa: S310 (fixed https URL)
+        return response.status
+
+
+def _send_with_brevo(email: Email) -> None:
+    name, address = parseaddr(current_app.config["MAIL_FROM"])
+    body: dict = {
+        "sender": {"name": name or "NxtStep", "email": address},
+        "to": [{"email": email.to}],
+        "subject": email.subject,
+        "textContent": email.text,
+    }
+    if email.headers:
+        body["headers"] = email.headers
+    status = _post_json(BREVO_URL, body, {"api-key": current_app.config["BREVO_API_KEY"]})
+    log.info("Email sent with Brevo: %s", status)
+
+
+def _send_with_resend(email: Email) -> None:
+    body: dict = {
+        "from": current_app.config["MAIL_FROM"],
+        "to": [email.to],
+        "subject": email.subject,
+        "text": email.text,
+    }
+    if email.headers:
+        body["headers"] = email.headers
+    auth = {"Authorization": f"Bearer {current_app.config['RESEND_API_KEY']}"}
+    log.info("Email sent with Resend: %s", _post_json(RESEND_URL, body, auth))
 
 
 def frontend_link(path: str) -> str:

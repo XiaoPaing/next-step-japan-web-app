@@ -31,6 +31,7 @@ NxtStep/
 | [docs/SETUP.md](docs/SETUP.md) | Set up your PC and run the app. Start here. |
 | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Phases, steps and decisions |
 | [docs/DATABASE.md](docs/DATABASE.md) | Database tables explained, with a diagram |
+| [docs/DEPLOY.md](docs/DEPLOY.md) | Putting the app online (Vercel, Render, Neon, Brevo) |
 | `docs/NxtStep – High-Level Design (HLD).pdf` | What the app does and how it is built |
 | `docs/NxtStep Front-end Design-selection.pdf` | Screen designs |
 

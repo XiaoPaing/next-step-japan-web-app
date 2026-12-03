@@ -53,7 +53,7 @@ Deadline: final presentation around **2027-01-29**.
 | 2.1 Favorites (M4) | Favorites API (unique per user/target), heart buttons on all cards, My page shell (design p.13) with Favorites tabs | Favorite from search → appears on My page |
 | 2.2 Compare (M3) | Compare tray on search page (max 3, 4th blocked with a message), Compare page (design p.9) for majors and schools, "highlight differences", "No data" cells | Pick 3 → table; a 4th is refused |
 | 2.3 Open campus calendar (M5) | Events API (`from/to/mine`), calendar page (design p.11) with month + list views (FullCalendar), open campus + application deadlines, day detail panel, Google Calendar link, `.ics` per event, personal `.ics` feed URL with a revocable token | Download .ics opens in Outlook/Apple; Google link pre-fills the event |
-| 2.4 Email + reminder jobs | Email service (Resend or Brevo; console in dev), `/internal/jobs/daily-reminders` protected by a secret header, 7-day and 1-day reminders, `notifications_log` dedupe, data-change emails after an approved change, unsubscribe link, Reminders + Account settings on My page (incl. account delete) | Run the job by hand → one summary email; running it again sends nothing |
+| 2.4 Email + reminder jobs | Email service (Brevo recommended, or Resend; console in dev), `/internal/jobs/daily-reminders` protected by a secret header, 7-day and 1-day reminders, `notifications_log` dedupe, data-change emails after an approved change, unsubscribe link, Reminders + Account settings on My page (incl. account delete) | Run the job by hand → one summary email; running it again sends nothing |
 | 2.5 Deploy | Vercel (frontend), Render (API), Neon (Postgres, separate dev/prod), GitHub Actions schedule for jobs, prod seed of demo accounts. Vercel forwards `/api/*` to Render (rewrite), so sign-in cookies stay on one site (needed by the CSRF check from step 1.1); `COOKIE_SECURE=true` | Public URL works; scheduled job runs |
 | 2.6 First user test | Checklist + feedback form for 3–5 students; fix the top issues | Notes from the test |
 
@@ -98,7 +98,7 @@ The design shows a few things the HLD data model does not cover. My proposed han
 ## Decisions (2026-11-29)
 
 - **D1 · Local setup (changed 2026-11-29)**: no Docker. Frontend runs with Node + pnpm, backend with Python + pip in a virtual environment, and the database is a free Neon PostgreSQL database (one per member) linked through `.env`. An optional `docker-compose.yml` for an offline database may come later; nobody has to use it.
-- **D2 · Python version**: Python 3.12 or newer on each PC (this PC has 3.14 via `py`). The deploy target gets pinned to a fixed version in step 2.5.
+- **D2 · Python version**: Python 3.12 or newer on each PC (this PC has 3.14 via `py`). The server is pinned to Python 3.12 (`PYTHON_VERSION` in `render.yaml`, step 2.5), the same as CI.
 - **Package managers**: pnpm for the frontend (the team already knows it), pip for the backend.
 - **D3 · API library**: flask-smorest (marshmallow schemas + OpenAPI docs).
 - **D4 · Repo root**: `D:\NxtStep` is the repo root; the PDFs move into `docs/`.

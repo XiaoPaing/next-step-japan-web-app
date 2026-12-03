@@ -45,8 +45,14 @@ def _load_value(proposal: ChangeProposal, value):
     return loaded[proposal.field]
 
 
-def approve(proposals: list[ChangeProposal], admin: User, overrides: dict[int, object]) -> None:
-    """Approve proposals together. All are checked first; if one fails, none is applied."""
+def approve(
+    proposals: list[ChangeProposal], admin: User, overrides: dict[int, object]
+) -> list[tuple[str, int]]:
+    """Approve proposals together. All are checked first; if one fails, none is applied.
+
+    Returns the records whose information changed (not only published), so the
+    caller can email students who favorited them AFTER saving (step 2.4).
+    """
     for p in proposals:
         if p.status != ProposalStatus.PENDING:
             raise APIError(409, "already_reviewed", "This change was already reviewed.")
@@ -58,6 +64,7 @@ def approve(proposals: list[ChangeProposal], admin: User, overrides: dict[int, o
         by_record.setdefault((p.target_table, p.target_id), []).append(p)
 
     now = datetime.now(UTC)
+    changed: list[tuple[str, int]] = []
     for (table, target_id), group in by_record.items():
         obj = db.session.get(MODELS[table], target_id)
         if obj is None:
@@ -78,7 +85,9 @@ def approve(proposals: list[ChangeProposal], admin: User, overrides: dict[int, o
             p.reviewed_by = admin.id
             p.reviewed_at = now
             audit(admin, "approve", table, target_id, field=p.field, proposal_id=p.id)
-    # Step 2.4: email students who favorited a changed school ("this school updated its info").
+        if any(p.field != "status" for p in group):
+            changed.append((table, target_id))
+    return changed
 
 
 def reject(proposals: list[ChangeProposal], admin: User) -> None:

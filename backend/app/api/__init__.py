@@ -11,6 +11,7 @@ from app.api import (
     japanese,
     me,
     meta,
+    notifications,
     scholarships,
     schools,
 )
@@ -26,6 +27,8 @@ BLUEPRINTS = [
     favorites.blp,
     compare.blp,
     calendar.blp,
+    notifications.blp,
+    notifications.jobs,
     admin.blp,
     admin_imports.blp,
 ]

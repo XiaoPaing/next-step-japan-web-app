@@ -3,6 +3,8 @@
     flask seed              fill an empty database with sample data
     flask seed --reset      delete ALL data, then fill with fresh sample data
     flask create-admin      create an admin account (or make a user an admin)
+    flask demo-accounts     create only the two demo accounts (production, step 2.5)
+    flask send-reminders    send today's reminder emails now (the daily job, by hand)
 
 Admin accounts are never created through public sign-up (HLD §2).
 """
@@ -24,6 +26,8 @@ EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 def register_cli(app: Flask) -> None:
     app.cli.add_command(seed_command)
     app.cli.add_command(create_admin_command)
+    app.cli.add_command(demo_accounts_command)
+    app.cli.add_command(send_reminders_command)
 
 
 @click.command("seed")
@@ -84,3 +88,52 @@ def create_admin_command(email: str, display_name: str, password: str) -> None:
         message = f"Admin account created: {email}"
     db.session.commit()
     click.secho(message, fg="green")
+
+
+@click.command("demo-accounts")
+def demo_accounts_command() -> None:
+    """Create the demo admin and demo student (HLD §13), without any sample schools.
+
+    Safe to run again: existing accounts are left as they are. In production the
+    password comes from SEED_DEMO_PASSWORD.
+    """
+    from app.seed import DEMO_ADMIN_EMAIL, DEMO_STUDENT_EMAIL, SeedError, demo_password
+
+    try:
+        password, _ = demo_password()
+    except SeedError as err:
+        raise click.ClickException(str(err)) from None
+    for email, name, role in [
+        (DEMO_ADMIN_EMAIL, "Demo Admin", Role.ADMIN),
+        (DEMO_STUDENT_EMAIL, "Demo Student", Role.STUDENT),
+    ]:
+        if db.session.scalar(sa.select(User).where(User.email == email)):
+            click.echo(f"{email} already exists: left as it is.")
+            continue
+        user = User(
+            email=email,
+            display_name=name,
+            role=role,
+            password_hash=hash_password(password),
+            email_verified=True,
+        )
+        db.session.add(user)
+        db.session.flush()
+        db.session.add(NotificationSettings(user_id=user.id))
+        click.echo(f"Created {email} ({role.value}).")
+    db.session.commit()
+
+
+@click.command("send-reminders")
+@click.option(
+    "--date", "day", type=click.DateTime(["%Y-%m-%d"]), help="Run as if today were this day."
+)
+def send_reminders_command(day) -> None:
+    """Send today's reminder emails (the same job the scheduler runs at 08:00 JST)."""
+    from app.notifications import daily_reminders
+
+    result = daily_reminders(day.date() if day else None)
+    sent = f"{result.users_emailed} ({result.reminders} reminders)"
+    click.echo(f"Emails sent: {sent}, errors: {result.errors}")
+    for line in result.details:
+        click.echo(f"  {line}")

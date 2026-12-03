@@ -10,6 +10,7 @@ import logging
 
 from flask import Flask
 from flask_cors import CORS
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app import models  # noqa: F401  (registers every table with SQLAlchemy)
 from app.api import register_blueprints
@@ -30,6 +31,13 @@ def create_app(config_name: str | None = None) -> Flask:
         config.check()
     app.config.from_object(config)
     app.json.ensure_ascii = False  # keep 日本語 readable in JSON
+
+    # Behind Vercel and Render, every request seems to come from their servers.
+    # ProxyFix reads the visitor's real address from X-Forwarded-For, so rate
+    # limits count each visitor separately. PROXY_COUNT = how many proxies we trust.
+    if app.config["PROXY_COUNT"]:
+        count = app.config["PROXY_COUNT"]
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=count, x_proto=1)
 
     # Allow the React site to call the API from the browser, with cookies.
     CORS(
