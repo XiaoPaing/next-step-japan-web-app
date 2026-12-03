@@ -2,6 +2,7 @@ import { ExternalLink } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
+import { eventIcsUrl } from '@/lib/events'
 import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
@@ -53,14 +54,19 @@ export function NextOpenCampusCard({ event, school }: { event: OpenCampusEvent; 
         </div>
         <FavoriteButton type="event" id={event.id} name={title} size="sm" />
       </div>
-      <a
-        href={calendarLink}
-        target="_blank"
-        rel="noreferrer"
-        className="btn-accent mt-4 w-full py-2.5"
-      >
-        {t('event.addToGoogle')}
-      </a>
+      <div className="mt-4 flex gap-2">
+        <a href={calendarLink} target="_blank" rel="noreferrer" className="btn-accent flex-1 py-2.5">
+          {t('event.addToGoogle')}
+        </a>
+        <a
+          href={eventIcsUrl(event.id, lang)}
+          download
+          aria-label={`${t('calendar.ics')}: ${title}`}
+          className="btn border border-white/40 px-3 py-2.5 text-white hover:bg-white/10"
+        >
+          .ics
+        </a>
+      </div>
       {event.reservation_url && (
         <a
           href={event.reservation_url}

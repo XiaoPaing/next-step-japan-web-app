@@ -844,5 +844,39 @@
       "major": "Open a school and press “Compare this major” on up to 3 majors.",
       "school": "Press “Compare” on up to 3 schools in the search."
     }
+  },
+  "calendar": {
+    "mine": "My favorites only",
+    "view": "View",
+    "month": "Month",
+    "list": "List",
+    "previous": "Previous month",
+    "next": "Next month",
+    "items_one": "{{count}} item",
+    "items_other": "{{count}} items",
+    "more_one": "+{{count}} more",
+    "more_other": "+{{count}} more",
+    "oc": "OC",
+    "onlineOc": "Online OC",
+    "deadlineShort": "Deadline",
+    "selectedDay": "Selected day",
+    "nothingThisDay": "Nothing on this day.",
+    "none": "No open campus or deadlines this month.",
+    "noneMine": "None of your favorites have dates this month. Favorite schools, majors or events to see them here.",
+    "ics": "Download .ics",
+    "viewSchool": "View school",
+    "subscribe": {
+      "title": "Subscribe to my calendar",
+      "text": "One personal link that always shows your favorites’ events. Works with Google, Apple and Outlook.",
+      "signIn": "Sign in to get your link",
+      "link": "Your personal calendar link",
+      "copy": "Copy",
+      "copied": "Copied",
+      "secret": "Keep this link private: anyone who has it can see your favorites’ dates.",
+      "reset": "Make a new link",
+      "resetConfirm": "The old link will stop working. Calendars that use it need the new link.",
+      "resetYes": "Make a new link",
+      "cancel": "Cancel"
+    }
   }
 }

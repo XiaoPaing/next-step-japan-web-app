@@ -197,6 +197,25 @@ describe('every page in Japanese has no English left', () => {
     expect(englishWords()).toEqual([])
   })
 
+  it.each(['', '&view=list'])('open campus calendar %s (with an event, a deadline and my link)', async (view) => {
+    const ref = { id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato', prefecture: 'tokyo', website: null }
+    await renderApp(`/open-campus?month=2099-01&day=2099-01-15${view}`, {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja' })),
+        'GET /me/calendar-feed': [200, { token: 'abc' }],
+        'GET /events': [200, {
+          events: [{ id: 5, title_ja: 'オープンキャンパス', title_en: 'Open Campus', start_at: '2099-01-15T01:00:00Z', end_at: null, place_ja: null, place_en: 'Shibaura', is_online: true, for_international: true, reservation_url: null, last_verified_at: null, source_url: null, school: ref, campus: null }],
+          deadlines: [{ id: 9, date: '2099-01-15', name_ja: null, name_en: 'International route', major: { id: 12, name_ja: '情報科学科', name_en: 'CS' }, school: ref, source_url: null }],
+        }],
+      },
+    })
+    await screen.findAllByText('オープンキャンパス')
+    await screen.findByDisplayValue(/calendar\/abc\.ics/)
+
+    expect(englishWords()).toEqual([])
+  })
+
   it('admin area', async () => {
     await renderApp('/admin', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })) } })
     await screen.findByRole('heading', { name: '管理ダッシュボード' })

@@ -45,7 +45,10 @@ export const routes: RouteObject[] = [
             Component: m.ScholarshipDetailPage,
           })),
       },
-      { path: 'open-campus', element: <PlaceholderPage page="openCampus" step="2.3" /> },
+      {
+        path: 'open-campus',
+        lazy: () => import('@/pages/calendar/OpenCampusPage').then((m) => ({ Component: m.OpenCampusPage })),
+      },
       { path: 'japanese', element: <PlaceholderPage page="japanese" step="3.2" /> },
       { path: 'privacy', element: <PlaceholderPage page="privacy" step="Final" /> },
       // Signed-in users only
