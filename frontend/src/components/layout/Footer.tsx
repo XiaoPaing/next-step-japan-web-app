@@ -4,9 +4,18 @@ import { Link } from 'react-router'
 import { MAIN_NAV } from './nav'
 import { Logo } from './Logo'
 
+/**
+ * The feedback form (e.g. a Google Form) for user tests (step 2.6).
+ * Set VITE_FEEDBACK_URL on Vercel; without it the link is hidden.
+ */
+function feedbackUrl(): string {
+  return import.meta.env.VITE_FEEDBACK_URL ?? ''
+}
+
 /** Bottom of every public page (design p.2). */
 export function Footer() {
   const { t } = useTranslation()
+  const feedback = feedbackUrl()
 
   return (
     <footer className="border-t border-line bg-white">
@@ -30,6 +39,18 @@ export function Footer() {
                   {t('nav.privacy')}
                 </Link>
               </li>
+              {feedback && (
+                <li>
+                  <a
+                    href={feedback}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-brand-600 hover:text-brand-700"
+                  >
+                    {t('nav.feedback')}
+                  </a>
+                </li>
+              )}
             </ul>
           </nav>
         </div>
