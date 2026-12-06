@@ -14,10 +14,12 @@ services:
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     # Every start: update the database tables, make sure the demo accounts exist,
-    # then start the web server. (The free plan has no "pre-deploy" step or shell.)
+    # load the Japanese study content (only changes are written), then start the
+    # web server. (The free plan has no "pre-deploy" step or shell.)
     startCommand: >-
       flask db upgrade &&
       flask demo-accounts &&
+      flask jp-import &&
       gunicorn --workers 1 --threads 4 --timeout 60 --bind 0.0.0.0:$PORT "app:create_app('production')"
     healthCheckPath: /api/v1/health
     envVars:

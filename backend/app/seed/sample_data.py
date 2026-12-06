@@ -15,7 +15,6 @@ from app.models import (
     Campus,
     HotTopic,
     HotTopicVocab,
-    JpItem,
     Major,
     OpenCampusEvent,
     Scholarship,
@@ -653,103 +652,6 @@ def build_scholarships(today: date, verified_at, schools: dict[str, School]) -> 
             url=f"{SAMPLE_URL}/shibuya/sch",
             schools=[schools["shibuya-digital"]],
             **common,
-        ),
-    ]
-
-
-def build_jp_items() -> list[JpItem]:
-    source = "NxtStep sample (replaced by an open dataset in Phase 3)"
-
-    def vocab(level, order, word, reading, meaning, example):
-        return JpItem(
-            level=level,
-            category="vocab",
-            title=word,
-            sort_order=order,
-            source=source,
-            content_json={
-                "word": word,
-                "reading": reading,
-                "meaning_en": meaning,
-                "example_ja": example,
-            },
-        )
-
-    return [
-        vocab(2, 1, "挑戦", "ちょうせん", "challenge", "新しいことに挑戦する。"),
-        vocab(2, 2, "申請", "しんせい", "application (official)", "ビザを申請する。"),
-        vocab(2, 3, "締め切り", "しめきり", "deadline", "締め切りは来週です。"),
-        vocab(2, 4, "奨学金", "しょうがくきん", "scholarship", "奨学金に応募した。"),
-        vocab(2, 5, "募集", "ぼしゅう", "recruitment", "留学生を募集している。"),
-        vocab(2, 6, "提出", "ていしゅつ", "submission", "書類を提出する。"),
-        vocab(3, 1, "準備", "じゅんび", "preparation", "試験の準備をする。"),
-        vocab(3, 2, "説明", "せつめい", "explanation", "先生が説明してくれた。"),
-        vocab(3, 3, "経験", "けいけん", "experience", "いい経験になった。"),
-        vocab(1, 1, "懸念", "けねん", "concern", "費用について懸念がある。"),
-        vocab(1, 2, "顕著", "けんちょ", "remarkable", "顕著な成果を上げた。"),
-        JpItem(
-            level=2,
-            category="kanji",
-            title="募",
-            sort_order=1,
-            source=source,
-            content_json={
-                "kanji": "募",
-                "on": ["ボ"],
-                "kun": ["つの(る)"],
-                "meaning_en": "recruit, gather",
-                "examples": ["募集", "応募"],
-            },
-        ),
-        JpItem(
-            level=2,
-            category="kanji",
-            title="締",
-            sort_order=2,
-            source=source,
-            content_json={
-                "kanji": "締",
-                "on": ["テイ"],
-                "kun": ["し(める)"],
-                "meaning_en": "tighten, close",
-                "examples": ["締め切り"],
-            },
-        ),
-        JpItem(
-            level=2,
-            category="grammar",
-            title="〜にもかかわらず",
-            sort_order=1,
-            source=source,
-            content_json={
-                "pattern": "〜にもかかわらず",
-                "meaning_en": "despite, although",
-                "example_ja": "雨にもかかわらず、多くの人が来た。",
-            },
-        ),
-        JpItem(
-            level=2,
-            category="grammar",
-            title="〜に応じて",
-            sort_order=2,
-            source=source,
-            content_json={
-                "pattern": "〜に応じて",
-                "meaning_en": "depending on, in response to",
-                "example_ja": "成績に応じて奨学金の額が決まる。",
-            },
-        ),
-        JpItem(
-            level=2,
-            category="reading",
-            title="留学生の一日",
-            sort_order=1,
-            source=source,
-            content_json={
-                "text_ja": "私は毎朝七時に起きて、日本語学校へ行きます。午後は"
-                "アルバイトをして、夜は大学の入試の勉強をしています。",
-                "questions": [{"q": "午後は何をしますか。", "a": "アルバイト"}],
-            },
         ),
     ]
 

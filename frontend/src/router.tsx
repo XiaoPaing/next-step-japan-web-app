@@ -51,6 +51,7 @@ export const routes: RouteObject[] = [
       },
       { path: 'japanese', element: <PlaceholderPage page="japanese" step="3.2" /> },
       { path: 'privacy', element: <PlaceholderPage page="privacy" step="Final" /> },
+      { path: 'about', lazy: () => import('@/pages/about/AboutPage').then((m) => ({ Component: m.AboutPage })) },
       {
         path: 'unsubscribe',
         lazy: () => import('@/pages/me/UnsubscribePage').then((m) => ({ Component: m.UnsubscribePage })),

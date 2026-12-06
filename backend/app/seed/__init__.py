@@ -1,7 +1,7 @@
 """Fill the database with sample data: `flask seed` (see app/cli.py).
 
 Creates 5 fictional schools (one still a draft), their campuses, majors,
-admissions and open campus events, 6 scholarships, Japanese study items,
+admissions and open campus events, 6 scholarships, the Japanese study items (real content),
 today's 3 hot topics, and two demo accounts with a few favorites and comments.
 """
 
@@ -12,12 +12,12 @@ import sqlalchemy as sa
 from flask import current_app
 
 from app.extensions import db
-from app.models import Comment, Favorite, NotificationSettings, School, User
+from app.jp_content import load_items
+from app.models import Comment, Favorite, JpItem, NotificationSettings, School, User
 from app.models.enums import Role
 from app.security import hash_password
 from app.seed.sample_data import (
     build_hot_topics,
-    build_jp_items,
     build_scholarships,
     build_schools,
 )
@@ -99,7 +99,8 @@ def run_seed(reset: bool = False) -> SeedResult:
     db.session.add_all(scholarships)
 
     # Japanese learning
-    db.session.add_all(build_jp_items())
+    # The real study content from backend/data/japanese (step 3.1)
+    db.session.execute(sa.insert(JpItem), load_items())
     db.session.add_all(build_hot_topics(today, now))
     db.session.flush()
 

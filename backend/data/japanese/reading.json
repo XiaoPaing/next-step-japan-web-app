@@ -1,0 +1,109 @@
+[
+  {
+    "key": "n3-open-campus",
+    "level": 3,
+    "title_ja": "オープンキャンパスに行った日",
+    "title_en": "My day at an open campus",
+    "text_ja": "先週の土曜日、私は東京にある専門学校のオープンキャンパスに行きました。駅から学校までは歩いて十分ぐらいでした。最初に、先生が学校の授業や就職について説明してくれました。そのあと、在校生と一緒に教室を見学しました。パソコンの授業では、学生が自分で作ったゲームを見せてくれて、とてもおもしろかったです。留学生のための相談コーナーもあったので、ビザや学費について質問することができました。帰りの電車の中で、この学校に入るために、もっと日本語を勉強しようと思いました。",
+    "words": [
+      {"word": "専門学校", "reading": "せんもんがっこう", "meaning_en": "vocational school"},
+      {"word": "就職", "reading": "しゅうしょく", "meaning_en": "finding a job"},
+      {"word": "在校生", "reading": "ざいこうせい", "meaning_en": "current student"},
+      {"word": "見学", "reading": "けんがく", "meaning_en": "visit to observe"},
+      {"word": "学費", "reading": "がくひ", "meaning_en": "tuition fees"}
+    ],
+    "questions": [
+      {"question_ja": "学校は駅からどのくらいですか。", "choices": ["歩いて五分ぐらい", "歩いて十分ぐらい", "バスで十分ぐらい", "電車で三十分ぐらい"], "answer": 1},
+      {"question_ja": "相談コーナーで何について質問しましたか。", "choices": ["ゲームの作り方", "ビザや学費", "電車の時間", "先生の名前"], "answer": 1}
+    ]
+  },
+  {
+    "key": "n3-part-time-job",
+    "level": 3,
+    "title_ja": "アルバイトと勉強",
+    "title_en": "Part-time work and study",
+    "text_ja": "日本語学校に通っているリンさんは、週に三回、コンビニでアルバイトをしています。留学生がアルバイトできるのは、一週間に二十八時間までと決まっています。リンさんは、仕事のおかげで日本語で話す機会が増えたと言います。お客さんと話すうちに、敬語も少しずつ使えるようになりました。でも、試験の前は疲れて、授業中に眠くなってしまうこともあります。そこで、試験の二週間前からは、アルバイトを減らすことにしました。「勉強と仕事のバランスが大切です」とリンさんは話しています。",
+    "words": [
+      {"word": "機会", "reading": "きかい", "meaning_en": "opportunity"},
+      {"word": "敬語", "reading": "けいご", "meaning_en": "polite (honorific) language"},
+      {"word": "減らす", "reading": "へらす", "meaning_en": "to reduce"},
+      {"word": "決まる", "reading": "きまる", "meaning_en": "to be decided"}
+    ],
+    "questions": [
+      {"question_ja": "留学生は一週間に何時間までアルバイトできますか。", "choices": ["二十時間", "二十四時間", "二十八時間", "四十時間"], "answer": 2},
+      {"question_ja": "試験の前、リンさんはどうすることにしましたか。", "choices": ["アルバイトをやめる", "アルバイトを減らす", "学校を休む", "夜も働く"], "answer": 1}
+    ]
+  },
+  {
+    "key": "n2-scholarships",
+    "level": 2,
+    "title_ja": "奨学金を申し込む前に",
+    "title_en": "Before applying for a scholarship",
+    "text_ja": "日本で学ぶ留学生にとって、学費や生活費は大きな問題である。そのため、多くの学生が奨学金に申し込むが、その種類はさまざまだ。返済の必要がない「給付型」もあれば、卒業後に返さなければならない「貸与型」もある。また、入学前に申し込むものと、入学後に申し込むものがあり、締め切りを過ぎてしまうと、どんなに成績がよくても応募することはできない。さらに、ほかの奨学金と同時に受けられないものもあるので、募集要項をよく読んでおく必要がある。奨学金を上手に利用するためには、早めに情報を集め、計画を立てることが何より大切だと言えるだろう。",
+    "words": [
+      {"word": "返済", "reading": "へんさい", "meaning_en": "repayment"},
+      {"word": "給付", "reading": "きゅうふ", "meaning_en": "grant; payment (no repayment)"},
+      {"word": "貸与", "reading": "たいよ", "meaning_en": "loan"},
+      {"word": "募集要項", "reading": "ぼしゅうようこう", "meaning_en": "application guidelines"},
+      {"word": "締め切り", "reading": "しめきり", "meaning_en": "deadline"}
+    ],
+    "questions": [
+      {"question_ja": "「給付型」の奨学金について正しいものはどれか。", "choices": ["卒業後に返さなければならない", "返す必要がない", "入学後にしか申し込めない", "成績に関係なくもらえる"], "answer": 1},
+      {"question_ja": "筆者が最も大切だと言っていることは何か。", "choices": ["成績をよくすること", "貸与型を選ぶこと", "早めに情報を集めて計画を立てること", "奨学金をたくさん受けること"], "answer": 2}
+    ]
+  },
+  {
+    "key": "n2-school-choice",
+    "level": 2,
+    "title_ja": "専門学校か、大学か",
+    "title_en": "Vocational school or university?",
+    "text_ja": "日本で進学を考える留学生の中には、専門学校と大学のどちらを選ぶべきか迷う人が少なくない。専門学校は、二年ほどで仕事に直接役立つ技術を身につけられるのが特徴だ。一方で、大学は四年間かけて幅広い知識を学び、考える力を育てる場所だと言える。また、卒業後に日本で働くための在留資格の条件が異なる場合もあるため、将来日本で働きたい人は、この点も確認しておいたほうがいい。どちらがよいかは、人によって違う。大切なのは、学校の名前ではなく、自分が何を学びたいか、卒業後にどうなりたいかをはっきりさせることだ。",
+    "words": [
+      {"word": "進学", "reading": "しんがく", "meaning_en": "going on to higher education"},
+      {"word": "迷う", "reading": "まよう", "meaning_en": "to be unsure; to hesitate"},
+      {"word": "身につける", "reading": "みにつける", "meaning_en": "to acquire (a skill)"},
+      {"word": "幅広い", "reading": "はばひろい", "meaning_en": "wide-ranging"},
+      {"word": "在留資格", "reading": "ざいりゅうしかく", "meaning_en": "status of residence (visa type)"}
+    ],
+    "questions": [
+      {"question_ja": "専門学校の特徴として述べられているのはどれか。", "choices": ["四年間で幅広い知識を学ぶ", "仕事に役立つ技術を短い期間で身につけられる", "在留資格が必要ない", "学費がかからない"], "answer": 1},
+      {"question_ja": "筆者の考えに合うものはどれか。", "choices": ["大学のほうがいつもよい", "学校の名前で選ぶべきだ", "自分の目標をはっきりさせることが大切だ", "専門学校のほうが就職に有利だ"], "answer": 2}
+    ]
+  },
+  {
+    "key": "n1-universities",
+    "level": 1,
+    "title_ja": "少子化と留学生",
+    "title_en": "Fewer children, more international students",
+    "text_ja": "少子化が進む日本では、十八歳人口の減少に伴い、定員を満たせない大学が増えつつある。こうした状況を受け、多くの大学が留学生の受け入れに力を入れ始めた。英語で学位が取得できるプログラムの新設や、入学前からの日本語教育の支援など、その取り組みは多岐にわたる。もっとも、留学生を単に定員を埋めるための存在と見なすならば、その試みは長続きしないだろう。留学生が安心して学び、卒業後も日本社会で力を発揮できるような環境を整えてこそ、大学は国際化の名に値する教育機関となり得るのである。",
+    "words": [
+      {"word": "少子化", "reading": "しょうしか", "meaning_en": "falling birth rate"},
+      {"word": "定員", "reading": "ていいん", "meaning_en": "fixed number of places (quota)"},
+      {"word": "多岐にわたる", "reading": "たきにわたる", "meaning_en": "to be wide-ranging"},
+      {"word": "発揮", "reading": "はっき", "meaning_en": "showing (one's ability)"},
+      {"word": "値する", "reading": "あたいする", "meaning_en": "to deserve; to be worth"}
+    ],
+    "questions": [
+      {"question_ja": "多くの大学が留学生の受け入れに力を入れ始めた理由は何か。", "choices": ["英語の授業を増やしたいから", "十八歳人口が減り、定員を満たせない大学が増えているから", "政府に命令されたから", "日本語教育が不要になったから"], "answer": 1},
+      {"question_ja": "筆者の主張に最も近いものはどれか。", "choices": ["留学生は定員を埋めるために必要だ", "留学生が力を発揮できる環境を整えるべきだ", "英語のプログラムだけで十分だ", "国際化は長続きしない"], "answer": 1}
+    ]
+  },
+  {
+    "key": "n1-easy-japanese",
+    "level": 1,
+    "title_ja": "「やさしい日本語」とは",
+    "title_en": "What is \"Easy Japanese\"?",
+    "text_ja": "災害時に外国人住民へ情報が届かなかった経験から生まれたのが「やさしい日本語」である。難しい漢語や敬語を避け、一文を短くすることで、日本語を学んでいる人にも伝わりやすくする工夫だ。近年では、役所の案内や病院の説明にも取り入れられつつある。ただし、やさしい日本語は単に言葉を簡単にすれば済むというものではない。相手が何を知りたいのかを考え、伝える内容そのものを整理しなければ、かえって誤解を招きかねない。つまり、やさしい日本語とは、言葉の問題である以前に、相手への想像力の問題なのである。",
+    "words": [
+      {"word": "災害", "reading": "さいがい", "meaning_en": "disaster"},
+      {"word": "避ける", "reading": "さける", "meaning_en": "to avoid"},
+      {"word": "工夫", "reading": "くふう", "meaning_en": "clever idea; device"},
+      {"word": "招く", "reading": "まねく", "meaning_en": "to cause; to invite"},
+      {"word": "想像力", "reading": "そうぞうりょく", "meaning_en": "imagination"}
+    ],
+    "questions": [
+      {"question_ja": "「やさしい日本語」が生まれたきっかけは何か。", "choices": ["役所の案内が長すぎたこと", "災害時に外国人に情報が届かなかったこと", "病院の説明が難しかったこと", "日本語の試験が変わったこと"], "answer": 1},
+      {"question_ja": "筆者によると、やさしい日本語で最も大切なことは何か。", "choices": ["敬語を正しく使うこと", "漢字を使わないこと", "相手が何を知りたいかを考えること", "文を長くすること"], "answer": 2}
+    ]
+  }
+]

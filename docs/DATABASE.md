@@ -85,7 +85,7 @@ Deleting a user deletes their favorites, saved words and sessions. Their comment
 
 | Table | Purpose | Key columns |
 |---|---|---|
-| `jp_items` | Study content from an open dataset | level (3/2/1), category (`vocab`/`kanji`/`grammar`/`reading`), title, content_json, source |
+| `jp_items` | Study content: words and kanji from open datasets, grammar and texts by our team (step 3.1, `backend/data/japanese`) | **key** (fixed name, e.g. `kanji:募`; added in migration 4), level (3/2/1), category (`vocab`/`kanji`/`grammar`/`reading`), title, content_json, source |
 | `hot_topics` | 3 AI topics per day, checked by an admin | topic_date, position (1–3), title_ja, summary_ja, source_url, status |
 | `hot_topic_vocab` | Words in a topic | word, reading, meaning_en, jlpt_level |
 | `saved_vocab` | A student's saved words (**copies**, so they survive tomorrow's update) | word, reading, meaning_en, source (`hot_topic`/`study`), from_topic_title, from_date |

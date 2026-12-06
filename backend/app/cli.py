@@ -5,6 +5,7 @@
     flask create-admin      create an admin account (or make a user an admin)
     flask demo-accounts     create only the two demo accounts (production, step 2.5)
     flask send-reminders    send today's reminder emails now (the daily job, by hand)
+    flask jp-import         load the Japanese study content from backend/data/japanese
 
 Admin accounts are never created through public sign-up (HLD §2).
 """
@@ -28,6 +29,7 @@ def register_cli(app: Flask) -> None:
     app.cli.add_command(create_admin_command)
     app.cli.add_command(demo_accounts_command)
     app.cli.add_command(send_reminders_command)
+    app.cli.add_command(jp_import_command)
 
 
 @click.command("seed")
@@ -137,3 +139,22 @@ def send_reminders_command(day) -> None:
     click.echo(f"Emails sent: {sent}, errors: {result.errors}")
     for line in result.details:
         click.echo(f"  {line}")
+
+
+@click.command("jp-import")
+def jp_import_command() -> None:
+    """Load the Japanese study content (step 3.1). Safe to run again.
+
+    Adds new items, updates changed ones, removes ones no longer in the files.
+    Render runs it on every start, so pushed changes to the files go live.
+    """
+    from app.jp_content import ContentError, sync
+
+    try:
+        result = sync()
+    except ContentError as err:
+        raise click.ClickException(str(err)) from None
+    click.echo(
+        f"Japanese study items: {result.added} added, {result.updated} updated, "
+        f"{result.removed} removed, {result.unchanged} unchanged."
+    )

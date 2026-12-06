@@ -9,6 +9,7 @@
     "privacy": "Privacy policy",
     "admin": "Admin dashboard",
     "footer": "Footer",
+    "about": "About & credits",
     "feedback": "Send feedback",
     "home": "NxtStep home"
   },
@@ -923,5 +924,25 @@
     "button": "Stop all emails",
     "done": "Done. We won't send you reminder emails any more.",
     "changeMind": "Changed your mind? Switch them on again in"
+  },
+  "about": {
+    "title": "About NxtStep",
+    "intro": "NxtStep helps international students in Japan find a school, a scholarship and open campus days, and keep studying Japanese. It is the graduation project of Group 6 (6班).",
+    "schoolsTitle": "School and scholarship information",
+    "schoolsText": "Our team collects the information from each school's official website and checks it before it is published. Fees and dates can change, so always confirm the details on the school's official site before you apply.",
+    "studyTitle": "Japanese study content and credits",
+    "studyText": "The vocabulary and kanji lists come from open data. Thank you to the people who share them. We use them under these licenses:",
+    "by": "By",
+    "usedFor": "Used for",
+    "license": "License",
+    "used": {
+      "vocab": "JLPT vocabulary lists and levels (N3–N1)",
+      "kanji": "Kanji meanings, readings and stroke counts",
+      "kanjiLevels": "Kanji data in an easy format, with JLPT levels",
+      "code": "Vocabulary lists in an easy format",
+      "team": "The grammar points and reading texts are written by our team."
+    },
+    "teamTitle": "NxtStep team",
+    "shareAlike": "Our kanji list is a changed version of KANJIDIC, so we share it under the same license (CC BY-SA 4.0). You can find it in our project's source code."
   }
 }

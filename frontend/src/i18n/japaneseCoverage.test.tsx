@@ -18,6 +18,7 @@ import { renderApp } from '@/test/render'
 /** Words that are fine on a Japanese page. */
 const ALLOWED = new Set([
   'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB', 'Apple', 'Outlook', 'ics',
+  'KANJIDIC', 'CC', 'BY', 'SA', // license and dataset names (About page)
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */
@@ -138,6 +139,7 @@ describe('every page in Japanese has no English left', () => {
     ['/verify-email', 'リンクが正しくありません'],
     ['/does-not-exist', 'ページが見つかりません'],
     ['/unsubscribe?token=x', 'すべてのメールを止める'],
+    ['/about', '日本語学習の内容とクレジット'],
   ])('%s', async (path, waitForText) => {
     await renderApp(path, { api: API })
     // Wait until the page's data is shown, then look for English.

@@ -20,14 +20,16 @@ JLPT_LEVEL_CHECK = "BETWEEN 1 AND 5"
 class JpItem(TimestampMixin, db.Model):
     """Static study content (vocab / kanji / grammar / reading) from an open dataset.
 
-    content_json differs by category, e.g. vocab:
-        {"word": "挑戦", "reading": "ちょうせん", "meaning_en": "challenge",
-         "example_ja": "新しいことに挑戦する。"}
+    content_json differs by category (see app/jp_content.py), e.g. vocab:
+        {"word": "挑戦", "reading": "ちょうせん", "meaning_en": "challenge"}
     """
 
     __tablename__ = "jp_items"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    # Fixed name from the data files, e.g. "vocab:挑戦:ちょうせん", "kanji:募",
+    # "grammar:n2-niojite". `flask jp-import` uses it to find the item again (step 3.1).
+    key: Mapped[str] = mapped_column(sa.String(120), nullable=False, unique=True)
     level: Mapped[int] = mapped_column(sa.SmallInteger, nullable=False)  # 3, 2, 1 (= N3, N2, N1)
     category: Mapped[JpCategory] = mapped_column(enum_column(JpCategory), nullable=False)
     title: Mapped[str] = mapped_column(sa.String(200), nullable=False)
