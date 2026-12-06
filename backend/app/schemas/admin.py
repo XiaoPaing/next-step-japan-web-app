@@ -331,6 +331,7 @@ class ProposalRow(Schema):
 
 
 class SummarySchema(Schema):
+    draft_hot_topics = fields.Integer(metadata={"description": "Today's unchecked topics"})
     pending_proposals = fields.Integer()
     draft_schools = fields.Integer()
     draft_scholarships = fields.Integer()

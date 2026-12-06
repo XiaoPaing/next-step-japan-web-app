@@ -16,6 +16,7 @@ from sqlalchemy.orm import selectinload
 
 from app.catalog import like_pattern
 from app.extensions import db
+from app.hot_topics import source_name
 from app.models import HotTopic, JpItem
 from app.models.enums import JpCategory, TopicStatus
 from app.pagination import PaginationArgs, page_response, paged_schema
@@ -46,6 +47,10 @@ class HotTopicSchema(Schema):
     title_ja = fields.String()
     summary_ja = fields.String()
     source_url = fields.String()
+    source_name = fields.Function(
+        lambda topic: source_name(topic.source_url),
+        metadata={"description": "Who published the news, for the credit line"},
+    )
     vocab = fields.List(fields.Nested(VocabSchema))
 
 

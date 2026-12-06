@@ -185,6 +185,8 @@ export interface HotTopic {
   title_ja: string
   summary_ja: string
   source_url: string
+  /** Who published the news, for the credit line, e.g. "文部科学省 (MEXT)" */
+  source_name: string
   vocab: HotTopicVocab[]
 }
 

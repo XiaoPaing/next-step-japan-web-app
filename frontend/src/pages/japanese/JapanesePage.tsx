@@ -432,6 +432,7 @@ function TopicPanel({ topic, open, onToggle }: { topic: HotTopic; open: boolean;
           <a href={topic.source_url} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline">
             {t('jp.readNews')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </a>
+          <p className="mt-1 text-xs text-muted">{t('jp.credit', { name: topic.source_name })}</p>
         </div>
       )}
     </>

@@ -4,7 +4,9 @@ GET   /api/v1/me/notifications            my reminder settings
 PATCH /api/v1/me/notifications            change them
 POST  /api/v1/notifications/unsubscribe   ?token=...  stop all emails (link in every email)
 POST  /internal/jobs/daily-reminders      the scheduler calls this at 08:00 JST
-                                          (needs the X-Job-Secret header)
+POST  /internal/jobs/hot-topics           05:00 JST: AI drafts today's hot topics (step 3.3)
+POST  /internal/jobs/publish-hot-topics   07:00 JST: publish drafts nobody checked
+                                          (all jobs need the X-Job-Secret header)
 """
 
 import hmac
@@ -14,7 +16,7 @@ from flask import current_app, request
 from flask_smorest import Blueprint
 from marshmallow import Schema, ValidationError, fields, validate, validates
 
-from app import notifications
+from app import hot_topics, notifications
 from app.auth import AUTH_DOC, current_user, login_required
 from app.auth.tokens import LinkTokenError, read_unsubscribe_token
 from app.errors import APIError
@@ -109,15 +111,45 @@ def unsubscribe(args):
     return {"email_enabled": False}
 
 
-@jobs.route("/daily-reminders", methods=["POST"])
-@jobs.arguments(JobArgs, location="query")
-@jobs.response(200, JobResultSchema)
-def daily_reminders(args):
-    """Send today's reminder emails (scheduler only)"""
+def check_job_secret() -> None:
+    """Only the scheduler knows the secret. Anyone else gets 404."""
     secret = current_app.config["JOB_SECRET"]
     given = request.headers.get("X-Job-Secret", "")
     # compare_digest takes the same time for every wrong guess (no timing hints).
     if not secret or not hmac.compare_digest(secret.encode(), given.encode()):
         raise APIError(404, "not_found", "Not found.")  # don't even admit the job exists
+
+
+@jobs.route("/daily-reminders", methods=["POST"])
+@jobs.arguments(JobArgs, location="query")
+@jobs.response(200, JobResultSchema)
+def daily_reminders(args):
+    """Send today's reminder emails (scheduler only)"""
+    check_job_secret()
     today: date | None = args.get("date")
     return notifications.daily_reminders(today)
+
+
+class HotTopicJobSchema(Schema):
+    ok = fields.Boolean(metadata={"description": "false = something went wrong (see message)"})
+    created = fields.Integer()
+    published = fields.Integer()
+    message = fields.String()
+
+
+@jobs.route("/hot-topics", methods=["POST"])
+@jobs.arguments(JobArgs, location="query")
+@jobs.response(200, HotTopicJobSchema)
+def hot_topics_job(args):
+    """Draft today's 3 hot topics with AI (scheduler only, 05:00 JST)"""
+    check_job_secret()
+    return hot_topics.generate(args.get("date"))
+
+
+@jobs.route("/publish-hot-topics", methods=["POST"])
+@jobs.arguments(JobArgs, location="query")
+@jobs.response(200, HotTopicJobSchema)
+def publish_hot_topics_job(args):
+    """Publish today's drafts that no admin checked (scheduler only, 07:00 JST)"""
+    check_job_secret()
+    return hot_topics.publish_drafts(args.get("date"))

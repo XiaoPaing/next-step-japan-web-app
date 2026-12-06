@@ -417,6 +417,35 @@
       "howNew": "New rows become drafts. Rows for published records go to Review changes.",
       "howEmpty": "An empty cell never deletes a value. Rows with errors are skipped.",
       "howExcel": "CSV UTF-8 and Japanese Excel (Shift-JIS) files both work. Max 5 MB."
+    },
+    "hotTopics": {
+      "intro": "Each day has up to 3 topics. If AI is switched on, it drafts them at 05:00 (Japan time) from the news headlines. Check the readings and levels, fix anything wrong, then publish. Drafts nobody checked are published at 07:00.",
+      "date": "Day",
+      "generate": "Draft with AI",
+      "generating": "The AI is writing…",
+      "add": "Write a topic",
+      "aiOff": "AI is switched off (AI_PROVIDER=none): write the day's topics by hand.",
+      "none": "No topics for this day yet.",
+      "topicN": "Topic {{n}}",
+      "newTopic": "New topic",
+      "title": "Title (Japanese)",
+      "summary": "Summary (easy Japanese, 2–3 sentences)",
+      "summaryHint": "Write it in your own words. Never copy the article.",
+      "source": "Link to the news",
+      "openSource": "Open the news in a new tab",
+      "words": "Words",
+      "word": "Word {{n}}",
+      "reading": "Reading {{n}}",
+      "meaning": "Meaning {{n}}",
+      "level": "JLPT level {{n}}",
+      "removeWord": "Remove word {{n}}",
+      "addWord": "Add a word",
+      "save": "Save",
+      "saved": "Saved.",
+      "publish": "Publish",
+      "unpublish": "Unpublish",
+      "delete": "Delete",
+      "reallyDelete": "Really delete this topic?"
     }
   },
   "authPanel": {
@@ -945,7 +974,9 @@
       "team": "The grammar points and reading texts are written by our team."
     },
     "teamTitle": "NxtStep team",
-    "shareAlike": "Our kanji list is a changed version of KANJIDIC, so we share it under the same license (CC BY-SA 4.0). You can find it in our project's source code."
+    "shareAlike": "Our kanji list is a changed version of KANJIDIC, so we share it under the same license (CC BY-SA 4.0). You can find it in our project's source code.",
+    "newsTitle": "Daily hot topics",
+    "news": "Hot topics are short summaries in easy Japanese of news from public sources, mainly the Ministry of Education (MEXT) website, which allows reuse under the Government Standard Terms of Use (compatible with CC BY 4.0). An AI (Google Gemini) may write the first draft from the headlines; our team checks it. Each topic links to the original news. The summaries are ours, not the ministry's."
   },
   "jp": {
     "eyebrow": "Japanese learning · 日本語学習",
@@ -987,7 +1018,8 @@
     "savedNote": "Saved copies stay after topics change.",
     "review": "Review",
     "signInCard": "Sign in to save words with the star and review them later on My page.",
-    "note": "Guests can study everything; sign in to save words. Where the words and kanji come from:"
+    "note": "Guests can study everything; sign in to save words. Where the words and kanji come from:",
+    "credit": "Source: {{name}} (summary written by NxtStep)"
   },
   "savedWords": {
     "empty": "No saved words yet. Tap the star next to a word on the Japanese page to save it here.",

@@ -18,7 +18,7 @@ import { renderApp } from '@/test/render'
 /** Words that are fine on a Japanese page. */
 const ALLOWED = new Set([
   'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB', 'Apple', 'Outlook', 'ics',
-  'KANJIDIC', 'CC', 'BY', 'SA', // license and dataset names (About page)
+  'KANJIDIC', 'CC', 'BY', 'SA', 'MEXT', 'Gemini', 'AI', // names of licenses, data and services
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */
@@ -128,7 +128,7 @@ const API: Record<string, [number, unknown]> = {
                questions: [{ question_ja: '問題', choices: ['あ', 'い'], answer: 0 }] },
   }], total: 1, page: 1, per_page: 12 }],
   'GET /jp/hot-topics': [200, [{ id: 1, topic_date: '2026-12-06', position: 1, title_ja: '説明会', summary_ja: '要約です。',
-    source_url: 'https://example.com', vocab: [{ id: 5, word: '締め切り', reading: 'しめきり', meaning_en: 'deadline', jlpt_level: 'N2' }] }]],
+    source_url: 'https://example.com', source_name: '文部科学省 (MEXT)', vocab: [{ id: 5, word: '締め切り', reading: 'しめきり', meaning_en: 'deadline', jlpt_level: 'N2' }] }]],
 }
 
 // ---------- The check, page by page ----------
@@ -287,6 +287,23 @@ describe('every page in Japanese has no English left', () => {
     await userEvent.setup().upload(await screen.findByLabelText(/CSVファイル/), new File(['slug\n'], 'a.csv'))
     screen.getByRole('button', { name: 'ファイルを確認' }).click()
     await screen.findByText(/3行を確認しました/)
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it('admin: hot topics (a draft, AI off)', async () => {
+    await renderApp('/admin/hot-topics', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })),
+        'GET /admin/summary': [200, { pending_proposals: 0, draft_schools: 0, draft_scholarships: 0, draft_hot_topics: 1 }],
+        'GET /admin/hot-topics': [200, { date: '2026-12-07', ai_enabled: false, topics: [{
+          id: 1, topic_date: '2026-12-07', position: 1, title_ja: '入試', summary_ja: '要約です。', source_url: 'https://www.mext.go.jp/1.html',
+          status: 'draft', published_at: null, vocab: [{ id: 1, word: '入試', reading: 'にゅうし', meaning_en: 'entrance exam', jlpt_level: 'N2' }],
+        }] }],
+      },
+    })
+    await screen.findByText('トピック 1')
 
     expect(englishWords()).toEqual([])
   })

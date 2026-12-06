@@ -49,6 +49,7 @@ from app.admin.changes import (
 )
 from app.admin.review import approve, reject, request_publish, unpublish, verify
 from app.admin.rules import check_campus, check_record, check_schools_exist, check_unique
+from app.api.admin_hot_topics import drafts_today
 from app.auth import AUTH_DOC, admin_required, current_user
 from app.catalog import like_pattern
 from app.errors import APIError
@@ -147,6 +148,7 @@ def summary():
         "draft_scholarships": count(
             sa.select(Scholarship.id).where(Scholarship.status == PublishStatus.DRAFT)
         ),
+        "draft_hot_topics": drafts_today(),
     }
 
 

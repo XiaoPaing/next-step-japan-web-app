@@ -7,7 +7,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 
 import { api } from './api'
-import type { Page } from './types'
+import type { JlptLevel, Page } from './types'
 
 export type AdminKind = 'schools' | 'majors' | 'admissions' | 'events' | 'scholarships'
 export type Status = 'draft' | 'published' | 'archived'
@@ -87,6 +87,7 @@ export interface Summary {
   pending_proposals: number
   draft_schools: number
   draft_scholarships: number
+  draft_hot_topics: number
 }
 
 export interface SchoolListRow {
@@ -228,5 +229,41 @@ export function useImportHistory() {
   return useQuery({
     queryKey: ['admin', 'imports', 'history'],
     queryFn: ({ signal }) => api.get<ImportJob[]>('/admin/imports', signal),
+  })
+}
+
+// ---------- Hot topics (step 3.3) ----------
+
+export interface AdminTopicWord {
+  id?: number
+  word: string
+  reading: string | null
+  meaning_en: string | null
+  jlpt_level: JlptLevel | null
+}
+
+export interface AdminHotTopic {
+  id: number
+  topic_date: string
+  position: number
+  title_ja: string
+  summary_ja: string
+  source_url: string
+  status: 'draft' | 'published'
+  published_at: string | null
+  vocab: AdminTopicWord[]
+}
+
+export interface HotTopicDay {
+  date: string
+  /** Can the AI draft topics? (AI_PROVIDER=gemini with a key) */
+  ai_enabled: boolean
+  topics: AdminHotTopic[]
+}
+
+export function useAdminHotTopics(date: string) {
+  return useQuery({
+    queryKey: ['admin', 'hot-topics', date],
+    queryFn: ({ signal }) => api.get<HotTopicDay>(`/admin/hot-topics?date=${date}`, signal),
   })
 }

@@ -416,6 +416,7 @@ function JapaneseTeaser() {
                       <p className="mt-0.5 line-clamp-2 text-sm text-muted" lang="ja">
                         {topic.summary_ja}
                       </p>
+                      <p className="mt-1 text-xs text-muted">{t('jp.credit', { name: topic.source_name })}</p>
                       <div className="mt-2 flex gap-1.5">
                         <span className="chip bg-brand-50 text-brand-700">
                           {t('home.jp.words', { count: topic.vocab.length })}

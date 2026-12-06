@@ -6,6 +6,8 @@
     flask demo-accounts     create only the two demo accounts (production, step 2.5)
     flask send-reminders    send today's reminder emails now (the daily job, by hand)
     flask jp-import         load the Japanese study content from backend/data/japanese
+    flask hot-topics        draft today's hot topics with AI now (the 05:00 job, by hand)
+    flask publish-hot-topics  publish today's draft topics (the 07:00 job, by hand)
 
 Admin accounts are never created through public sign-up (HLD §2).
 """
@@ -30,6 +32,8 @@ def register_cli(app: Flask) -> None:
     app.cli.add_command(demo_accounts_command)
     app.cli.add_command(send_reminders_command)
     app.cli.add_command(jp_import_command)
+    app.cli.add_command(hot_topics_command)
+    app.cli.add_command(publish_hot_topics_command)
 
 
 @click.command("seed")
@@ -158,3 +162,22 @@ def jp_import_command() -> None:
         f"Japanese study items: {result.added} added, {result.updated} updated, "
         f"{result.removed} removed, {result.unchanged} unchanged."
     )
+
+
+@click.command("hot-topics")
+@click.option("--date", "day", type=click.DateTime(["%Y-%m-%d"]), help="Default: today (JST)")
+def hot_topics_command(day) -> None:
+    """Draft the day's hot topics with AI (the same job the scheduler runs at 05:00 JST)."""
+    from app.hot_topics import generate
+
+    result = generate(day.date() if day else None)
+    click.secho(result.message, fg="green" if result.ok else "red")
+
+
+@click.command("publish-hot-topics")
+@click.option("--date", "day", type=click.DateTime(["%Y-%m-%d"]), help="Default: today (JST)")
+def publish_hot_topics_command(day) -> None:
+    """Publish the day's draft topics (the same job the scheduler runs at 07:00 JST)."""
+    from app.hot_topics import publish_drafts
+
+    click.echo(publish_drafts(day.date() if day else None).message)

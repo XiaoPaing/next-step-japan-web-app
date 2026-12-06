@@ -42,7 +42,7 @@ const READING: JpItem = {
 const TOPICS: HotTopic[] = [
   {
     id: 1, topic_date: '2026-12-06', position: 1, title_ja: '大学の説明会', summary_ja: 'やさしい要約です。',
-    source_url: 'https://example.com/news',
+    source_url: 'https://example.com/news', source_name: '文部科学省 (MEXT)',
     vocab: [{ id: 100, word: '締め切り', reading: 'しめきり', meaning_en: 'deadline', jlpt_level: 'N2' }],
   },
 ]  // prettier-ignore

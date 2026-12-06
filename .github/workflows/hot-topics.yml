@@ -1,0 +1,45 @@
+# Daily hot topics (step 3.3).
+#
+#   20:00 UTC = 05:00 JST   the AI drafts today's 3 topics (if AI_PROVIDER=gemini on Render)
+#   22:00 UTC = 07:00 JST   drafts no admin checked are published
+#
+# Uses the same API_ORIGIN variable and JOB_SECRET secret as daily-reminders.yml.
+# Run it by hand: Actions → Hot topics → Run workflow → choose the job.
+
+name: Hot topics
+
+on:
+  schedule:
+    - cron: '0 20 * * *'
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job
+        type: choice
+        options: [hot-topics, publish-hot-topics]
+        default: hot-topics
+
+permissions: {}
+
+jobs:
+  run:
+    if: vars.API_ORIGIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Call the job
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          # By hand: the chosen job. On schedule: 20:00 UTC drafts, 22:00 UTC publishes.
+          JOB: ${{ inputs.job || (github.event.schedule == '0 20 * * *' && 'hot-topics' || 'publish-hot-topics') }}
+        run: |
+          # The free Render server may be asleep: wait long enough and retry.
+          result=$(curl --fail-with-body --silent --show-error \
+            --max-time 120 --retry 3 --retry-delay 30 --retry-all-errors \
+            -X POST -H "X-Job-Secret: $JOB_SECRET" \
+            "$API_ORIGIN/internal/jobs/$JOB")
+          echo "$result"
+          # Red ✗ (GitHub emails you) when the job reports a problem, e.g. the AI limit.
+          echo "$result" | jq -e '.ok == true' > /dev/null

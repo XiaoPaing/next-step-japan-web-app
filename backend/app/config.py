@@ -87,6 +87,17 @@ class BaseConfig:
     # header. Empty = the job address is switched off.
     JOB_SECRET = os.environ.get("JOB_SECRET", "")
 
+    # Daily hot topics (step 3.3). AI_PROVIDER: "none" (admins write topics by hand)
+    # or "gemini" (Google Gemini free tier drafts them; needs GEMINI_API_KEY).
+    AI_PROVIDER = os.environ.get("AI_PROVIDER", "none")
+    GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    # News feeds (RSS) to pick topics from, separated by spaces. Only use sources
+    # whose terms allow editing and reuse (see docs/DEPLOY.md part 9).
+    HOT_TOPIC_FEEDS = os.environ.get(
+        "HOT_TOPIC_FEEDS", "https://www.mext.go.jp/b_menu/news/index.rdf"
+    ).split()
+
     # Uploads (CSV import): at most 5 MB per request (HLD §10).
     MAX_CONTENT_LENGTH = 5 * 1024 * 1024 + 64 * 1024  # + room for the form fields
 
@@ -111,6 +122,7 @@ class TestingConfig(BaseConfig):
     SQLALCHEMY_DATABASE_URI = database_url("TEST_DATABASE_URL")
     # Emails are collected in a list that tests can read, instead of printed.
     MAIL_BACKEND = "memory"
+    AI_PROVIDER = "none"  # tests switch it on themselves, with a pretend AI
 
 
 class ProductionConfig(BaseConfig):
@@ -136,6 +148,10 @@ class ProductionConfig(BaseConfig):
                 )
         if cls.JOB_SECRET and len(cls.JOB_SECRET) < 32:
             raise RuntimeError("JOB_SECRET must be at least 32 characters.")
+        if cls.AI_PROVIDER not in ("none", "gemini"):
+            raise RuntimeError('AI_PROVIDER must be "none" or "gemini".')
+        if cls.AI_PROVIDER == "gemini" and not cls.GEMINI_API_KEY:
+            raise RuntimeError("GEMINI_API_KEY must be set for AI_PROVIDER=gemini.")
 
 
 CONFIGS = {

@@ -2,6 +2,7 @@
 
 from app.api import (
     admin,
+    admin_hot_topics,
     admin_imports,
     auth,
     calendar,
@@ -33,6 +34,7 @@ BLUEPRINTS = [
     notifications.jobs,
     admin.blp,
     admin_imports.blp,
+    admin_hot_topics.blp,
 ]
 
 

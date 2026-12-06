@@ -51,3 +51,9 @@ services:
         sync: false # e.g. NxtStep <your.team@gmail.com> (the verified Brevo sender)
       - key: BREVO_API_KEY
         sync: false
+      # Daily hot topics (step 3.3): "none" = admins write them by hand;
+      # "gemini" = Google Gemini (free tier) drafts them. See docs/DEPLOY.md part 9.
+      - key: AI_PROVIDER
+        value: none
+      - key: GEMINI_API_KEY
+        sync: false # from https://aistudio.google.com (only needed for "gemini")
