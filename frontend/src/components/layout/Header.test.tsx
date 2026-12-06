@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
@@ -65,6 +65,7 @@ describe('Header', () => {
     expect(document.getElementById('mobile-menu')).toBeInTheDocument()
 
     await user.click(within(document.getElementById('mobile-menu')!).getByRole('link', { name: 'Japanese' }))
-    expect(document.getElementById('mobile-menu')).not.toBeInTheDocument()
+    // The Japanese page loads its code first, then the menu closes.
+    await waitFor(() => expect(document.getElementById('mobile-menu')).not.toBeInTheDocument())
   })
 })

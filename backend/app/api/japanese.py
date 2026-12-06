@@ -32,6 +32,7 @@ class HotTopicArgs(Schema):
 
 
 class VocabSchema(Schema):
+    id = fields.Integer(metadata={"description": "Use it to save the word (step 3.2)"})
     word = fields.String()
     reading = fields.String(allow_none=True)
     meaning_en = fields.String(allow_none=True)

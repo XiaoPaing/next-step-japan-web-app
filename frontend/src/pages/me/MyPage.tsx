@@ -10,6 +10,7 @@ import type { Language } from '@/i18n'
 import { useMeta } from '@/lib/catalog'
 import { errorMessage } from '@/lib/errors'
 import { type Favorite, FAVORITE_TYPES, type FavoriteType, useFavorites } from '@/lib/favorites'
+import { useSavedWords } from '@/lib/japanese'
 import { formatDate, formatEventTime, pickText } from '@/lib/format'
 import { prefectureName, scholarshipAmount, TYPE_MARK } from '@/lib/schoolDisplay'
 
@@ -21,17 +22,19 @@ function useLang(): Language {
 /**
  * My page (design p.13): the sidebar stays, the right side is one of
  *   /me             favorites (step 2.1)
+ *   /me/words       saved words (step 3.2)
  *   /me/reminders   reminder emails (step 2.4)
  *   /me/account     profile and delete account (step 2.4)
  */
 export function MyPage() {
   const { t } = useTranslation()
   const favorites = useFavorites()
+  const words = useSavedWords()
 
   return (
     <div className="container-page grid gap-6 py-8 lg:grid-cols-[280px_1fr] lg:py-10">
       <h1 className="sr-only">{t('nav.myPage')}</h1>
-      <Sidebar favoritesCount={favorites.data?.length} />
+      <Sidebar favoritesCount={favorites.data?.length} wordsCount={words.data?.length} />
       <div className="min-w-0">
         <Outlet />
       </div>
@@ -58,7 +61,7 @@ export function MyFavorites() {
   )
 }
 
-function Sidebar({ favoritesCount }: { favoritesCount?: number }) {
+function Sidebar({ favoritesCount, wordsCount }: { favoritesCount?: number; wordsCount?: number }) {
   const { t } = useTranslation()
   const { user } = useAuth()
   if (!user) return null
@@ -83,7 +86,7 @@ function Sidebar({ favoritesCount }: { favoritesCount?: number }) {
       <nav aria-label={t('nav.myPage')} className="mt-5 border-t border-line pt-4">
         <ul className="space-y-1 text-sm font-medium">
           <MenuLink to="/me" icon={<Heart className="size-4" />} label={t('favorites.title')} count={favoritesCount} />
-          <SoonItem icon={<BookmarkCheck className="size-4" />} label={t('myPage.savedWords')} step="3.2" />
+          <MenuLink to="/me/words" icon={<BookmarkCheck className="size-4" />} label={t('myPage.savedWords')} count={wordsCount} />
           <MenuLink to="/me/reminders" icon={<Bell className="size-4" />} label={t('myPage.reminders')} />
           <MenuLink to="/me/account" icon={<Settings className="size-4" />} label={t('myPage.account')} />
         </ul>
@@ -106,19 +109,6 @@ function MenuLink({ to, icon, label, count }: { to: string; icon: ReactNode; lab
         <span aria-hidden="true">{icon}</span> {label}
         {count !== undefined && <span className="ml-auto text-xs">{count}</span>}
       </NavLink>
-    </li>
-  )
-}
-
-/** A menu entry for a section that a later step builds (greyed out). */
-function SoonItem({ icon, label, step }: { icon: ReactNode; label: string; step: string }) {
-  const { t } = useTranslation()
-  return (
-    <li>
-      <span className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-muted opacity-70" title={t('placeholder.comingInStep', { step })}>
-        <span aria-hidden="true">{icon}</span> {label}
-        <span className="ml-auto text-xs">{t('myPage.soon')}</span>
-      </span>
     </li>
   )
 }

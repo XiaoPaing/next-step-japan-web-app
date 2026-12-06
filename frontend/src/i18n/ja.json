@@ -465,7 +465,9 @@
     "csv_too_many_rows": "1ファイル5,000行までです。",
     "file_too_large": "ファイルが5MBを超えています。",
     "wrong_password": "パスワードが正しくありません。",
-    "last_admin": "管理者があなた一人です。先に他の人を管理者にしてください。"
+    "last_admin": "管理者があなた一人です。先に他の人を管理者にしてください。",
+    "not_saveable": "保存できるのは単語と漢字だけです。",
+    "too_many_saved_words": "保存できる単語の上限に達しました。いくつか削除してください。"
   },
   "forbidden": {
     "title": "管理者専用",
@@ -944,5 +946,54 @@
     },
     "teamTitle": "NxtStepチーム",
     "shareAlike": "漢字リストはKANJIDICを加工したものなので、同じライセンス（CC BY-SA 4.0）で公開しています。プロジェクトのソースコードの中にあります。"
+  },
+  "jp": {
+    "eyebrow": "日本語学習",
+    "title": "JLPT {{level}}の勉強を、毎日少しずつ。",
+    "levels": "JLPTレベル",
+    "categories": "勉強する内容",
+    "cat": {
+      "vocab": "語彙",
+      "kanji": "漢字",
+      "grammar": "文法",
+      "reading": "読解"
+    },
+    "showing": "{{total}}件中 {{from}}〜{{to}}件を表示",
+    "view": "表示方法",
+    "list": "リスト",
+    "flashcards": "単語カード",
+    "empty": "まだ内容がありません。",
+    "save": "保存：{{word}}",
+    "saveTitle": "自分の単語帳に保存",
+    "unsaveTitle": "単語帳から削除",
+    "signInToSave": "ログインすると単語を保存できます",
+    "on": "音読み",
+    "kun": "訓読み",
+    "strokesLabel": "画数",
+    "formation": "接続",
+    "readText": "本文を読む",
+    "words": "単語",
+    "questions": "問題",
+    "showAnswer": "答えを見る",
+    "hideAnswer": "答えを隠す",
+    "answer": "答え",
+    "cardOf": "{{total}}枚中 {{n}}枚目",
+    "prevCard": "前へ",
+    "nextCard": "次へ",
+    "nextPage": "次のページ",
+    "fromNews": "やさしい日本語のニュースから",
+    "readNews": "元のニュースを読む",
+    "savedCount": "保存した単語：{{count}}",
+    "savedNote": "保存した単語は、トピックが変わっても残ります。",
+    "review": "復習する",
+    "signInCard": "ログインすると、星マークで単語を保存して、あとでマイページで復習できます。",
+    "note": "ログインしなくても、すべての内容を勉強できます。単語を保存するにはログインしてください。単語と漢字の出典はこちら："
+  },
+  "savedWords": {
+    "empty": "保存した単語はまだありません。日本語ページで単語の横の星マークを押すと、ここに保存されます。",
+    "browse": "日本語を勉強する",
+    "fromStudy": "学習リストから",
+    "fromTopic": "{{date}}のトピックから：",
+    "remove": "削除：{{word}}"
   }
 }

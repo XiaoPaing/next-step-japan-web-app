@@ -117,6 +117,18 @@ const API: Record<string, [number, unknown]> = {
   'GET /majors/10': [200, MAJOR],
   'GET /scholarships': page([SCHOLARSHIP]),
   'GET /scholarships/sakura': [200, SCHOLARSHIP],
+  'GET /jp/summary': [200, [{ level: 'N2', counts: { vocab: 1, kanji: 1, grammar: 1, reading: 1 } }]],
+  'GET /jp/items?level=N2&category=kanji&page=1&per_page=12': [200, { items: [{
+    id: 1, level: 'N2', category: 'kanji', title: '募', source: 'KANJIDIC',
+    content: { kanji: '募', meanings: ['recruit'], on: ['ぼ'], kun: ['つの(る)'], strokes: 12 },
+  }], total: 1, page: 1, per_page: 12 }],
+  'GET /jp/items?level=N2&category=reading&page=1&per_page=12': [200, { items: [{
+    id: 2, level: 'N2', category: 'reading', title: '奨学金', source: 'team',
+    content: { title_en: 'Scholarships', text_ja: '本文です。', words: [{ word: '奨学金', reading: 'しょうがくきん', meaning_en: 'scholarship' }],
+               questions: [{ question_ja: '問題', choices: ['あ', 'い'], answer: 0 }] },
+  }], total: 1, page: 1, per_page: 12 }],
+  'GET /jp/hot-topics': [200, [{ id: 1, topic_date: '2026-12-06', position: 1, title_ja: '説明会', summary_ja: '要約です。',
+    source_url: 'https://example.com', vocab: [{ id: 5, word: '締め切り', reading: 'しめきり', meaning_en: 'deadline', jlpt_level: 'N2' }] }]],
 }
 
 // ---------- The check, page by page ----------
@@ -140,6 +152,8 @@ describe('every page in Japanese has no English left', () => {
     ['/does-not-exist', 'ページが見つかりません'],
     ['/unsubscribe?token=x', 'すべてのメールを止める'],
     ['/about', '日本語学習の内容とクレジット'],
+    ['/japanese?category=kanji', '音読み'],
+    ['/japanese?category=reading', '本文を読む'],
   ])('%s', async (path, waitForText) => {
     await renderApp(path, { api: API })
     // Wait until the page's data is shown, then look for English.
@@ -154,6 +168,22 @@ describe('every page in Japanese has no English left', () => {
     screen.getByRole('button', { name: /マイページ/ }).click()
     await screen.findByRole('menuitem', { name: 'ログアウト' })
 
+    expect(englishWords()).toEqual([])
+  })
+
+  it('My page → saved words, list and flashcards', async () => {
+    const words = [
+      { id: 1, word: '挑戦', reading: 'ちょうせん', meaning_en: 'challenge', jlpt_level: 'N2', source: 'study', from_topic_title: null, from_date: null, jp_item_id: 1, saved_at: '' },
+      { id: 2, word: '締め切り', reading: 'しめきり', meaning_en: 'deadline', jlpt_level: 'N2', source: 'hot_topic', from_topic_title: '説明会', from_date: '2026-12-06', jp_item_id: null, saved_at: '' },
+    ]
+    await renderApp('/me/words', {
+      api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja' })), 'GET /me/saved-words': [200, words] },
+    })
+    await screen.findByText('学習リストから')
+    expect(englishWords()).toEqual([])
+
+    await userEvent.setup().click(screen.getByRole('button', { name: '単語カード' }))
+    await screen.findByText('2枚中 1枚目')
     expect(englishWords()).toEqual([])
   })
 

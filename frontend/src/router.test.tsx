@@ -9,7 +9,7 @@ describe('pages', () => {
     ['/schools', 'Find your school'],
     ['/scholarships', 'Find money for your studies.'],
     ['/open-campus', 'Open campus calendar'],
-    ['/japanese', 'Study Japanese, a little every day.'],
+    ['/japanese', 'Study for JLPT N2, a little every day.'],
   ])('%s shows its title', async (path, title) => {
     await renderApp(path)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title)

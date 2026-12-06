@@ -12,6 +12,7 @@ from app.api import (
     me,
     meta,
     notifications,
+    saved_words,
     scholarships,
     schools,
 )
@@ -24,6 +25,7 @@ BLUEPRINTS = [
     schools.blp,
     scholarships.blp,
     japanese.blp,
+    saved_words.blp,
     favorites.blp,
     compare.blp,
     calendar.blp,

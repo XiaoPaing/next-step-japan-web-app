@@ -465,7 +465,9 @@
     "csv_too_many_rows": "At most 5,000 rows per file.",
     "file_too_large": "The file is larger than 5 MB.",
     "wrong_password": "The password is not correct.",
-    "last_admin": "You are the only admin. Make someone else an admin first."
+    "last_admin": "You are the only admin. Make someone else an admin first.",
+    "not_saveable": "Only words and kanji can be saved.",
+    "too_many_saved_words": "You have saved the maximum number of words. Remove some first."
   },
   "forbidden": {
     "title": "Admins only",
@@ -944,5 +946,54 @@
     },
     "teamTitle": "NxtStep team",
     "shareAlike": "Our kanji list is a changed version of KANJIDIC, so we share it under the same license (CC BY-SA 4.0). You can find it in our project's source code."
+  },
+  "jp": {
+    "eyebrow": "Japanese learning · 日本語学習",
+    "title": "Study for JLPT {{level}}, a little every day.",
+    "levels": "JLPT level",
+    "categories": "What to study",
+    "cat": {
+      "vocab": "Vocab",
+      "kanji": "Kanji",
+      "grammar": "Grammar",
+      "reading": "Reading"
+    },
+    "showing": "Showing {{from}}–{{to}} of {{total}}",
+    "view": "View",
+    "list": "List",
+    "flashcards": "Flashcards",
+    "empty": "Nothing here yet.",
+    "save": "Save: {{word}}",
+    "saveTitle": "Save to my words",
+    "unsaveTitle": "Remove from my words",
+    "signInToSave": "Sign in to save words",
+    "on": "On",
+    "kun": "Kun",
+    "strokesLabel": "Strokes",
+    "formation": "How to use",
+    "readText": "Read the text",
+    "words": "Words",
+    "questions": "Questions",
+    "showAnswer": "Show answer",
+    "hideAnswer": "Hide answer",
+    "answer": "Answer",
+    "cardOf": "Card {{n}} of {{total}}",
+    "prevCard": "Previous",
+    "nextCard": "Next",
+    "nextPage": "Next page",
+    "fromNews": "from easy-Japanese news",
+    "readNews": "Read the original news",
+    "savedCount": "Saved: {{count}}",
+    "savedNote": "Saved copies stay after topics change.",
+    "review": "Review",
+    "signInCard": "Sign in to save words with the star and review them later on My page.",
+    "note": "Guests can study everything; sign in to save words. Where the words and kanji come from:"
+  },
+  "savedWords": {
+    "empty": "No saved words yet. Tap the star next to a word on the Japanese page to save it here.",
+    "browse": "Study Japanese",
+    "fromStudy": "From the study list",
+    "fromTopic": "From the hot topic of {{date}}:",
+    "remove": "Remove: {{word}}"
   }
 }

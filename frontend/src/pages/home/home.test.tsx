@@ -36,8 +36,8 @@ const TOPICS: HotTopic[] = [1, 2, 3].map((position) => ({
   id: position, topic_date: today, position, title_ja: `トピック${position}`, summary_ja: 'やさしい日本語の要約です。',
   source_url: 'https://example.com',
   vocab: [
-    { word: '挑戦', reading: 'ちょうせん', meaning_en: 'challenge', jlpt_level: 'N2' },
-    { word: '申請', reading: 'しんせい', meaning_en: 'application', jlpt_level: 'N2' },
+    { id: position * 10 + 1, word: '挑戦', reading: 'ちょうせん', meaning_en: 'challenge', jlpt_level: 'N2' },
+    { id: position * 10 + 2, word: '申請', reading: 'しんせい', meaning_en: 'application', jlpt_level: 'N2' },
   ],
 }))
 

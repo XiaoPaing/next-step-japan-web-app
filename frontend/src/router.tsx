@@ -49,7 +49,10 @@ export const routes: RouteObject[] = [
         path: 'open-campus',
         lazy: () => import('@/pages/calendar/OpenCampusPage').then((m) => ({ Component: m.OpenCampusPage })),
       },
-      { path: 'japanese', element: <PlaceholderPage page="japanese" step="3.2" /> },
+      {
+        path: 'japanese',
+        lazy: () => import('@/pages/japanese/JapanesePage').then((m) => ({ Component: m.JapanesePage })),
+      },
       { path: 'privacy', element: <PlaceholderPage page="privacy" step="Final" /> },
       { path: 'about', lazy: () => import('@/pages/about/AboutPage').then((m) => ({ Component: m.AboutPage })) },
       {
@@ -65,6 +68,10 @@ export const routes: RouteObject[] = [
             lazy: () => import('@/pages/me/MyPage').then((m) => ({ Component: m.MyPage })),
             children: [
               { index: true, lazy: () => import('@/pages/me/MyPage').then((m) => ({ Component: m.MyFavorites })) },
+              {
+                path: 'words',
+                lazy: () => import('@/pages/me/MySavedWords').then((m) => ({ Component: m.MySavedWords })),
+              },
               {
                 path: 'reminders',
                 lazy: () => import('@/pages/me/MySettings').then((m) => ({ Component: m.MyReminders })),
