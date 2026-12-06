@@ -206,6 +206,24 @@ def test_gemini_errors_become_readable_messages(app, monkeypatch, status, messag
         ai.generate_json("Hello", {})
 
 
+def test_google_reason_is_shown_without_the_key(app, monkeypatch, caplog):
+    gemini_on(app, monkeypatch)
+    body = b'{"error": {"code": 400, "status": "INVALID_ARGUMENT", "message": "Bad key key-123."}}'
+
+    def fail(request, timeout, context):
+        raise urllib.error.HTTPError(request.full_url, 400, "Bad Request", {}, io.BytesIO(body))
+
+    monkeypatch.setattr("urllib.request.urlopen", fail)
+    with app.app_context(), pytest.raises(AIError) as raised:
+        ai.generate_json("Hello", {})
+
+    assert (
+        str(raised.value)
+        == "The AI service answered with error 400: INVALID_ARGUMENT Bad key [key hidden]."
+    )
+    assert "INVALID_ARGUMENT" in caplog.text and "key-123" not in caplog.text
+
+
 def test_a_strange_answer_is_an_error(app, monkeypatch):
     gemini_on(app, monkeypatch)
     monkeypatch.setattr(ai, "_post", lambda *a: {"candidates": []})

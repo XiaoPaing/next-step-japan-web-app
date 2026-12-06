@@ -90,8 +90,8 @@ class BaseConfig:
     # Daily hot topics (step 3.3). AI_PROVIDER: "none" (admins write topics by hand)
     # or "gemini" (Google Gemini free tier drafts them; needs GEMINI_API_KEY).
     AI_PROVIDER = os.environ.get("AI_PROVIDER", "none")
-    GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()  # pasted spaces break it
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     # News feeds (RSS) to pick topics from, separated by spaces. Only use sources
     # whose terms allow editing and reuse (see docs/DEPLOY.md part 9).
     HOT_TOPIC_FEEDS = os.environ.get(

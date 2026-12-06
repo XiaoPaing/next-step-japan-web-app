@@ -14,6 +14,7 @@ Another provider (e.g. Claude) can be added later as one more branch in generate
 """
 
 import json
+import logging
 import ssl
 import urllib.error
 import urllib.request
@@ -22,6 +23,7 @@ import certifi
 from flask import current_app
 
 TLS = ssl.create_default_context(cafile=certifi.where())
+log = logging.getLogger(__name__)
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
@@ -70,10 +72,28 @@ def _post(url: str, body: dict, headers: dict) -> dict:
         with urllib.request.urlopen(request, timeout=60, context=TLS) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
+        reason = _google_reason(error, secret=headers.get("x-goog-api-key", ""))
+        log.warning("Gemini answered HTTP %s: %s", error.code, reason)
         if error.code == 429:
             raise AIError("The free AI limit is used up for now. Try again later.") from None
         if error.code in (401, 403):
-            raise AIError("The AI key was refused. Check GEMINI_API_KEY.") from None
-        raise AIError(f"The AI service answered with error {error.code}.") from None
+            raise AIError(f"The AI key was refused. Check GEMINI_API_KEY. ({reason})") from None
+        raise AIError(f"The AI service answered with error {error.code}: {reason}") from None
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         raise AIError("Could not reach the AI service.") from None
+
+
+def _google_reason(error: urllib.error.HTTPError, secret: str) -> str:
+    """Google's explanation from the error body, e.g. "API key not valid".
+
+    Never contains the key: if the text ever included it, it is cut out.
+    """
+    try:
+        detail = json.loads(error.read() or b"{}").get("error", {})
+        reason = f"{detail.get('status', '')} {detail.get('message', '')}".strip()
+    except (ValueError, AttributeError, OSError):
+        reason = ""
+    reason = reason or str(error.reason)
+    if secret:
+        reason = reason.replace(secret, "[key hidden]")
+    return reason[:300]
