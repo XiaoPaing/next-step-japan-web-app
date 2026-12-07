@@ -4,7 +4,7 @@ Only one provider for now: Google Gemini, on its FREE tier (no payment card).
 Settings (see config.py):
     AI_PROVIDER     "none" (default: no AI, admins write topics by hand) or "gemini"
     GEMINI_API_KEY  from https://aistudio.google.com  (only in .env / Render, never in git)
-    GEMINI_MODEL    default "gemini-3.5-flash-lite"
+    GEMINI_MODEL    default "gemini-3.5-flash"
 
 Free-tier facts to remember: Google may use what we send to improve its products
 (we only send public news headlines, never user data), and its limits can change.

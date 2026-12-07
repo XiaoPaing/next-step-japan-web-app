@@ -115,8 +115,8 @@ export function AboutPage() {
         <h2 id="about-news" className="text-xl">{t('about.newsTitle')}</h2>
         <p className="mt-3 leading-relaxed text-muted">{t('about.news')}</p>
         <p className="mt-3 text-sm">
-          <a lang="ja" href="https://www.mext.go.jp/b_menu/1351168.htm" target="_blank" rel="noreferrer" className="font-semibold text-brand-600 hover:underline">
-            文部科学省ウェブサイト利用規約
+          <a lang="ja" href="https://news.yahoo.co.jp/" target="_blank" rel="noreferrer" className="font-semibold text-brand-600 hover:underline">
+            Yahoo!ニュース
           </a>
         </p>
       </section>

@@ -93,7 +93,8 @@ class BaseConfig:
     # use "github": Google refuses free calls from its location.
     AI_PROVIDER = os.environ.get("AI_PROVIDER", "none")
     GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()  # pasted spaces break it
-    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    # Not "-lite": in tests it garbled Japanese characters. 1 call a day fits the free limit.
+    GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash").strip()
     # Where admins start the AI by hand when AI_PROVIDER=github (Run workflow page).
     AI_WORKFLOW_URL = os.environ.get(
         "AI_WORKFLOW_URL",
@@ -101,8 +102,23 @@ class BaseConfig:
     )
     # News feeds (RSS) to pick topics from, separated by spaces. Only use sources
     # whose terms allow editing and reuse (see docs/DEPLOY.md part 9).
+    # Default: Yahoo!ニュース topic feeds from 7 fields. We use only headlines and
+    # links (never article text), credit Yahoo!ニュース, and the AI writes its own
+    # summary. Educational project: the team accepted Yahoo's RSS terms risk.
     HOT_TOPIC_FEEDS = os.environ.get(
-        "HOT_TOPIC_FEEDS", "https://www.mext.go.jp/b_menu/news/index.rdf"
+        "HOT_TOPIC_FEEDS",
+        " ".join(
+            f"https://news.yahoo.co.jp/rss/topics/{field}.xml"
+            for field in (
+                "domestic",
+                "world",
+                "business",
+                "entertainment",
+                "sports",
+                "it",
+                "science",
+            )
+        ),
     ).split()
 
     # Uploads (CSV import): at most 5 MB per request (HLD §10).

@@ -78,7 +78,28 @@ def test_fetch_headlines_keeps_recent_news_and_skips_broken_feeds(app, monkeypat
     ]  # no old news
 
 
+def test_every_field_gets_a_place(app, monkeypatch):
+    def feed(field, count):
+        items = "".join(
+            f"<item><title>{field} {n}</title><link>https://news.yahoo.co.jp/{field}/{n}</link></item>"
+            for n in range(count)
+        )
+        return f'<rss version="2.0"><channel>{items}</channel></rss>'.encode()
+
+    feeds = {"https://f/sports": feed("sports", 40), "https://f/world": feed("world", 2)}
+    monkeypatch.setattr(hot_topics, "_download", feeds.get)
+    monkeypatch.setitem(app.config, "HOT_TOPIC_FEEDS", list(feeds))
+    with app.app_context():
+        found = [h.title for h in hot_topics.fetch_headlines(DAY)]
+
+    assert found[:5] == ["sports 0", "world 0", "sports 1", "world 1", "sports 2"]
+    assert len(found) == hot_topics.MAX_HEADLINES
+
+
 def test_credit_line_names_the_source():
+    assert (
+        hot_topics.source_name("https://news.yahoo.co.jp/pickup/1?source=rss") == "Yahoo!ニュース"
+    )
     assert hot_topics.source_name("https://www.mext.go.jp/b_menu/a.html") == "文部科学省 (MEXT)"
     assert hot_topics.source_name("https://example.org/news") == "example.org"
 
@@ -320,7 +341,7 @@ def gemini_response(answer):
 
 def test_github_gets_the_request_then_the_server_checks_and_saves(client, db, github_mode):
     prep = client.post(f"/internal/jobs/hot-topics/prepare?date={DAY}", headers=SECRET).get_json()
-    assert (prep["ok"], prep["action"], prep["model"]) == (True, "ask_ai", "gemini-3.5-flash-lite")
+    assert (prep["ok"], prep["action"], prep["model"]) == (True, "ask_ai", "gemini-3.5-flash")
     assert prep["request"]["generationConfig"]["responseJsonSchema"] == hot_topics.SCHEMA
     assert "1. 大学の入学試験について" in prep["request"]["contents"][0]["parts"][0]["text"]
     assert len(prep["headlines"]) == 3

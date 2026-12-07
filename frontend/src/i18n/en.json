@@ -979,7 +979,7 @@
     "teamTitle": "NxtStep team",
     "shareAlike": "Our kanji list is a changed version of KANJIDIC, so we share it under the same license (CC BY-SA 4.0). You can find it in our project's source code.",
     "newsTitle": "Daily hot topics",
-    "news": "Hot topics are short summaries in easy Japanese of news from public sources, mainly the Ministry of Education (MEXT) website, which allows reuse under the Government Standard Terms of Use (compatible with CC BY 4.0). An AI (Google Gemini) may write the first draft from the headlines; our team checks it. Each topic links to the original news. The summaries are ours, not the ministry's."
+    "news": "Hot topics are based on news headlines from Yahoo!ニュース, in many fields. We use only the headline and the link: an AI (Google Gemini) writes a short new summary in easy Japanese from the headline, and our team checks it. We never copy article text. Every topic credits Yahoo!ニュース and links to the original news, where you can read the full story. Copyright in the news belongs to Yahoo and the original publishers. NxtStep is a non-commercial student project made for learning."
   },
   "jp": {
     "eyebrow": "Japanese learning · 日本語学習",

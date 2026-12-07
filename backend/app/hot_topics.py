@@ -12,11 +12,12 @@ AI_PROVIDER decides who drafts the topics:
             prepare() gives GitHub the headlines and the exact request, and
             save_answer() checks Gemini's answer and saves the drafts.
 
-Copyright (HLD §12): we never copy articles. We send only HEADLINES to the AI, it
-writes its own short summary in easy Japanese, and every topic links to its source.
-The news feeds must allow editing and reuse. The default, MEXT (文部科学省), uses
-the Government Standard Terms of Use (compatible with CC BY 4.0): credit the
-source and say we edited it. NHK is NOT used: its robots.txt blocks AI use.
+Copyright (HLD §12): we never copy articles. We read only HEADLINES and links, the
+AI writes its own short summary in easy Japanese, and every topic credits and
+links to its source. Default source: Yahoo!ニュース topic feeds (7 fields). Note:
+Yahoo's RSS terms say "personal use only"; the team chose to use it for this
+educational project and shows the credit. MEXT (Government Standard Terms, CC BY
+4.0 compatible) is a fully allowed alternative: set HOT_TOPIC_FEEDS.
 """
 
 import ssl
@@ -44,6 +45,7 @@ USER_AGENT = "NxtStep/1.0 (student project; daily study topics)"
 
 # Credit shown with each topic, by the source's web address.
 SOURCE_NAMES = {
+    "news.yahoo.co.jp": "Yahoo!ニュース",
     "www.mext.go.jp": "文部科学省 (MEXT)",
 }
 
@@ -127,23 +129,29 @@ def _download(url: str) -> bytes:
 
 
 def fetch_headlines(today: date | None = None) -> list[Headline]:
-    """Recent headlines from all feeds, newest first. A broken feed is skipped."""
+    """Recent headlines, taking turns between the feeds (fields) so every field gets
+    a place in the list, newest first within each feed. A broken feed is skipped."""
     today = today or today_jst()
-    found: dict[str, Headline] = {}
+    per_feed: list[list[Headline]] = []
     for feed in current_app.config["HOT_TOPIC_FEEDS"]:
         try:
             items = parse_feed(_download(feed))
         except Exception as error:  # noqa: BLE001  (one bad feed must not stop the others)
             current_app.logger.warning("Hot topics: could not read %s: %s", feed, error)
             continue
-        for item in items:
-            if item.published and not (
-                today - timedelta(days=RECENT_DAYS) <= item.published <= today
-            ):
-                continue
-            found.setdefault(item.url, item)
-    newest = sorted(found.values(), key=lambda h: h.published or date.min, reverse=True)
-    return newest[:MAX_HEADLINES]
+        recent = [
+            item
+            for item in items
+            if not item.published or today - timedelta(days=RECENT_DAYS) <= item.published <= today
+        ]
+        per_feed.append(sorted(recent, key=lambda h: h.published or date.min, reverse=True))
+
+    found: dict[str, Headline] = {}  # by link: the same news in two feeds counts once
+    for turn in range(max(map(len, per_feed), default=0)):
+        for items in per_feed:
+            if turn < len(items):
+                found.setdefault(items[turn].url, items[turn])
+    return list(found.values())[:MAX_HEADLINES]
 
 
 # ---------- Asking the AI ----------
@@ -151,17 +159,18 @@ def fetch_headlines(today: date | None = None) -> list[Headline]:
 # The prompt and the answer format stay fixed (HLD §12: "keep prompt and output format fixed").
 PROMPT = """\
 You help international students in Japan who study Japanese (JLPT N3 to N1).
-Below are today's news headlines from Japanese public sources, numbered.
+Below are today's Japanese news headlines from different fields (society, world,
+economy, entertainment, sports, technology, science), numbered.
 
-Pick the 3 headlines (or fewer, if fewer are suitable) that are most useful or
-interesting for international students living or studying in Japan: education,
-universities, scholarships, life in Japan, work, visas, science, culture.
-Skip internal meeting notices, job ads and press-conference transcripts.
+Pick 3 headlines (or fewer, if fewer are suitable) from 3 DIFFERENT fields that are
+interesting for international students living or studying in Japan and good for
+learning everyday Japanese. Skip violent crime, deaths and other upsetting news,
+and skip headlines that are only a person's name or too short to understand.
 
 For each picked headline write:
 - title_ja: a short, clear title in easy Japanese (at most 40 characters).
 - summary_ja: 2 or 3 short sentences in easy Japanese (JLPT N3 level) that explain
-  what the headline is about and why it matters for students. Use ONLY facts that
+  what the headline is about and why it is interesting. Use ONLY facts that
   are in the headline, plus general well-known background. Never invent numbers,
   dates, names or details that are not in the headline. Do not copy the headline.
 - vocab: 5 to 8 useful words from your title and summary, each with word (as

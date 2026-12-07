@@ -160,8 +160,8 @@ Setup:
    **Draft with AI on GitHub** button that opens the same Run workflow page.
 
 Every day `.github/workflows/hot-topics.yml` runs by itself:
-- 05:00 JST: Gemini picks up to 3 MEXT headlines and drafts an easy-Japanese title,
-  a 2–3 sentence summary and 5–8 words for each.
+- 05:00 JST: Gemini picks up to 3 Yahoo!ニュース headlines from different fields and
+  drafts an easy-Japanese title, a 2–3 sentence summary and 5–8 words for each.
 - 07:00 JST: drafts no admin checked are published.
 
 On your own PC (Japan is allowed) the server can call Gemini itself:
@@ -173,9 +173,17 @@ Rules we keep:
   Google may use what we send to improve its products.)
 - The AI may only use a headline from our list; the link always comes from the feed,
   never from the AI. Render refuses answers with links to any other site.
-- Every topic shows "Source: … (summary written by NxtStep)" and links to the news.
-- Allowed source: MEXT (Government Standard Terms, CC BY 4.0 compatible). NHK is
-  **not** used: its robots.txt blocks AI tools.
+- We use only headlines and links, never article text (not even Yahoo's short page
+  summary). Every topic shows "Source: Yahoo!ニュース (summary written by NxtStep)"
+  and links to the news; the About page says copyright belongs to Yahoo and the
+  publishers.
+- Source: Yahoo!ニュース topic feeds (domestic, world, business, entertainment,
+  sports, it, science). Yahoo's RSS page says the feeds are for personal use only
+  and not for public websites; the team chose to use them for this non-commercial
+  educational project. If that becomes a problem, switch to MEXT, whose terms allow
+  reuse (Government Standard Terms, CC BY 4.0 compatible): set `HOT_TOPIC_FEEDS` to
+  `https://www.mext.go.jp/b_menu/news/index.rdf` (Render → Environment). NHK is not
+  used: its robots.txt blocks AI tools.
 - If the free limit runs out or Gemini is down, the run shows a red ✗ on GitHub with
   Google's reason, and nothing is saved. Admins can write the topics by hand as usual.
 
