@@ -117,6 +117,12 @@ const API: Record<string, [number, unknown]> = {
   'GET /majors/10': [200, MAJOR],
   'GET /scholarships': page([SCHOLARSHIP]),
   'GET /scholarships/sakura': [200, SCHOLARSHIP],
+  'GET /schools/1/comments': [200, { items: [
+    { id: 1, body: '駅から近いです。', created_at: '2026-12-01T03:00:00Z', author_name: 'まい', is_mine: false, reported: false },
+    { id: 2, body: '先生が親切です。', created_at: '2026-12-01T03:00:00Z', author_name: null, is_mine: false, reported: true },
+    { id: 3, body: '私のコメント', created_at: '2026-12-01T03:00:00Z', author_name: 'さくら', is_mine: true, reported: false },
+  ], total: 30, page: 1, per_page: 10 }],
+  'GET /majors/10/comments': [200, { items: [], total: 0, page: 1, per_page: 10 }],
   'GET /jp/summary': [200, [{ level: 'N2', counts: { vocab: 1, kanji: 1, grammar: 1, reading: 1 } }]],
   'GET /jp/items?level=N2&category=kanji&page=1&per_page=12': [200, { items: [{
     id: 1, level: 'N2', category: 'kanji', title: '募', source: 'KANJIDIC',
@@ -305,6 +311,44 @@ describe('every page in Japanese has no English left', () => {
     })
     await screen.findByText('トピック 1')
 
+    expect(englishWords()).toEqual([])
+  })
+
+  it('school page comments, signed in (form, report, delete, more)', async () => {
+    await renderApp('/schools/minato-intl', {
+      api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', preferred_lang: 'ja' })) },
+    })
+    await screen.findByText('駅から近いです。')
+    screen.getAllByRole('button', { name: '通報' })[0].click()
+    await screen.findByLabelText('通報の理由を教えてください')
+
+    expect(englishWords()).toEqual([])
+  })
+
+  it('admin: reports and users', async () => {
+    const admin = signedInAs(makeUser({ id: 1, display_name: 'さくら', role: 'admin', preferred_lang: 'ja' }))
+    const summary = { pending_proposals: 0, draft_schools: 0, draft_scholarships: 0, draft_hot_topics: 0, open_reports: 1 }
+    await renderApp('/admin/reports', {
+      api: {
+        ...API, ...admin, 'GET /admin/summary': [200, summary],
+        'GET /admin/reports': [200, [{ id: 7, body: '宣伝です', status: 'visible', created_at: '2026-12-01T03:00:00Z',
+          author_id: 4, author_name: null, target_type: 'school', target_id: 1, target_name: '港国際大学', target_path: '/schools/1',
+          reports: [{ id: 1, reason: '広告', created_at: '2026-12-02T03:00:00Z', reporter_name: 'まい', status: 'open', action: null }] }]],
+      },
+    })
+    await screen.findByText('宣伝です')
+    expect(englishWords()).toEqual([])
+
+    await renderApp('/admin/users', {
+      api: {
+        ...API, ...admin, 'GET /admin/summary': [200, summary],
+        'GET /admin/users': [200, { items: [
+          { id: 1, email: 'sakura@example.com', display_name: 'さくら', role: 'admin', is_active: true, email_verified: true, created_at: '2026-12-01T00:00:00Z', last_login_at: null },
+          { id: 2, email: 'mai@example.com', display_name: 'まい', role: 'student', is_active: false, email_verified: false, created_at: '2026-12-01T00:00:00Z', last_login_at: null },
+        ], total: 120, page: 1, per_page: 50 }],
+      },
+    })
+    await screen.findByText('まい')
     expect(englishWords()).toEqual([])
   })
 

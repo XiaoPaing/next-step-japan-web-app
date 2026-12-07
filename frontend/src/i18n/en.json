@@ -229,7 +229,8 @@
       "review": "Review changes",
       "import": "CSV import",
       "hotTopics": "Hot topics",
-      "reports": "Reports"
+      "reports": "Reports",
+      "users": "Users"
     },
     "stepBadge": "step {{step}}",
     "signedInAs": "Signed in as",
@@ -449,6 +450,53 @@
       "generateOnGithub": "Draft with AI on GitHub",
       "refresh": "Refresh",
       "githubHint": "Opens GitHub: click “Run workflow”, keep “hot-topics” and click the green button. After about 1 minute, come back and click Refresh."
+    },
+    "reports": {
+      "intro": "Comments that users reported. Read the reasons, then hide the comment (it disappears from the site), delete it, or dismiss the reports if the comment is fine. One decision closes all its reports.",
+      "show": "Show",
+      "open": "To decide",
+      "resolved": "Decided",
+      "noneOpen": "No reports to decide. 🎉",
+      "noneResolved": "No decided reports yet.",
+      "reasons_one": "{{count}} report",
+      "reasons_other": "{{count}} reports",
+      "status": {
+        "visible": "Visible",
+        "hidden": "Hidden",
+        "deleted": "Deleted"
+      },
+      "action": {
+        "hidden": "hidden",
+        "deleted": "deleted",
+        "dismissed": "dismissed"
+      },
+      "hide": "Hide comment",
+      "dismiss": "Dismiss reports",
+      "restore": "Show again",
+      "delete": "Delete comment",
+      "reallyDelete": "Really delete? This can’t be undone."
+    },
+    "users": {
+      "intro": "Find an account. Deactivated users are signed out at once and can’t sign in. Admins can edit all data, so only make people you trust admins.",
+      "search": "Name or email",
+      "searchHint": "e.g. tanaka or @school.jp",
+      "find": "Find",
+      "role": "Role",
+      "allRoles": "All",
+      "name": "User",
+      "status": "Status",
+      "joined": "Joined",
+      "actions": "Actions",
+      "none": "No users found.",
+      "you": "you",
+      "unverified": "email not confirmed",
+      "active": "Active",
+      "inactive": "Deactivated",
+      "makeAdmin": "Make admin",
+      "makeStudent": "Make student",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "page": "Page {{page}} of {{pages}}"
     }
   },
   "authPanel": {
@@ -499,7 +547,13 @@
     "wrong_password": "The password is not correct.",
     "last_admin": "You are the only admin. Make someone else an admin first.",
     "not_saveable": "Only words and kanji can be saved.",
-    "too_many_saved_words": "You have saved the maximum number of words. Remove some first."
+    "too_many_saved_words": "You have saved the maximum number of words. Remove some first.",
+    "email_not_verified": "Confirm your email address first.",
+    "own_comment": "You can’t report your own comment.",
+    "already_reported": "You already reported this comment.",
+    "self_change": "You can’t change your own account here.",
+    "not_hidden": "Only hidden comments can be shown again.",
+    "comment_deleted": "This comment was deleted."
   },
   "forbidden": {
     "title": "Admins only",
@@ -1030,5 +1084,27 @@
     "fromStudy": "From the study list",
     "fromTopic": "From the hot topic of {{date}}:",
     "remove": "Remove: {{word}}"
+  },
+  "comments": {
+    "about": "Comments about",
+    "thisSchool": "This school",
+    "none": "No comments yet. Be the first to share your experience.",
+    "more": "Show more comments",
+    "signIn": "Sign in",
+    "signInWhy": "to write a comment.",
+    "confirmFirst": "Confirm your email address to write comments (see the link we emailed you).",
+    "write": "Write a comment",
+    "placeholder": "Share your experience: open campus, exams, life on campus…",
+    "post": "Post comment",
+    "rules": "Be kind and don’t share personal information. Comments are public and can be reported.",
+    "formerUser": "Former user",
+    "report": "Report",
+    "reported": "Reported",
+    "delete": "Delete",
+    "reallyDelete": "Delete your comment?",
+    "reason": "Why are you reporting this comment?",
+    "reasonHint": "e.g. advertising, rude words, personal information",
+    "sendReport": "Send report",
+    "on": "Comments on {{name}}"
   }
 }

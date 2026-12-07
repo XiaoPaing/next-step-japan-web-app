@@ -52,6 +52,7 @@ from app.admin.rules import check_campus, check_record, check_schools_exist, che
 from app.api.admin_hot_topics import drafts_today
 from app.auth import AUTH_DOC, admin_required, current_user
 from app.catalog import like_pattern
+from app.comments import open_report_count
 from app.errors import APIError
 from app.extensions import db
 from app.models import (
@@ -149,6 +150,7 @@ def summary():
             sa.select(Scholarship.id).where(Scholarship.status == PublishStatus.DRAFT)
         ),
         "draft_hot_topics": drafts_today(),
+        "open_reports": open_report_count(),
     }
 
 

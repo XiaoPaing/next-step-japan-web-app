@@ -61,9 +61,8 @@ describe('admin layout', () => {
     expect(within(nav).getByRole('link', { name: /Schools & majors\s*1/ })).toBeInTheDocument()
     expect(within(nav).getByRole('link', { name: 'CSV import' })).toHaveAttribute('href', '/admin/import')
     expect(within(nav).getByRole('link', { name: /Hot topics/ })).toHaveAttribute('href', '/admin/hot-topics')
-    // Later steps are shown but not clickable yet
-    expect(within(nav).queryByRole('link', { name: /Reports/ })).not.toBeInTheDocument()
-    expect(within(nav).getByText('Reports')).toBeInTheDocument()
+    expect(within(nav).getByRole('link', { name: /Reports/ })).toHaveAttribute('href', '/admin/reports')
+    expect(within(nav).getByRole('link', { name: 'Users' })).toHaveAttribute('href', '/admin/users')
     expect(within(nav).getByText('Admin Hset')).toBeInTheDocument()
   })
 })

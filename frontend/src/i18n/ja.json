@@ -229,7 +229,8 @@
       "review": "変更の確認",
       "import": "CSVインポート",
       "hotTopics": "ホットトピック",
-      "reports": "通報"
+      "reports": "通報",
+      "users": "ユーザー"
     },
     "stepBadge": "ステップ{{step}}",
     "signedInAs": "ログイン中：",
@@ -449,6 +450,53 @@
       "generateOnGithub": "GitHubでAIの下書きを作る",
       "refresh": "再読み込み",
       "githubHint": "GitHubが開きます。「Run workflow」を押し、「hot-topics」のまま緑のボタンを押してください。約1分後にこのページに戻り、「再読み込み」を押してください。"
+    },
+    "reports": {
+      "intro": "ユーザーが通報したコメントです。理由を読んで、コメントを非表示（サイトから消えます）または削除するか、問題がなければ通報を却下してください。1回の判断でそのコメントの通報がすべて閉じます。",
+      "show": "表示",
+      "open": "未対応",
+      "resolved": "対応済み",
+      "noneOpen": "対応が必要な通報はありません。🎉",
+      "noneResolved": "対応済みの通報はまだありません。",
+      "reasons_one": "通報 {{count}}件",
+      "reasons_other": "通報 {{count}}件",
+      "status": {
+        "visible": "表示中",
+        "hidden": "非表示",
+        "deleted": "削除済み"
+      },
+      "action": {
+        "hidden": "非表示にした",
+        "deleted": "削除した",
+        "dismissed": "却下した"
+      },
+      "hide": "コメントを非表示",
+      "dismiss": "通報を却下",
+      "restore": "再表示する",
+      "delete": "コメントを削除",
+      "reallyDelete": "本当に削除しますか？元に戻せません。"
+    },
+    "users": {
+      "intro": "アカウントを検索します。無効にしたユーザーはすぐにログアウトされ、ログインできなくなります。管理者はすべてのデータを編集できるので、信頼できる人だけを管理者にしてください。",
+      "search": "名前またはメールアドレス",
+      "searchHint": "例：tanaka、@school.jp",
+      "find": "検索",
+      "role": "権限",
+      "allRoles": "すべて",
+      "name": "ユーザー",
+      "status": "状態",
+      "joined": "登録日",
+      "actions": "操作",
+      "none": "ユーザーが見つかりません。",
+      "you": "あなた",
+      "unverified": "メール未確認",
+      "active": "有効",
+      "inactive": "無効",
+      "makeAdmin": "管理者にする",
+      "makeStudent": "学生にする",
+      "deactivate": "無効にする",
+      "reactivate": "有効にする",
+      "page": "{{page}} / {{pages}}ページ"
     }
   },
   "authPanel": {
@@ -499,7 +547,13 @@
     "wrong_password": "パスワードが正しくありません。",
     "last_admin": "管理者があなた一人です。先に他の人を管理者にしてください。",
     "not_saveable": "保存できるのは単語と漢字だけです。",
-    "too_many_saved_words": "保存できる単語の上限に達しました。いくつか削除してください。"
+    "too_many_saved_words": "保存できる単語の上限に達しました。いくつか削除してください。",
+    "email_not_verified": "先にメールアドレスを確認してください。",
+    "own_comment": "自分のコメントは通報できません。",
+    "already_reported": "このコメントはすでに通報しました。",
+    "self_change": "ここでは自分のアカウントを変更できません。",
+    "not_hidden": "再表示できるのは非表示のコメントだけです。",
+    "comment_deleted": "このコメントは削除されました。"
   },
   "forbidden": {
     "title": "管理者専用",
@@ -1030,5 +1084,27 @@
     "fromStudy": "学習リストから",
     "fromTopic": "{{date}}のトピックから：",
     "remove": "削除：{{word}}"
+  },
+  "comments": {
+    "about": "コメントの対象",
+    "thisSchool": "この学校",
+    "none": "まだコメントはありません。最初に経験をシェアしましょう。",
+    "more": "もっと見る",
+    "signIn": "ログイン",
+    "signInWhy": "するとコメントを書けます。",
+    "confirmFirst": "コメントを書くには、メールアドレスの確認が必要です（お送りしたメールのリンクを開いてください）。",
+    "write": "コメントを書く",
+    "placeholder": "オープンキャンパス、試験、キャンパスの生活など、経験をシェアしてください…",
+    "post": "コメントする",
+    "rules": "思いやりを持って書き、個人情報は書かないでください。コメントは公開され、通報されることがあります。",
+    "formerUser": "退会したユーザー",
+    "report": "通報",
+    "reported": "通報済み",
+    "delete": "削除",
+    "reallyDelete": "コメントを削除しますか？",
+    "reason": "通報の理由を教えてください",
+    "reasonHint": "例：宣伝、失礼な言葉、個人情報",
+    "sendReport": "通報する",
+    "on": "{{name}}へのコメント"
   }
 }

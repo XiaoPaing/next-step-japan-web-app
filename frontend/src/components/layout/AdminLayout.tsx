@@ -37,7 +37,8 @@ export function AdminLayout() {
     { to: '/admin/review', labelKey: 'admin.nav.review', badge: summary.data?.pending_proposals },
     { to: '/admin/import', labelKey: 'admin.nav.import' },
     { to: '/admin/hot-topics', labelKey: 'admin.nav.hotTopics', badge: summary.data?.draft_hot_topics },
-    { to: '/admin/reports', labelKey: 'admin.nav.reports', step: '3.4' },
+    { to: '/admin/reports', labelKey: 'admin.nav.reports', badge: summary.data?.open_reports },
+    { to: '/admin/users', labelKey: 'admin.nav.users' },
   ]
 
   const sidebar = (

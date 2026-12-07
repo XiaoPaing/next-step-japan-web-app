@@ -1,8 +1,9 @@
-import { ChevronRight, ExternalLink, MessageSquare } from 'lucide-react'
+import { ChevronRight, ExternalLink } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
 
+import { Comments } from '@/components/Comments'
 import { CompareTray } from '@/components/CompareTray'
 import { CompareButton } from '@/components/CompareButton'
 import { FavoriteButton } from '@/components/FavoriteButton'
@@ -240,17 +241,14 @@ function SchoolView({ school }: { school: SchoolDetail }) {
             <div className="card h-80 animate-pulse" aria-busy="true" />
           ) : null}
 
-          <section aria-labelledby="comments" className="card p-5 sm:p-6">
-            <div className="flex items-center gap-2">
-              <MessageSquare className="size-5 text-muted" aria-hidden="true" />
-              <h2 id="comments" className="text-lg font-bold">
-                {t('schoolDetail.comments')}
-              </h2>
-            </div>
-            <p className="mt-2 text-sm text-muted">
-              {t('placeholder.comingInStep', { step: '3.4' })}
-            </p>
-          </section>
+          <Comments
+            tabs={[
+              { target: 'school', id: school.id, label: t('comments.thisSchool') },
+              ...(major.data
+                ? [{ target: 'major' as const, id: major.data.id, label: pickText(major.data.name_ja, major.data.name_en, lang).text }]
+                : []),
+            ]}
+          />
         </div>
 
         <aside className="space-y-6">

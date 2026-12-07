@@ -4,8 +4,10 @@ from app.api import (
     admin,
     admin_hot_topics,
     admin_imports,
+    admin_moderation,
     auth,
     calendar,
+    comments,
     compare,
     favorites,
     health,
@@ -27,6 +29,7 @@ BLUEPRINTS = [
     scholarships.blp,
     japanese.blp,
     saved_words.blp,
+    comments.blp,
     favorites.blp,
     compare.blp,
     calendar.blp,
@@ -35,6 +38,7 @@ BLUEPRINTS = [
     admin.blp,
     admin_imports.blp,
     admin_hot_topics.blp,
+    admin_moderation.blp,
 ]
 
 

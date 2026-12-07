@@ -88,6 +88,7 @@ export interface Summary {
   draft_schools: number
   draft_scholarships: number
   draft_hot_topics: number
+  open_reports: number
 }
 
 export interface SchoolListRow {
@@ -269,5 +270,60 @@ export function useAdminHotTopics(date: string) {
   return useQuery({
     queryKey: ['admin', 'hot-topics', date],
     queryFn: ({ signal }) => api.get<HotTopicDay>(`/admin/hot-topics?date=${date}`, signal),
+  })
+}
+
+// ---------- Reports and users (step 3.4) ----------
+
+export interface CommentReport {
+  id: number
+  reason: string
+  created_at: string
+  reporter_name: string | null
+  status: 'open' | 'resolved'
+  action: 'hidden' | 'deleted' | 'dismissed' | null
+}
+
+export interface ReportedComment {
+  id: number
+  body: string
+  status: 'visible' | 'hidden' | 'deleted'
+  created_at: string
+  author_id: number | null
+  author_name: string | null
+  target_type: 'school' | 'major'
+  target_id: number
+  /** "港国際大学 / 情報科学科" */
+  target_name: string
+  /** where the comment is on the site, e.g. "/schools/12?major=3" */
+  target_path: string
+  reports: CommentReport[]
+}
+
+export type ModerationAction = 'hide' | 'delete' | 'dismiss' | 'restore'
+
+export function useAdminReports(status: 'open' | 'resolved') {
+  return useQuery({
+    queryKey: ['admin', 'reports', status],
+    queryFn: ({ signal }) => api.get<ReportedComment[]>(`/admin/reports?status=${status}`, signal),
+  })
+}
+
+export interface AdminUserRow {
+  id: number
+  email: string
+  display_name: string
+  role: 'student' | 'admin'
+  is_active: boolean
+  email_verified: boolean
+  created_at: string
+  last_login_at: string | null
+}
+
+export function useAdminUsers(query: string) {
+  return useQuery({
+    queryKey: ['admin', 'users', query],
+    queryFn: ({ signal }) => api.get<Page<AdminUserRow>>(`/admin/users?${query}`, signal),
+    placeholderData: keepPreviousData,
   })
 }
