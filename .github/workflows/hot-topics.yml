@@ -33,7 +33,7 @@ jobs:
   run:
     if: vars.API_ORIGIN != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     env:
       API_ORIGIN: ${{ vars.API_ORIGIN }}
       JOB_SECRET: ${{ secrets.JOB_SECRET }}
@@ -62,13 +62,20 @@ jobs:
             exit 1
           fi
 
-          # 2. Ask Gemini
+          # 2. Ask Gemini. The free tier is sometimes busy (503 "high demand", 429, or
+          #    no answer in time): wait a minute and try again, at most 3 times.
           jq '.request' prepare.json > request.json
           model=$(jq -r .model prepare.json)
-          status=$(curl --silent --show-error --max-time 120 -o gemini.json -w '%{http_code}' \
-            -X POST -H "Content-Type: application/json" -H "x-goog-api-key: $GEMINI_API_KEY" \
-            --data @request.json \
-            "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
+          for attempt in 1 2 3; do
+            echo '{}' > gemini.json
+            status=$(curl --silent --show-error --max-time 240 -o gemini.json -w '%{http_code}' \
+              -X POST -H "Content-Type: application/json" -H "x-goog-api-key: $GEMINI_API_KEY" \
+              --data @request.json \
+              "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent") || status="timeout"
+            echo "Gemini attempt $attempt: $status"
+            case "$status" in 200|400|401|403|404) break ;; esac
+            if [ "$attempt" != 3 ]; then sleep 60; fi
+          done
           if [ "$status" != "200" ]; then
             # Google's reason only, e.g. "RESOURCE_EXHAUSTED ..." (never the key)
             echo "::error::Gemini answered HTTP $status: $(jq -r '(.error.status // "") + " " + (.error.message // "")' gemini.json)"

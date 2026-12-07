@@ -57,6 +57,9 @@ def gemini_request(prompt: str, schema: dict) -> dict:
             "responseMimeType": "application/json",
             "responseJsonSchema": schema,
             "temperature": 0.4,  # a little variety, but mostly the same style every day
+            # Less "thinking" before answering: ~30 s instead of 2+ minutes, same quality
+            # in our tests, and less likely to time out when the free tier is busy.
+            "thinkingConfig": {"thinkingLevel": "low"},
         },
     }
 
@@ -81,7 +84,7 @@ def _post(url: str, body: dict, headers: dict) -> dict:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=60, context=TLS) as response:
+        with urllib.request.urlopen(request, timeout=180, context=TLS) as response:
             return json.load(response)
     except urllib.error.HTTPError as error:
         reason = _google_reason(error, secret=headers.get("x-goog-api-key", ""))

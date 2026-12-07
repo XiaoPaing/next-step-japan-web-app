@@ -210,6 +210,7 @@ def test_gemini_request_and_answer(app, monkeypatch):
     assert sent["body"]["contents"] == [{"role": "user", "parts": [{"text": "Hello"}]}]
     assert sent["body"]["generationConfig"]["responseMimeType"] == "application/json"
     assert sent["body"]["generationConfig"]["responseJsonSchema"] == {"type": "object"}
+    assert sent["body"]["generationConfig"]["thinkingConfig"] == {"thinkingLevel": "low"}
 
 
 @pytest.mark.parametrize(
