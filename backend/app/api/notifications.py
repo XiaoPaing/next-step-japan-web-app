@@ -146,6 +146,48 @@ def hot_topics_job(args):
     return hot_topics.generate(args.get("date"))
 
 
+class HeadlineSchema(Schema):
+    title = fields.String(required=True, validate=validate.Length(min=1, max=500))
+    url = fields.String(required=True, validate=validate.Length(min=1, max=500))
+    published = fields.Date(allow_none=True)
+
+
+class PrepareSchema(Schema):
+    ok = fields.Boolean()
+    action = fields.String(metadata={"description": '"ask_ai" or "done"'})
+    date = fields.Date()
+    message = fields.String()
+    model = fields.String()
+    request = fields.Dict(metadata={"description": "The body to send to Gemini"})
+    headlines = fields.List(fields.Nested(HeadlineSchema))
+
+
+class AnswerSchema(Schema):
+    date = fields.Date(required=True)
+    headlines = fields.List(
+        fields.Nested(HeadlineSchema), required=True, validate=validate.Length(min=1, max=30)
+    )
+    gemini = fields.Dict(required=True, metadata={"description": "Gemini's full response"})
+
+
+@jobs.route("/hot-topics/prepare", methods=["POST"])
+@jobs.arguments(JobArgs, location="query")
+@jobs.response(200, PrepareSchema)
+def prepare_hot_topics_job(args):
+    """05:00 step 1 (AI_PROVIDER=github): the headlines and request for Gemini"""
+    check_job_secret()
+    return hot_topics.prepare(args.get("date"))
+
+
+@jobs.route("/hot-topics/answer", methods=["POST"])
+@jobs.arguments(AnswerSchema)
+@jobs.response(200, HotTopicJobSchema)
+def hot_topics_answer_job(body):
+    """05:00 step 2 (AI_PROVIDER=github): check Gemini's answer and save drafts"""
+    check_job_secret()
+    return hot_topics.save_answer(body["date"], body["headlines"], body["gemini"])
+
+
 @jobs.route("/publish-hot-topics", methods=["POST"])
 @jobs.arguments(JobArgs, location="query")
 @jobs.response(200, HotTopicJobSchema)

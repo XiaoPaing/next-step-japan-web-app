@@ -445,7 +445,10 @@
       "publish": "公開する",
       "unpublish": "非公開にする",
       "delete": "削除",
-      "reallyDelete": "本当にこのトピックを削除しますか？"
+      "reallyDelete": "本当にこのトピックを削除しますか？",
+      "generateOnGithub": "GitHubでAIの下書きを作る",
+      "refresh": "再読み込み",
+      "githubHint": "GitHubが開きます。「Run workflow」を押し、「hot-topics」のまま緑のボタンを押してください。約1分後にこのページに戻り、「再読み込み」を押してください。"
     }
   },
   "authPanel": {

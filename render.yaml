@@ -52,8 +52,8 @@ services:
       - key: BREVO_API_KEY
         sync: false
       # Daily hot topics (step 3.3): "none" = admins write them by hand;
-      # "gemini" = Google Gemini (free tier) drafts them. See docs/DEPLOY.md part 9.
+      # "github" = GitHub Actions asks Google Gemini (free tier) to draft them.
+      # (Google refuses free Gemini calls from Render's location, so the key is a
+      # GitHub secret, not a Render setting.) See docs/DEPLOY.md part 9.
       - key: AI_PROVIDER
         value: none
-      - key: GEMINI_API_KEY
-        sync: false # from https://aistudio.google.com (only needed for "gemini")

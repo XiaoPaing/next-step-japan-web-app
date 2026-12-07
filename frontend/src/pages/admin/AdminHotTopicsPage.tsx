@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ExternalLink, Plus, Sparkles, Trash2 } from 'lucide-react'
+import { ExternalLink, Plus, RefreshCw, Sparkles, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -40,6 +40,10 @@ export function AdminHotTopicsPage() {
   })
 
   const topics = day.data?.topics ?? []
+  // AI_PROVIDER=github: GitHub Actions calls Gemini (Google refuses our server's
+  // location). Admins start it on GitHub; it always drafts TODAY's topics.
+  const onGithub = day.data?.ai_provider === 'github' && day.data.workflow_url
+  const aiOff = day.data && !day.data.ai_enabled && !onGithub
   return (
     <AdminPage>
       <h1 className="text-3xl">{t('admin.nav.hotTopics')}</h1>
@@ -68,6 +72,18 @@ export function AdminHotTopicsPage() {
             {generate.isPending ? t('admin.hotTopics.generating') : t('admin.hotTopics.generate')}
           </button>
         )}
+        {onGithub && topics.length === 0 && date === todayJapan() && (
+          <a href={day.data!.workflow_url!} target="_blank" rel="noreferrer" className="btn-primary">
+            <Sparkles className="size-4" aria-hidden="true" /> {t('admin.hotTopics.generateOnGithub')}
+            <ExternalLink className="size-3.5" aria-hidden="true" />
+          </a>
+        )}
+        {onGithub && (
+          <button type="button" className="btn-outline" onClick={() => void day.refetch()} disabled={day.isFetching}>
+            <RefreshCw className={'size-4' + (day.isFetching ? ' animate-spin' : '')} aria-hidden="true" />
+            {t('admin.hotTopics.refresh')}
+          </button>
+        )}
         {topics.length < MAX_TOPICS && !adding && (
           <button type="button" className="btn-outline" onClick={() => setAdding(true)}>
             <Plus className="size-4" aria-hidden="true" /> {t('admin.hotTopics.add')}
@@ -76,7 +92,10 @@ export function AdminHotTopicsPage() {
       </div>
 
       <div className="mt-4 space-y-3">
-        {day.data && !day.data.ai_enabled && <p className="text-sm text-muted">{t('admin.hotTopics.aiOff')}</p>}
+        {aiOff && <p className="text-sm text-muted">{t('admin.hotTopics.aiOff')}</p>}
+        {onGithub && topics.length === 0 && date === todayJapan() && (
+          <p className="max-w-3xl text-sm text-muted">{t('admin.hotTopics.githubHint')}</p>
+        )}
         {generate.data && (
           <Alert tone={generate.data.ok && generate.data.created > 0 ? 'success' : 'error'}>{generate.data.message}</Alert>
         )}

@@ -1,9 +1,16 @@
 # Daily hot topics (step 3.3).
 #
-#   20:00 UTC = 05:00 JST   the AI drafts today's 3 topics (if AI_PROVIDER=gemini on Render)
+#   20:00 UTC = 05:00 JST   draft today's topics with AI
 #   22:00 UTC = 07:00 JST   drafts no admin checked are published
 #
-# Uses the same API_ORIGIN variable and JOB_SECRET secret as daily-reminders.yml.
+# Why GitHub calls Gemini (AI_PROVIDER=github on Render): Google refuses free
+# Gemini calls from our Render server's location, but allows GitHub's servers.
+#   1. Render gives us the headlines and the exact request  (/hot-topics/prepare)
+#   2. we send that request to Gemini with the GEMINI_API_KEY secret
+#   3. we give Gemini's answer back to Render, which checks and saves it  (/hot-topics/answer)
+# The key never goes to Render and is hidden (***) in these logs.
+#
+# Needs: variable API_ORIGIN, secrets JOB_SECRET and GEMINI_API_KEY (docs/DEPLOY.md part 9).
 # Run it by hand: Actions → Hot topics → Run workflow → choose the job.
 
 name: Hot topics
@@ -27,19 +34,61 @@ jobs:
     if: vars.API_ORIGIN != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      API_ORIGIN: ${{ vars.API_ORIGIN }}
+      JOB_SECRET: ${{ secrets.JOB_SECRET }}
+      # By hand: the chosen job. On schedule: 20:00 UTC drafts, 22:00 UTC publishes.
+      JOB: ${{ inputs.job || (github.event.schedule == '0 20 * * *' && 'hot-topics' || 'publish-hot-topics') }}
     steps:
-      - name: Call the job
+      - name: Draft today's topics with Gemini
+        if: env.JOB == 'hot-topics'
         env:
-          API_ORIGIN: ${{ vars.API_ORIGIN }}
-          JOB_SECRET: ${{ secrets.JOB_SECRET }}
-          # By hand: the chosen job. On schedule: 20:00 UTC drafts, 22:00 UTC publishes.
-          JOB: ${{ inputs.job || (github.event.schedule == '0 20 * * *' && 'hot-topics' || 'publish-hot-topics') }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           # The free Render server may be asleep: wait long enough and retry.
+          call_render() {
+            curl --fail-with-body --silent --show-error \
+              --max-time 120 --retry 3 --retry-delay 30 --retry-all-errors \
+              -X POST -H "X-Job-Secret: $JOB_SECRET" -H "Content-Type: application/json" "$@"
+          }
+
+          # 1. Ask Render what to do
+          call_render "$API_ORIGIN/internal/jobs/hot-topics/prepare" -o prepare.json
+          jq '{ok, action, message}' prepare.json
+          jq -e '.ok == true' prepare.json > /dev/null
+          if [ "$(jq -r .action prepare.json)" != "ask_ai" ]; then exit 0; fi
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Add the GEMINI_API_KEY secret (GitHub → Settings → Secrets → Actions)."
+            exit 1
+          fi
+
+          # 2. Ask Gemini
+          jq '.request' prepare.json > request.json
+          model=$(jq -r .model prepare.json)
+          status=$(curl --silent --show-error --max-time 120 -o gemini.json -w '%{http_code}' \
+            -X POST -H "Content-Type: application/json" -H "x-goog-api-key: $GEMINI_API_KEY" \
+            --data @request.json \
+            "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent")
+          if [ "$status" != "200" ]; then
+            # Google's reason only, e.g. "RESOURCE_EXHAUSTED ..." (never the key)
+            echo "::error::Gemini answered HTTP $status: $(jq -r '(.error.status // "") + " " + (.error.message // "")' gemini.json)"
+            exit 1
+          fi
+
+          # 3. Give the answer to Render, which checks it and saves the drafts
+          jq -n --slurpfile p prepare.json --slurpfile g gemini.json \
+            '{date: $p[0].date, headlines: $p[0].headlines, gemini: $g[0]}' > answer.json
+          call_render "$API_ORIGIN/internal/jobs/hot-topics/answer" --data @answer.json -o result.json
+          cat result.json; echo
+          # Red ✗ (GitHub emails you) when Render reports a problem.
+          jq -e '.ok == true' result.json > /dev/null
+
+      - name: Publish unchecked drafts
+        if: env.JOB == 'publish-hot-topics'
+        run: |
           result=$(curl --fail-with-body --silent --show-error \
             --max-time 120 --retry 3 --retry-delay 30 --retry-all-errors \
             -X POST -H "X-Job-Secret: $JOB_SECRET" \
-            "$API_ORIGIN/internal/jobs/$JOB")
+            "$API_ORIGIN/internal/jobs/publish-hot-topics")
           echo "$result"
-          # Red ✗ (GitHub emails you) when the job reports a problem, e.g. the AI limit.
           echo "$result" | jq -e '.ok == true' > /dev/null

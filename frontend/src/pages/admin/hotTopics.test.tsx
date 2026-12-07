@@ -20,7 +20,7 @@ function renderPage(day: Partial<HotTopicDay>, api: Routes = {}) {
     api: {
       ...signedInAs(makeUser({ role: 'admin' })),
       'GET /admin/summary': [200, { pending_proposals: 0, draft_schools: 0, draft_scholarships: 0, draft_hot_topics: 1 }],
-      'GET /admin/hot-topics': [200, { date: TODAY, ai_enabled: false, topics: [], ...day }],
+      'GET /admin/hot-topics': [200, { date: TODAY, ai_enabled: false, ai_provider: 'none', workflow_url: null, topics: [], ...day }],
       ...api,
     },
   })
@@ -98,7 +98,7 @@ describe('Admin → Hot topics', () => {
   it('lets the AI draft an empty day, and shows its message', async () => {
     const user = userEvent.setup()
     const { api } = await renderPage(
-      { ai_enabled: true },
+      { ai_enabled: true, ai_provider: 'gemini' },
       { 'POST /admin/hot-topics/generate': [200, { ok: false, created: 0, message: 'The free AI limit is used up for now. Try again later.' }] },
     )
 
@@ -106,5 +106,25 @@ describe('Admin → Hot topics', () => {
 
     expect(await screen.findByText('The free AI limit is used up for now. Try again later.')).toBeInTheDocument()
     expect(api.calls('POST /admin/hot-topics/generate')[0].body).toEqual({ date: TODAY })
+  })
+
+  it('on Render (github mode) the AI is started on GitHub, then Refresh', async () => {
+    const user = userEvent.setup()
+    const url = 'https://github.com/team/repo/actions/workflows/hot-topics.yml'
+    let topics: AdminHotTopic[] = []
+    const { api } = await renderPage({}, {
+      'GET /admin/hot-topics': () => [200, { date: TODAY, ai_enabled: false, ai_provider: 'github', workflow_url: url, topics }],
+    })
+
+    const link = await screen.findByRole('link', { name: /Draft with AI on GitHub/ })
+    expect(link).toHaveAttribute('href', url)
+    expect(screen.getByText(/click “Run workflow”/)).toBeInTheDocument()
+    expect(screen.queryByText(/AI is switched off/)).not.toBeInTheDocument()
+
+    topics = [TOPIC]  // GitHub saved the drafts
+    await user.click(screen.getByRole('button', { name: 'Refresh' }))
+    expect(await screen.findByDisplayValue('大学の入試が変わります')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Draft with AI on GitHub/ })).not.toBeInTheDocument()
+    expect(api.calls('GET /admin/hot-topics').length).toBeGreaterThan(1)
   })
 })

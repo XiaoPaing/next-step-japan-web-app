@@ -258,6 +258,10 @@ export interface HotTopicDay {
   date: string
   /** Can the AI draft topics? (AI_PROVIDER=gemini with a key) */
   ai_enabled: boolean
+  /** none / gemini (this server calls the AI) / github (GitHub Actions calls it) */
+  ai_provider: 'none' | 'gemini' | 'github'
+  /** github mode: the GitHub page where admins run the AI by hand */
+  workflow_url: string | null
   topics: AdminHotTopic[]
 }
 

@@ -139,30 +139,45 @@ the same way as in step 1.12:
 Without AI, admins write each day's topics on **Admin → Hot topics**. That always works.
 To let Google Gemini (free tier, no credit card) write the first drafts:
 
+**Why GitHub calls Gemini, not Render:** Google refuses free Gemini calls from our
+Render server's location ("User location is not supported"). GitHub's servers are
+allowed. So on the live site:
+1. Render reads the news feed and prepares the exact request (`/hot-topics/prepare`).
+2. The GitHub workflow sends it to Gemini with the key.
+3. GitHub gives Gemini's answer back to Render, which checks it and saves the drafts
+   (`/hot-topics/answer`). The key is only on GitHub, never on Render.
+
+Setup:
 1. Go to https://aistudio.google.com, sign in with the team Google account, and
    choose **Get API key → Create API key**.
-2. Put the key **only** in these places (never in chat, never in git):
-   - Local: `backend/.env` → `AI_PROVIDER=gemini` and `GEMINI_API_KEY=...`
-   - Live: Render → nxtstep-api → Environment → `AI_PROVIDER` = `gemini`,
-     `GEMINI_API_KEY` = the key → Save (Render restarts the server).
-3. GitHub already has `API_ORIGIN` and `JOB_SECRET` (part 6). The workflow
-   `.github/workflows/hot-topics.yml` then runs every day:
-   - 05:00 JST: reads the MEXT news feed, Gemini picks up to 3 headlines and drafts
-     an easy-Japanese title, a 2–3 sentence summary and 5–8 words for each.
-   - 07:00 JST: drafts no admin checked are published.
-   Try it now: Actions → Hot topics → Run workflow.
-4. Test locally: `flask hot-topics` (drafts today), then check Admin → Hot topics.
+2. GitHub → repository → Settings → Secrets and variables → Actions → **New repository
+   secret**: name `GEMINI_API_KEY`, value = the key. (`API_ORIGIN` and `JOB_SECRET`
+   are already there from part 6.)
+3. Render → nxtstep-api → Environment: `AI_PROVIDER` = `github` → Save. Delete
+   `GEMINI_API_KEY` from Render if you added it there; Render doesn't need it.
+4. Try it: Actions → Hot topics → Run workflow (keep `hot-topics`). After about a
+   minute the drafts are on Admin → Hot topics. On that page admins also get a
+   **Draft with AI on GitHub** button that opens the same Run workflow page.
+
+Every day `.github/workflows/hot-topics.yml` runs by itself:
+- 05:00 JST: Gemini picks up to 3 MEXT headlines and drafts an easy-Japanese title,
+  a 2–3 sentence summary and 5–8 words for each.
+- 07:00 JST: drafts no admin checked are published.
+
+On your own PC (Japan is allowed) the server can call Gemini itself:
+`backend/.env` → `AI_PROVIDER=gemini` and `GEMINI_API_KEY=...`, then use the
+**Draft with AI** button or `flask hot-topics`.
 
 Rules we keep:
 - Only public news **headlines** go to Gemini, never user data. (On the free tier
   Google may use what we send to improve its products.)
 - The AI may only use a headline from our list; the link always comes from the feed,
-  never from the AI.
+  never from the AI. Render refuses answers with links to any other site.
 - Every topic shows "Source: … (summary written by NxtStep)" and links to the news.
 - Allowed source: MEXT (Government Standard Terms, CC BY 4.0 compatible). NHK is
   **not** used: its robots.txt blocks AI tools.
-- If the free limit runs out or Gemini is down, the 05:00 run shows a red ✗ on GitHub
-  and nothing is saved. Admins can write the topics by hand as usual.
+- If the free limit runs out or Gemini is down, the run shows a red ✗ on GitHub with
+  Google's reason, and nothing is saved. Admins can write the topics by hand as usual.
 
 ## When something goes wrong
 

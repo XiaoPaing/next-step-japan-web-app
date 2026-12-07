@@ -14,6 +14,7 @@ Every change is written to the audit log.
 from datetime import date
 
 import sqlalchemy as sa
+from flask import current_app
 from flask_smorest import Blueprint
 from marshmallow import Schema, fields, validate
 
@@ -85,7 +86,11 @@ class DayArgs(Schema):
 
 class DayOut(Schema):
     date = fields.Date()
-    ai_enabled = fields.Boolean(metadata={"description": "Can the AI draft topics?"})
+    ai_enabled = fields.Boolean(metadata={"description": "Can this server draft with AI now?"})
+    ai_provider = fields.String(metadata={"description": "none / gemini / github"})
+    workflow_url = fields.String(
+        allow_none=True, metadata={"description": "GitHub page to run the AI (github mode)"}
+    )
     topics = fields.List(fields.Nested(TopicOut))
 
 
@@ -118,7 +123,14 @@ def _set_vocab(topic: HotTopic, words: list[dict]) -> None:
 def list_topics(args):
     """The day's topics, drafts included"""
     day = args.get("date") or today_jst()
-    return {"date": day, "ai_enabled": ai_enabled(), "topics": hot_topics.topics_on(day)}
+    provider = current_app.config["AI_PROVIDER"]
+    return {
+        "date": day,
+        "ai_enabled": ai_enabled(),
+        "ai_provider": provider,
+        "workflow_url": current_app.config["AI_WORKFLOW_URL"] if provider == "github" else None,
+        "topics": hot_topics.topics_on(day),
+    }
 
 
 @blp.route("", methods=["POST"])

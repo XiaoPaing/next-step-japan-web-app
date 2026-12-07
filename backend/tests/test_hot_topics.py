@@ -300,6 +300,80 @@ def test_job_addresses_need_the_secret(client, app, db, fake_ai, monkeypatch):
     assert shown["source_name"] == "文部科学省 (MEXT)"
 
 
+# ---------- AI_PROVIDER=github: GitHub Actions calls Gemini ----------
+
+SECRET = {"X-Job-Secret": "s" * 40}
+
+
+@pytest.fixture
+def github_mode(app, monkeypatch):
+    monkeypatch.setitem(app.config, "AI_PROVIDER", "github")
+    monkeypatch.setitem(app.config, "JOB_SECRET", "s" * 40)
+    monkeypatch.setattr(hot_topics, "fetch_headlines", lambda day=None: HEADLINES)
+
+
+def gemini_response(answer):
+    return {
+        "candidates": [{"content": {"parts": [{"text": json.dumps(answer, ensure_ascii=False)}]}}]
+    }
+
+
+def test_github_gets_the_request_then_the_server_checks_and_saves(client, db, github_mode):
+    prep = client.post(f"/internal/jobs/hot-topics/prepare?date={DAY}", headers=SECRET).get_json()
+    assert (prep["ok"], prep["action"], prep["model"]) == (True, "ask_ai", "gemini-3.5-flash-lite")
+    assert prep["request"]["generationConfig"]["responseJsonSchema"] == hot_topics.SCHEMA
+    assert "1. 大学の入学試験について" in prep["request"]["contents"][0]["parts"][0]["text"]
+    assert len(prep["headlines"]) == 3
+
+    answer = {"topics": [topic(1), topic(9)]}  # 9 does not exist: dropped
+    body = {"date": prep["date"], "headlines": prep["headlines"], "gemini": gemini_response(answer)}
+    saved = client.post("/internal/jobs/hot-topics/answer", json=body, headers=SECRET).get_json()
+
+    assert saved == {
+        "ok": True,
+        "created": 1,
+        "published": 0,
+        "message": f"1 draft topics for {DAY}.",
+    }
+    assert hot_topics.topics_on(DAY)[0].source_url == "https://www.mext.go.jp/1.html"
+    again = client.post(f"/internal/jobs/hot-topics/prepare?date={DAY}", headers=SECRET).get_json()
+    assert again["action"] == "done"  # topics exist now
+
+
+def test_answers_with_links_to_other_sites_are_refused(client, db, github_mode):
+    body = {
+        "date": DAY.isoformat(),
+        "headlines": [{"title": "罠", "url": "https://evil.example.com/x", "published": None}],
+        "gemini": gemini_response({"topics": [topic(1)]}),
+    }
+    result = client.post("/internal/jobs/hot-topics/answer", json=body, headers=SECRET).get_json()
+    assert result["ok"] is False and "Not one of our news sources" in result["message"]
+    assert hot_topics.topics_on(DAY) == []
+
+
+def test_answer_needs_the_secret_and_github_mode(client, app, db, github_mode):
+    body = {
+        "date": DAY.isoformat(),
+        "headlines": [{"title": "x", "url": HEADLINES[0].url}],
+        "gemini": {},
+    }
+    assert client.post("/internal/jobs/hot-topics/answer", json=body).status_code == 404
+    bad = client.post("/internal/jobs/hot-topics/answer", json=body, headers=SECRET).get_json()
+    assert bad["ok"] is False and "expected format" in bad["message"]
+
+    app.config["AI_PROVIDER"] = "none"
+    off = client.post("/internal/jobs/hot-topics/answer", json=body, headers=SECRET).get_json()
+    assert off["ok"] is False and "not github" in off["message"]
+    prep = client.post("/internal/jobs/hot-topics/prepare", headers=SECRET).get_json()
+    assert (prep["ok"], prep["action"]) == (True, "done")  # AI off: nothing to do, green
+
+
+def test_admin_page_links_to_github_in_github_mode(client, db, admin, github_mode):  # noqa: F811
+    day = client.get(f"{A}?date={DAY}", headers=admin).get_json()
+    assert (day["ai_enabled"], day["ai_provider"]) == (False, "github")
+    assert day["workflow_url"].endswith("/actions/workflows/hot-topics.yml")
+
+
 # ---------- Admin page ----------
 
 A = "/api/v1/admin/hot-topics"
@@ -329,7 +403,13 @@ def test_only_admins(client, db, make_user):
 
 def test_write_edit_publish_and_delete_by_hand(client, db, admin):  # noqa: F811
     day = client.get(f"{A}?date={DAY}", headers=admin).get_json()
-    assert day == {"date": DAY.isoformat(), "ai_enabled": False, "topics": []}
+    assert day == {
+        "date": DAY.isoformat(),
+        "ai_enabled": False,
+        "ai_provider": "none",
+        "workflow_url": None,
+        "topics": [],
+    }
 
     made = client.post(A, json=NEW, headers=admin)
     assert made.status_code == 201
@@ -399,6 +479,8 @@ def test_production_needs_a_key_for_gemini(monkeypatch):
     production(monkeypatch, AI_PROVIDER="gemini", GEMINI_API_KEY="")
     with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
         ProductionConfig.check()
+    production(monkeypatch, AI_PROVIDER="github", GEMINI_API_KEY="")
+    ProductionConfig.check()  # the key is a GitHub secret, not on Render
     production(monkeypatch, AI_PROVIDER="claude")
     with pytest.raises(RuntimeError, match="AI_PROVIDER"):
         ProductionConfig.check()

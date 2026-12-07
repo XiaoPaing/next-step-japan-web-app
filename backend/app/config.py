@@ -87,11 +87,18 @@ class BaseConfig:
     # header. Empty = the job address is switched off.
     JOB_SECRET = os.environ.get("JOB_SECRET", "")
 
-    # Daily hot topics (step 3.3). AI_PROVIDER: "none" (admins write topics by hand)
-    # or "gemini" (Google Gemini free tier drafts them; needs GEMINI_API_KEY).
+    # Daily hot topics (step 3.3). AI_PROVIDER: "none" (admins write topics by hand),
+    # "gemini" (this server calls Google Gemini's free tier; needs GEMINI_API_KEY) or
+    # "github" (GitHub Actions calls Gemini; the key is a GitHub secret). Render must
+    # use "github": Google refuses free calls from its location.
     AI_PROVIDER = os.environ.get("AI_PROVIDER", "none")
     GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()  # pasted spaces break it
     GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    # Where admins start the AI by hand when AI_PROVIDER=github (Run workflow page).
+    AI_WORKFLOW_URL = os.environ.get(
+        "AI_WORKFLOW_URL",
+        "https://github.com/XiaoPaing/next-step-japan-web-app/actions/workflows/hot-topics.yml",
+    )
     # News feeds (RSS) to pick topics from, separated by spaces. Only use sources
     # whose terms allow editing and reuse (see docs/DEPLOY.md part 9).
     HOT_TOPIC_FEEDS = os.environ.get(
@@ -148,8 +155,8 @@ class ProductionConfig(BaseConfig):
                 )
         if cls.JOB_SECRET and len(cls.JOB_SECRET) < 32:
             raise RuntimeError("JOB_SECRET must be at least 32 characters.")
-        if cls.AI_PROVIDER not in ("none", "gemini"):
-            raise RuntimeError('AI_PROVIDER must be "none" or "gemini".')
+        if cls.AI_PROVIDER not in ("none", "gemini", "github"):
+            raise RuntimeError('AI_PROVIDER must be "none", "gemini" or "github".')
         if cls.AI_PROVIDER == "gemini" and not cls.GEMINI_API_KEY:
             raise RuntimeError("GEMINI_API_KEY must be set for AI_PROVIDER=gemini.")
 

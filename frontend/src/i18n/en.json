@@ -445,7 +445,10 @@
       "publish": "Publish",
       "unpublish": "Unpublish",
       "delete": "Delete",
-      "reallyDelete": "Really delete this topic?"
+      "reallyDelete": "Really delete this topic?",
+      "generateOnGithub": "Draft with AI on GitHub",
+      "refresh": "Refresh",
+      "githubHint": "Opens GitHub: click “Run workflow”, keep “hot-topics” and click the green button. After about 1 minute, come back and click Refresh."
     }
   },
   "authPanel": {

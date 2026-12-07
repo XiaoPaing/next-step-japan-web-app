@@ -41,7 +41,17 @@ def generate_json(prompt: str, schema: dict) -> dict:
     if not ai_enabled():
         raise AIError("AI is switched off (AI_PROVIDER=none).")
     config = current_app.config
-    body = {
+    answer = _post(
+        GEMINI_URL.format(model=config["GEMINI_MODEL"]),
+        gemini_request(prompt, schema),
+        {"x-goog-api-key": config["GEMINI_API_KEY"]},
+    )
+    return read_answer(answer)
+
+
+def gemini_request(prompt: str, schema: dict) -> dict:
+    """The request body Gemini expects. Also sent to GitHub (AI_PROVIDER=github)."""
+    return {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
             "responseMimeType": "application/json",
@@ -49,16 +59,18 @@ def generate_json(prompt: str, schema: dict) -> dict:
             "temperature": 0.4,  # a little variety, but mostly the same style every day
         },
     }
-    answer = _post(
-        GEMINI_URL.format(model=config["GEMINI_MODEL"]),
-        body,
-        {"x-goog-api-key": config["GEMINI_API_KEY"]},
-    )
+
+
+def read_answer(response: dict) -> dict:
+    """The JSON the model wrote, from Gemini's full response. Raises AIError."""
     try:
-        text = answer["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(text)
+        text = response["candidates"][0]["content"]["parts"][0]["text"]
+        answer = json.loads(text)
     except (KeyError, IndexError, TypeError, json.JSONDecodeError):
         raise AIError("The AI's answer was not in the expected format.") from None
+    if not isinstance(answer, dict):
+        raise AIError("The AI's answer was not in the expected format.")
+    return answer
 
 
 def _post(url: str, body: dict, headers: dict) -> dict:

@@ -4,8 +4,13 @@
     morning    an admin checks them on Admin -> Hot topics, edits, publishes
     07:00 JST  publish_drafts()  whatever is still a draft is published (fallback)
 
-Without AI (AI_PROVIDER=none) generate() does nothing and admins write the topics
-by hand on the same admin page.
+AI_PROVIDER decides who drafts the topics:
+    none    nobody: admins write them by hand on the same admin page
+    gemini  this server calls Gemini (works on a PC in Japan)
+    github  GitHub Actions calls Gemini, because Google refuses free calls from our
+            Render server's location. The server still does everything else:
+            prepare() gives GitHub the headlines and the exact request, and
+            save_answer() checks Gemini's answer and saves the drafts.
 
 Copyright (HLD §12): we never copy articles. We send only HEADLINES to the AI, it
 writes its own short summary in easy Japanese, and every topic links to its source.
@@ -26,7 +31,7 @@ import certifi
 import sqlalchemy as sa
 from flask import current_app
 
-from app.ai import AIError, ai_enabled, generate_json
+from app.ai import AIError, ai_enabled, gemini_request, generate_json, read_answer
 from app.extensions import db
 from app.models import HotTopic, HotTopicVocab
 from app.models.enums import TopicStatus
@@ -206,11 +211,18 @@ def _text(value, length: int) -> str:
     return text[:length]
 
 
+def build_prompt(headlines: list[Headline]) -> str:
+    numbered = "\n".join(f"{n}. {h.title}" for n, h in enumerate(headlines, start=1))
+    return PROMPT.format(headlines=numbered)
+
+
 def draft_topics(headlines: list[Headline]) -> list[dict]:
     """Ask the AI for up to 3 topics; check and clean its answer. Raises AIError."""
-    numbered = "\n".join(f"{n}. {h.title}" for n, h in enumerate(headlines, start=1))
-    answer = generate_json(PROMPT.format(headlines=numbered), SCHEMA)
+    return clean_answer(generate_json(build_prompt(headlines), SCHEMA), headlines)
 
+
+def clean_answer(answer: dict, headlines: list[Headline]) -> list[dict]:
+    """Keep only valid topics about OUR headlines, cut to fit. Raises AIError."""
     topics, used = [], set()
     for topic in answer.get("topics", []) if isinstance(answer, dict) else []:
         if not isinstance(topic, dict):
@@ -285,7 +297,10 @@ def generate(day: date | None = None) -> JobResult:
     except AIError as error:
         current_app.logger.warning("Hot topics: %s", error)
         return JobResult(False, message=str(error))
+    return _save_drafts(day, drafts)
 
+
+def _save_drafts(day: date, drafts: list[dict]) -> JobResult:
     for position, draft in enumerate(drafts, start=1):
         words = draft.pop("vocab")
         topic = HotTopic(topic_date=day, position=position, status=TopicStatus.DRAFT, **draft)
@@ -293,6 +308,69 @@ def generate(day: date | None = None) -> JobResult:
         db.session.add(topic)
     db.session.commit()
     return JobResult(True, created=len(drafts), message=f"{len(drafts)} draft topics for {day}.")
+
+
+# ---------- AI_PROVIDER=github: GitHub Actions calls Gemini ----------
+
+
+def prepare(day: date | None = None) -> dict:
+    """05:00, step 1: what GitHub should send to Gemini, or why it should not.
+
+    action "ask_ai": GitHub calls Gemini with `request` and gives the answer to
+    save_answer(). action "done": nothing for GitHub to do (see message).
+    """
+    day = day or today_jst()
+    provider = current_app.config["AI_PROVIDER"]
+    if provider == "gemini":  # this server can call Gemini itself
+        result = generate(day)
+        return {"ok": result.ok, "action": "done", "date": day, "message": result.message}
+    if provider != "github":
+        return {"ok": True, "action": "done", "date": day,
+                "message": "AI is switched off: admins add today's topics by hand."}  # fmt: skip
+    if topics_on(day):
+        return {"ok": True, "action": "done", "date": day,
+                "message": f"Topics for {day} already exist: nothing to do."}  # fmt: skip
+    headlines = fetch_headlines(day)
+    if not headlines:
+        return {"ok": False, "action": "done", "date": day,
+                "message": "No recent headlines in the news feeds."}  # fmt: skip
+    return {
+        "ok": True,
+        "action": "ask_ai",
+        "date": day,
+        "message": f"Ask Gemini about {len(headlines)} headlines.",
+        "model": current_app.config["GEMINI_MODEL"],
+        "request": gemini_request(build_prompt(headlines), SCHEMA),
+        "headlines": [
+            {"title": h.title, "url": h.url, "published": h.published} for h in headlines
+        ],
+    }
+
+
+def allowed_hosts() -> set[str]:
+    """Links may only point to our news sources (the feeds' sites)."""
+    feeds = current_app.config["HOT_TOPIC_FEEDS"]
+    return set(SOURCE_NAMES) | {urlparse(url).hostname or "" for url in feeds}
+
+
+def save_answer(day: date, headlines: list[dict], response: dict) -> JobResult:
+    """05:00, step 2: check Gemini's answer (sent back by GitHub) and save the drafts."""
+    if current_app.config["AI_PROVIDER"] != "github":
+        return JobResult(False, message="AI_PROVIDER is not github: answer not accepted.")
+    if topics_on(day):
+        return JobResult(True, message=f"Topics for {day} already exist: nothing to do.")
+    hosts = allowed_hosts()
+    for headline in headlines:
+        url = urlparse(headline["url"])
+        if url.scheme not in ("http", "https") or url.hostname not in hosts:
+            return JobResult(False, message=f"Not one of our news sources: {headline['url'][:100]}")
+    listed = [Headline(h["title"], h["url"], h.get("published")) for h in headlines]
+    try:
+        drafts = clean_answer(read_answer(response), listed)
+    except AIError as error:
+        current_app.logger.warning("Hot topics: %s", error)
+        return JobResult(False, message=str(error))
+    return _save_drafts(day, drafts)
 
 
 def publish_drafts(day: date | None = None) -> JobResult:
