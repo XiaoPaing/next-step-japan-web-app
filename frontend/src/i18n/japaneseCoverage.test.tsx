@@ -18,7 +18,7 @@ import { renderApp } from '@/test/render'
 /** Words that are fine on a Japanese page. */
 const ALLOWED = new Set([
   'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB', 'Apple', 'Outlook', 'ics',
-  'KANJIDIC', 'CC', 'BY', 'SA', 'MEXT', 'Gemini', 'AI', 'Yahoo', // names of licenses, data and services
+  'KANJIDIC', 'CC', 'BY', 'SA', 'MEXT', 'Gemini', 'AI', 'Yahoo', 'GitHub', 'Actions', // names of licenses, data and services
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */
@@ -273,8 +273,32 @@ describe('every page in Japanese has no English left', () => {
   })
 
   it('admin area', async () => {
-    await renderApp('/admin', { api: { ...API, ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })) } })
-    await screen.findByRole('heading', { name: '管理ダッシュボード' })
+    const old = new Date(Date.now() - 50 * 3600_000).toISOString()
+    await renderApp('/admin', {
+      api: {
+        ...API,
+        ...signedInAs(makeUser({ display_name: 'さくら', role: 'admin', preferred_lang: 'ja' })),
+        'GET /admin/summary': [200, { pending_proposals: 1, draft_schools: 0, draft_scholarships: 0, draft_hot_topics: 1, open_reports: 1 }],
+        'GET /admin/stats': [200, {
+          users: { total: 1200, active: 1190, admins: 2, verified: 1000, new_7d: 5 },
+          activity: { favorites: 3, saved_words: 4, comments: 5, comments_7d: 1, open_reports: 1 },
+          catalog: { schools: 1, majors: 2, scholarships: 3, upcoming_events: 4 },
+          stale: { total: 60, by_kind: { schools: 1, majors: 59, admissions: 0, events: 0, scholarships: 0 }, items: [
+            { kind: 'majors', id: 1, name: '港国際大学 / 情報科学科', last_verified_at: null, edit_path: '/admin/majors/1' },
+            { kind: 'schools', id: 1, name: '港国際大学', last_verified_at: '2026-08-01T00:00:00Z', edit_path: '/admin/schools/1' },
+          ] },
+          jobs: [
+            { job: 'daily_reminders', last_run_at: null, last_ok: null, last_message: null, failures_7d: 0 },
+            { job: 'hot_topics', last_run_at: old, last_ok: false, last_message: 'Gemini answered HTTP 503', failures_7d: 2 },
+            { job: 'publish_hot_topics', last_run_at: old, last_ok: true, last_message: 'Published 3 topics.', failures_7d: 0 },
+          ],
+          recent_failures: [{ job: 'hot_topics', message: 'Gemini answered HTTP 503', ran_at: old }],
+        }],
+        'GET /admin/imports': [200, [{ id: 1, target_table: 'majors', filename: '学科.csv', status: 'failed', rows_total: 3, rows_ok: 2, rows_failed: 1, started_at: '2026-11-30T00:00:00Z', finished_at: null, started_by_name: 'さくら', error_log: [] }]],
+      },
+    })
+    await screen.findByText('定期ジョブ')
+    await screen.findByText(/成功2行/)
 
     expect(englishWords()).toEqual([])
   })

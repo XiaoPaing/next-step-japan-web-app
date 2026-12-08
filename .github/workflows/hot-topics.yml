@@ -58,6 +58,7 @@ jobs:
           jq -e '.ok == true' prepare.json > /dev/null
           if [ "$(jq -r .action prepare.json)" != "ask_ai" ]; then exit 0; fi
           if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret is missing on GitHub." > error.txt
             echo "::error::Add the GEMINI_API_KEY secret (GitHub → Settings → Secrets → Actions)."
             exit 1
           fi
@@ -78,7 +79,8 @@ jobs:
           done
           if [ "$status" != "200" ]; then
             # Google's reason only, e.g. "RESOURCE_EXHAUSTED ..." (never the key)
-            echo "::error::Gemini answered HTTP $status: $(jq -r '(.error.status // "") + " " + (.error.message // "")' gemini.json)"
+            echo "Gemini answered HTTP $status: $(jq -r '(.error.status // "") + " " + (.error.message // "")' gemini.json)" > error.txt
+            echo "::error::$(cat error.txt)"
             exit 1
           fi
 
@@ -89,6 +91,17 @@ jobs:
           cat result.json; echo
           # Red ✗ (GitHub emails you) when Render reports a problem.
           jq -e '.ok == true' result.json > /dev/null
+
+      # Tell Render about a failure it can't know about (e.g. Gemini was down), so it
+      # shows on the admin dashboard. Errors Render itself reported are already saved.
+      - name: Report the failure to the dashboard
+        if: failure() && env.JOB == 'hot-topics' && hashFiles('error.txt') != ''
+        run: |
+          jq -n --rawfile message error.txt \
+            '{job: "hot_topics", message: ($message | rtrimstr("\n"))}' > failed.json
+          curl --silent --show-error --max-time 120 --retry 2 --retry-all-errors \
+            -X POST -H "X-Job-Secret: $JOB_SECRET" -H "Content-Type: application/json" \
+            --data @failed.json "$API_ORIGIN/internal/jobs/failed" || true
 
       - name: Publish unchecked drafts
         if: env.JOB == 'publish-hot-topics'

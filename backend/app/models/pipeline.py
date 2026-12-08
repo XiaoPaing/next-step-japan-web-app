@@ -90,3 +90,21 @@ class AuditLog(db.Model):
     target_id: Mapped[int | None]
     details: Mapped[dict] = mapped_column(JSONB, nullable=False, default=dict, server_default="{}")
     at: Mapped[datetime] = now_column(nullable=False, index=True)
+
+
+class JobRun(db.Model):
+    """One run of a scheduled job (step 3.5), shown on the admin dashboard.
+
+    job: "daily_reminders" / "hot_topics" / "publish_hot_topics". ok=False means
+    something went wrong; message says what (never secrets).
+    """
+
+    __tablename__ = "job_runs"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    job: Mapped[str] = mapped_column(sa.String(40), nullable=False)
+    ok: Mapped[bool] = mapped_column(nullable=False)
+    message: Mapped[str] = mapped_column(sa.String(1000), nullable=False, default="")
+    ran_at: Mapped[datetime] = now_column(nullable=False)
+
+    __table_args__ = (sa.Index("ix_job_runs_job_ran_at", "job", "ran_at"),)

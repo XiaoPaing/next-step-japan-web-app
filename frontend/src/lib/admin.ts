@@ -327,3 +327,29 @@ export function useAdminUsers(query: string) {
     placeholderData: keepPreviousData,
   })
 }
+
+// ---------- Dashboard (step 3.5) ----------
+
+export type JobName = 'daily_reminders' | 'hot_topics' | 'publish_hot_topics'
+export type StaleKind = 'schools' | 'majors' | 'admissions' | 'events' | 'scholarships'
+
+export interface AdminStats {
+  users: { total: number; active: number; admins: number; verified: number; new_7d: number }
+  activity: { favorites: number; saved_words: number; comments: number; comments_7d: number; open_reports: number }
+  catalog: { schools: number; majors: number; scholarships: number; upcoming_events: number }
+  /** published records not checked for 90+ days (oldest first) */
+  stale: {
+    total: number
+    by_kind: Record<StaleKind, number>
+    items: { kind: StaleKind; id: number; name: string; last_verified_at: string | null; edit_path: string }[]
+  }
+  jobs: { job: JobName; last_run_at: string | null; last_ok: boolean | null; last_message: string | null; failures_7d: number }[]
+  recent_failures: { job: JobName; message: string; ran_at: string }[]
+}
+
+export function useAdminStats() {
+  return useQuery({
+    queryKey: ['admin', 'stats'],
+    queryFn: ({ signal }) => api.get<AdminStats>('/admin/stats', signal),
+  })
+}

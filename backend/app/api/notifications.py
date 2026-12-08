@@ -17,6 +17,7 @@ from flask_smorest import Blueprint
 from marshmallow import Schema, ValidationError, fields, validate, validates
 
 from app import hot_topics, notifications
+from app import jobs as job_log
 from app.auth import AUTH_DOC, current_user, login_required
 from app.auth.tokens import LinkTokenError, read_unsubscribe_token
 from app.errors import APIError
@@ -120,6 +121,11 @@ def check_job_secret() -> None:
         raise APIError(404, "not_found", "Not found.")  # don't even admit the job exists
 
 
+# Checked before anything else (even before the request body is validated), so
+# without the secret every job address answers 404, whatever is sent.
+jobs.before_request(check_job_secret)
+
+
 @jobs.route("/daily-reminders", methods=["POST"])
 @jobs.arguments(JobArgs, location="query")
 @jobs.response(200, JobResultSchema)
@@ -127,7 +133,12 @@ def daily_reminders(args):
     """Send today's reminder emails (scheduler only)"""
     check_job_secret()
     today: date | None = args.get("date")
-    return notifications.daily_reminders(today)
+    result = notifications.daily_reminders(today)
+    summary = f"{result.users_emailed} users emailed, {result.reminders} reminders"
+    if result.errors:
+        summary += f", {result.errors} errors: " + "; ".join(result.details[:3])
+    job_log.record("daily_reminders", result.errors == 0, summary)
+    return result
 
 
 class HotTopicJobSchema(Schema):
@@ -143,7 +154,9 @@ class HotTopicJobSchema(Schema):
 def hot_topics_job(args):
     """Draft today's 3 hot topics with AI (scheduler only, 05:00 JST)"""
     check_job_secret()
-    return hot_topics.generate(args.get("date"))
+    result = hot_topics.generate(args.get("date"))
+    job_log.record("hot_topics", result.ok, result.message)
+    return result
 
 
 class HeadlineSchema(Schema):
@@ -176,7 +189,10 @@ class AnswerSchema(Schema):
 def prepare_hot_topics_job(args):
     """05:00 step 1 (AI_PROVIDER=github): the headlines and request for Gemini"""
     check_job_secret()
-    return hot_topics.prepare(args.get("date"))
+    result = hot_topics.prepare(args.get("date"))
+    if result["action"] == "done":  # "ask_ai": the result comes with the answer
+        job_log.record("hot_topics", result["ok"], result["message"])
+    return result
 
 
 @jobs.route("/hot-topics/answer", methods=["POST"])
@@ -185,7 +201,9 @@ def prepare_hot_topics_job(args):
 def hot_topics_answer_job(body):
     """05:00 step 2 (AI_PROVIDER=github): check Gemini's answer and save drafts"""
     check_job_secret()
-    return hot_topics.save_answer(body["date"], body["headlines"], body["gemini"])
+    result = hot_topics.save_answer(body["date"], body["headlines"], body["gemini"])
+    job_log.record("hot_topics", result.ok, result.message)
+    return result
 
 
 @jobs.route("/publish-hot-topics", methods=["POST"])
@@ -194,4 +212,20 @@ def hot_topics_answer_job(body):
 def publish_hot_topics_job(args):
     """Publish today's drafts that no admin checked (scheduler only, 07:00 JST)"""
     check_job_secret()
-    return hot_topics.publish_drafts(args.get("date"))
+    result = hot_topics.publish_drafts(args.get("date"))
+    job_log.record("publish_hot_topics", result.ok, result.message)
+    return result
+
+
+class JobFailedSchema(Schema):
+    job = fields.String(required=True, validate=validate.OneOf(job_log.JOBS))
+    message = fields.String(required=True, validate=validate.Length(min=1, max=1000))
+
+
+@jobs.route("/failed", methods=["POST"])
+@jobs.arguments(JobFailedSchema)
+@jobs.response(204)
+def job_failed(body):
+    """The scheduler reports a run that failed before reaching us (e.g. Gemini down)"""
+    check_job_secret()
+    job_log.record(body["job"], False, body["message"])

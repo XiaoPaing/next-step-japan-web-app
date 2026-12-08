@@ -7,7 +7,7 @@ Table groups (HLD §6):
                scholarship_schools, open_campus_events
   activity.py  favorites, compare_lists, comments, reports, data_reports, notifications_log
   japanese.py  jp_items, hot_topics, hot_topic_vocab, saved_vocab, saved_topics
-  pipeline.py  import_jobs, change_proposals, audit_log
+  pipeline.py  import_jobs, change_proposals, audit_log, job_runs
 """
 
 from app.models.activity import (
@@ -28,7 +28,7 @@ from app.models.catalog import (
     scholarship_schools,
 )
 from app.models.japanese import HotTopic, HotTopicVocab, JpItem, SavedTopic, SavedVocab
-from app.models.pipeline import AuditLog, ChangeProposal, ImportJob
+from app.models.pipeline import AuditLog, ChangeProposal, ImportJob, JobRun
 from app.models.users import NotificationSettings, RefreshToken, User
 
 __all__ = [
@@ -43,6 +43,7 @@ __all__ = [
     "HotTopic",
     "HotTopicVocab",
     "ImportJob",
+    "JobRun",
     "JpItem",
     "Major",
     "NotificationLog",

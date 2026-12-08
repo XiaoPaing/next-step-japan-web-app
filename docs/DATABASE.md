@@ -98,6 +98,7 @@ Deleting a user deletes their favorites, saved words and sessions. Their comment
 | `import_jobs` | Each CSV upload (later: crawler run) | kind, filename, status, rows_ok, rows_failed, error_log |
 | `change_proposals` | Every change waits here for admin review | change_set_id, target_table, target_id, field, old_value, new_value, source, status (`pending`/`approved`/`rejected`) |
 | `audit_log` | Who changed what, and when | admin_id, action, target, details |
+| `job_runs` | Each scheduled job run (reminders, hot topics), shown on the admin dashboard; the newest 500 are kept | job, ok, message, ran_at |
 
 **How a change reaches students:**
 
