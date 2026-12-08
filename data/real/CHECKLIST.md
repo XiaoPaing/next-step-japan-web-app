@@ -17,6 +17,31 @@ The CSV files in this folder are **Claude's first draft** (2026-12-02). Claude w
 6. In the app: **Admin → CSV import**. Import in this order: schools → campuses → majors → admissions → open campus events → scholarships. Everything arrives as a **draft**.
 7. Open each school, click **Publish**, and approve it in **Review changes**. Approving sets the "last checked" date.
 
+## Checked on the official sites (2026-12-08)
+
+Claude read the official sites of the team's two schools and replaced their rows with what the pages say. Every row has the page in `source_url`. **A team member still has to confirm them** before publishing.
+
+**東京工科大学** (teu.ac.jp)
+- Majors: all 12 undergraduate 学科 / 専攻 from the site. International quota (募集人員) from the 外国人留学生募集 page: CS 先進情報 7, 社会情報 3, メディア 10, 機械 3, 電気電子 3, 応用化学 2, 応用生物 10, デザイン 3. The 医療保健学部 (4 学科) is **not** in the international exam; its campus wasn't found.
+- `admissions.csv`: the 2027 外国人留学生入試 (application 2026-09-28 to 10-02, result 2026-12-07; already over). Exam on 11-28 **or** 11-29 depending on the faculty, so `exam_date` is blank.
+- Scholarship: the draft said "授業料減免", but the site says the program is a **スカラシップ** (¥780,000 a year for 4 years, one student per faculty, *not* a tuition reduction). Fixed.
+- **Still blank, please fill from the 募集要項 PDF** (2027_ryugakusei_boshuyoko_web.pdf on the international page; Claude couldn't read the PDF):
+  - fees (`entrance_fee`, `tuition_yearly`): the tuition page was empty;
+  - EJU subjects for CS and 工学部;
+  - the math course (コース1 or 2) for 応用生物 and デザイン, and "総合科目 **or** 数学" for メディア (only `japanese` is filled in);
+  - English names: these are Claude's translations, so check the official English names;
+  - dormitory.
+- New faculty planned for April 2028: デジタルエンターテインメント学部（仮称）, 蒲田, 150 students. Not added yet.
+
+**日本工学院専門学校** (neec.ac.jp)
+- Majors: 26 学科 that are at the 蒲田 campus. These are the ones tagged 蒲田校のみ or 両校, plus untagged ones, which Claude assumes are at both campuses (please check). 八王子校のみ 学科 are left out (they belong to 日本工学院八王子専門学校). The 4 new 2027 学科 at 蒲田 are included and marked "New in April 2027".
+- Fees for 2027 entrants from the tuition page: `entrance_fee` 200,000 and `tuition_yearly` = 1年次納入金合計 minus 入学金 (it includes small 諸費). Textbooks are extra. 機械設計科: the table was cut off, so its fees and years are blank.
+- Years: from the fee tables (2-year courses are inferred from tables that show only 1年次 and 2年次). `degree` (専門士 / 高度専門士) is blank: the site doesn't say it.
+- `admissions.csv`: 留学生入試 rounds 5–8 (the ones still open on 2026-12-08), for every 学科. Rounds 1–4 are over. Japanese requirement: one of JLPT N2+, EJU Japanese 200+, BJT 400+, JPT 525+, or 1 year at a Japanese language school. `jlpt_min_level` is blank because N2 is not the only way. 建築学科 also needs a 放送大学 eligibility check.
+- Scholarship: the draft's "留学生学費減免" was **not found** on the site, so it was removed. The 学生寮奨学生制度 is for the 八王子 dormitory.
+- Dormitories: 4 at 蒲田 (2 for women, 2 for men, with meals). The fees are in the 募集要項.
+- English names are Claude's translations.
+
 ## Things Claude was unsure about
 
 - **Majors:** Claude added 1–4 majors per school. Faculty and department names change often, so check every one (for example: does 東京工科大学 コンピュータサイエンス学部 still have a single 学科?).
@@ -32,7 +57,7 @@ The CSV files in this folder are **Claude's first draft** (2026-12-02). Claude w
 
 | # | School | Type | Area | Checker | Done |
 |---|---|---|---|---|---|
-| 1 | 東京工科大学 | University | Tokyo | | ☐ |
+| 1 | 東京工科大学 | University | Tokyo | Claude (site read 2026-12-08), team to confirm | ☐ |
 | 2 | 東京大学 | University | Tokyo | | ☐ |
 | 3 | 早稲田大学 | University | Tokyo | | ☐ |
 | 4 | 慶應義塾大学 | University | Tokyo | | ☐ |
@@ -47,7 +72,7 @@ The CSV files in this folder are **Claude's first draft** (2026-12-02). Claude w
 | 13 | 九州大学 | University | Fukuoka | | ☐ |
 | 14 | 福岡大学 | University | Fukuoka | | ☐ |
 | 15 | 西南学院大学 | University | Fukuoka | | ☐ |
-| 16 | 日本工学院専門学校 | 専門学校 | Tokyo | | ☐ |
+| 16 | 日本工学院専門学校 | 専門学校 | Tokyo | Claude (site read 2026-12-08), team to confirm | ☐ |
 | 17 | 専門学校HAL東京 | 専門学校 | Tokyo | | ☐ |
 | 18 | 文化服装学院 | 専門学校 | Tokyo | | ☐ |
 | 19 | 辻調理師専門学校 | 専門学校 | Osaka | | ☐ |
@@ -67,8 +92,7 @@ The CSV files in this folder are **Claude's first draft** (2026-12-02). Claude w
 | 3 | ロータリー米山記念奨学金 | Foundation | | ☐ |
 | 4 | 佐藤陽国際奨学財団 | Foundation | | ☐ |
 | 5 | 共立国際交流奨学財団 | Foundation | | ☐ |
-| 6 | 東京工科大学 授業料減免 | School | | ☐ |
-| 7 | 日本工学院専門学校 学費減免 | School | | ☐ |
+| 6 | 東京工科大学 外国人留学生スカラシップ制度 | School | Claude (site read 2026-12-08) | ☐ |
 | 8 | 早稲田大学 学費減免奨学金 | School | | ☐ |
 | 9 | 大阪大学 授業料免除 | School | | ☐ |
 | 10 | 九州大学 授業料免除 | School | | ☐ |

@@ -1,8 +1,4 @@
 ﻿school_slug,code,campus_name_ja,faculty_ja,faculty_en,name_ja,name_en,field,degree,duration_years,capacity,intl_quota,tuition_yearly,entrance_fee,description_en,description_ja,source_url
-tokyo-univ-technology,computer-science,八王子キャンパス,コンピュータサイエンス学部,School of Computer Science,コンピュータサイエンス学科,Computer Science,it,bachelor,4,,,,,,,https://www.teu.ac.jp/
-tokyo-univ-technology,media-science,八王子キャンパス,メディア学部,School of Media Science,メディア学科,Media Science,design,bachelor,4,,,,,,,https://www.teu.ac.jp/
-tokyo-univ-technology,design,蒲田キャンパス,デザイン学部,School of Design,デザイン学科,Design,design,bachelor,4,,,,,,,https://www.teu.ac.jp/
-tokyo-univ-technology,mechanical-engineering,八王子キャンパス,工学部,School of Engineering,機械工学科,Mechanical Engineering,engineering,bachelor,4,,,,,,,https://www.teu.ac.jp/
 univ-tokyo,peak-japan-east-asia,,教養学部,College of Arts and Sciences,国際日本研究コース（PEAK）,Japan in East Asia (PEAK),humanities,bachelor,4,,,,,,,https://www.u-tokyo.ac.jp/
 waseda,liberal-studies,早稲田キャンパス,国際教養学部,School of International Liberal Studies,国際教養学科,International Liberal Studies,humanities,bachelor,4,,,,,,,https://www.waseda.jp/
 waseda,economics,早稲田キャンパス,政治経済学部,School of Political Science and Economics,経済学科,Economics,economics,bachelor,4,,,,,,,https://www.waseda.jp/
@@ -31,9 +27,6 @@ fukuoka-u,commerce,,商学部,Faculty of Commerce,商学科,Commerce,business,ba
 fukuoka-u,electronics-computer,,工学部,Faculty of Engineering,電子情報工学科,Electronics Engineering and Computer Science,it,bachelor,4,,,,,,,https://www.fukuoka-u.ac.jp/
 seinan,intercultural-studies,,国際文化学部,Faculty of Intercultural Studies,国際文化学科,Intercultural Studies,humanities,bachelor,4,,,,,,,https://www.seinan-gu.ac.jp/
 seinan,business-administration,,商学部,Faculty of Commerce,経営学科,Business Administration,business,bachelor,4,,,,,,,https://www.seinan-gu.ac.jp/
-nihon-kogakuin,it-specialist,蒲田キャンパス,テクノロジーカレッジ,Technology College,ITスペシャリスト科,IT Specialist,it,advanced_diploma,4,,,,,,,https://www.neec.ac.jp/
-nihon-kogakuin,information-processing,蒲田キャンパス,テクノロジーカレッジ,Technology College,情報処理科,Information Processing,it,diploma,2,,,,,,,https://www.neec.ac.jp/
-nihon-kogakuin,cg-animation,蒲田キャンパス,クリエイターズカレッジ,Creators College,CG映像科,CG and Visual Arts,design,diploma,2,,,,,,,https://www.neec.ac.jp/
 hal-tokyo,game-development,,,,ゲーム制作学科,Game Development,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/tokyo
 hal-tokyo,advanced-it,,,,高度情報処理学科,Advanced Information Technology,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/tokyo
 hal-osaka,game-development,,,,ゲーム制作学科,Game Development,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/osaka
@@ -43,3 +36,41 @@ tsuji,culinary,,,,調理師本科,Culinary Arts,other,,1,,,,,,,https://www.tsuji
 otsuma-jc,english,,,,英文科,English,humanities,associate,2,,,,,,,https://www.otsuma.ac.jp/
 toita-jc,intl-communication,,,,国際コミュニケーション学科,International Communication,humanities,associate,2,,,,,,,https://www.toita.ac.jp/
 osaka-jogakuin-jc,english,,,,英語科,English,humanities,associate,2,,,,,,,https://www.wilmina.ac.jp/
+tokyo-univ-technology,cs-advanced,八王子キャンパス,コンピュータサイエンス学部,School of Computer Science,コンピュータサイエンス学科 先進情報専攻,Computer Science (Advanced Information),it,bachelor,4,,7,,,,,https://www.teu.ac.jp/admission/research/international.html
+tokyo-univ-technology,cs-social,八王子キャンパス,コンピュータサイエンス学部,School of Computer Science,コンピュータサイエンス学科 社会情報専攻,Computer Science (Social Information),it,bachelor,4,,3,,,,,https://www.teu.ac.jp/admission/research/international.html
+tokyo-univ-technology,media-science,八王子キャンパス,メディア学部,School of Media Science,メディア学科,Media Science,design,bachelor,4,,10,,,,,https://www.teu.ac.jp/admission/research/international.html
+tokyo-univ-technology,mechanical-engineering,八王子キャンパス,工学部,School of Engineering,機械工学科,Mechanical Engineering,engineering,bachelor,4,,3,,,,,https://www.teu.ac.jp/academics/engineering/index.html
+tokyo-univ-technology,electrical-electronic,八王子キャンパス,工学部,School of Engineering,電気電子工学科,Electrical and Electronic Engineering,engineering,bachelor,4,,3,,,,,https://www.teu.ac.jp/academics/engineering/index.html
+tokyo-univ-technology,applied-chemistry,八王子キャンパス,工学部,School of Engineering,応用化学科,Applied Chemistry,engineering,bachelor,4,,2,,,,,https://www.teu.ac.jp/academics/engineering/index.html
+tokyo-univ-technology,bioscience,八王子キャンパス,応用生物学部,School of Bioscience and Biotechnology,応用生物学科,Bioscience and Biotechnology,science,bachelor,4,,10,,,,,https://www.teu.ac.jp/admission/research/international.html
+tokyo-univ-technology,design,蒲田キャンパス,デザイン学部,School of Design,デザイン学科,Design,design,bachelor,4,,3,,,,,https://www.teu.ac.jp/admission/research/international.html
+tokyo-univ-technology,nursing,,医療保健学部,School of Health Sciences,看護学科,Nursing,health,bachelor,4,,,,,Not part of the international student entrance exam (外国人留学生入試) for April 2027.,2027年4月入学の外国人留学生入試の対象外。,https://www.teu.ac.jp/
+tokyo-univ-technology,rehabilitation,,医療保健学部,School of Health Sciences,リハビリテーション学科,Rehabilitation,health,bachelor,4,,,,,Not part of the international student entrance exam (外国人留学生入試) for April 2027.,2027年4月入学の外国人留学生入試の対象外。,https://www.teu.ac.jp/
+tokyo-univ-technology,clinical-engineering,,医療保健学部,School of Health Sciences,臨床工学科,Clinical Engineering,health,bachelor,4,,,,,Not part of the international student entrance exam (外国人留学生入試) for April 2027.,2027年4月入学の外国人留学生入試の対象外。,https://www.teu.ac.jp/
+tokyo-univ-technology,clinical-laboratory,,医療保健学部,School of Health Sciences,臨床検査学科,Clinical Laboratory Science,health,bachelor,4,,,,,Not part of the international student entrance exam (外国人留学生入試) for April 2027.,2027年4月入学の外国人留学生入試の対象外。,https://www.teu.ac.jp/
+nihon-kogakuin,manga-anime-4,蒲田キャンパス,,,マンガ・アニメーション科四年制,Manga and Animation (4 years),design,,4,,,1269770,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,manga-anime,蒲田キャンパス,,,マンガ・アニメーション科,Manga and Animation,design,,2,,,1266010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,global-anime,蒲田キャンパス,,,グローバルアニメクリエイター科,Global Anime Creator,design,,4,,,1269770,200000,New in April 2027.,2027年4月新設。,https://www.neec.ac.jp/information/202512/1fc01264.html
+nihon-kogakuin,game-creator-4,蒲田キャンパス,,,ゲームクリエイター科四年制,Game Creator (4 years),design,,4,,,1269770,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,game-creator-3,蒲田キャンパス,,,ゲームクリエイター科三年制,Game Creator (3 years),design,,3,,,1267940,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,video-creator,蒲田キャンパス,,,映像クリエイター科,Video Creator,design,,4,,,1269770,200000,New in April 2027.,2027年4月新設。,https://www.neec.ac.jp/information/202512/1fc01264.html
+nihon-kogakuin,cg-animation,蒲田キャンパス,,,CG映像科,CG and Visual Arts,design,,3,,,1267940,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,design,蒲田キャンパス,,,デザイン科,Design,design,,3,,,1267940,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,music-artist,蒲田キャンパス,,,ミュージックアーティスト科,Music Artist,other,,2,,,1306010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,dance,蒲田キャンパス,,,ダンスパフォーマンス科,Dance Performance,other,,2,,,1306010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,voice-acting,蒲田キャンパス,,,声優・演劇科,Voice Acting and Theater,other,,2,,,1266010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,concert-event,蒲田キャンパス,,,コンサート・イベント科,Concert and Event Production,other,,2,,,1306010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,sound-arts,蒲田キャンパス,,,音響芸術科,Sound Arts,other,,2,,,1306010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,broadcasting,蒲田キャンパス,,,放送・映像科,Broadcasting and Video,design,,2,,,1266010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,theater-staff,蒲田キャンパス,,,演劇スタッフ科,Theater Staff,other,,2,,,1266010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,hotel-tourism,蒲田キャンパス,,,ホテル・観光科,Hotel and Tourism,tourism,,2,,,1216010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,airport-staff,蒲田キャンパス,,,エアポートスタッフ科,Airport Staff,tourism,,2,,,1266010,200000,New in April 2027.,2027年4月新設。,https://www.neec.ac.jp/information/202512/1fc01264.html
+nihon-kogakuin,cyber-security,蒲田キャンパス,,,サイバーセキュリティ科,Cyber Security,it,,4,,,1144770,200000,New in April 2027.,2027年4月新設。,https://www.neec.ac.jp/information/202512/1fc01264.html
+nihon-kogakuin,it-specialist,蒲田キャンパス,,,ITスペシャリスト科,IT Specialist,it,,4,,,1144770,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,ai-system,蒲田キャンパス,,,AIシステム科,AI Systems,it,,2,,,1141010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,information-processing,蒲田キャンパス,,,情報処理科,Information Processing,it,,2,,,1141010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,game-programming,蒲田キャンパス,,,ゲームプログラミング科,Game Programming,it,,2,,,1266010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,electronics,蒲田キャンパス,,,電子・電気科,Electronics and Electrical Engineering,engineering,,2,,,1116010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,mechanical-design,蒲田キャンパス,,,機械設計科,Mechanical Design,engineering,,,,,,,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,architecture-4,蒲田キャンパス,,,建築学科,Architecture (4 years),engineering,,4,,,1149770,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
+nihon-kogakuin,architectural-design,蒲田キャンパス,,,建築設計科,Architectural Design,engineering,,2,,,1136010,200000,,,https://www.neec.ac.jp/portal/tuition-guide/tuition/
