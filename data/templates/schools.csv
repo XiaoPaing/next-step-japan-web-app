@@ -1,2 +1,2 @@
-﻿slug,type,name_ja,name_en,ownership,prefecture,city_ja,city_en,website,intl_student_page,description_en,description_ja,has_english_program,has_dormitory,source_url
-minato-intl,university,港国際大学,Minato International University,private,tokyo,港区,Minato,https://example.com/minato,https://example.com/minato/international,English-taught business and IT programs in central Tokyo.,東京都心で英語による経営・ITの授業を提供。,yes,yes,https://example.com/minato/international
+﻿slug,type,name_ja,name_en,ownership,prefecture,city_ja,city_en,website,intl_student_page,description_en,description_ja,has_english_program,has_dormitory,photo_url,source_url
+minato-intl,university,港国際大学,Minato International University,private,tokyo,港区,Minato,https://example.com/minato,https://example.com/minato/international,English-taught business and IT programs in central Tokyo.,東京都心で英語による経営・ITの授業を提供。,yes,yes,,https://example.com/minato/international

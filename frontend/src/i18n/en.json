@@ -385,7 +385,7 @@
       "percent": "Only for tuition reductions, e.g. 30",
       "japanTime": "Japan time",
       "tags": "Separate with commas: Interview, Essay",
-      "photo": "Shown blurred behind the school page header",
+      "photo": "Address of a campus photo on the school’s official website (shown at the top of the school page, with a credit)",
       "emblem": "Square image",
       "source": "Where the data was checked"
     },
@@ -778,7 +778,9 @@
     "officialAdmissionsPage": "Official international admissions page",
     "notFound": "School not found",
     "notFoundText": "This school doesn’t exist or isn’t published yet.",
-    "backToSearch": "Back to school search"
+    "backToSearch": "Back to school search",
+    "photoAlt": "Campus of {{name}}",
+    "photoCredit": "Photo: {{name}} official website"
   },
   "providerType": {
     "government": "Government / JASSO",
@@ -1209,7 +1211,7 @@
     },
     "services": {
       "title": "Services that help us run the site",
-      "text": "These companies store or process data for us, only to run NxtStep. Some of them are outside Japan (for example in Singapore or the United States).",
+      "text": "These companies store or process data for us, only to run NxtStep. Some of them are outside Japan (for example in Singapore or the United States). When a school page has a campus photo, your browser loads it directly from that school’s official website, so that site sees your IP address, as with any website you visit.",
       "neon": "Our database (all the data in “What we collect”), in Singapore.",
       "render": "Runs our server (API), in Singapore.",
       "vercel": "Delivers the website to your browser.",

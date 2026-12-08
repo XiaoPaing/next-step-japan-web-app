@@ -31,6 +31,8 @@ Fill them in **in this order**: schools → campuses → majors → admissions �
 
 Every row should have a `source_url`: the official page or 募集要項 PDF you copied the data from. Admins check against it, and students see it on the site.
 
+**`photo_url`** (schools): the full address of a campus photo **on the school's official website** (right-click the photo → *Copy image address*). Pick a photo of the campus or buildings, not a logo, an ad or a photo of people. The school page loads it from the school's site and shows "Photo: (school) official website" under it. If the school changes or removes the photo, it simply disappears, so check the photos now and then.
+
 ## Allowed values
 
 **`type`** (schools): `university` (大学) · `junior_college` (短期大学) · `vocational` (専門学校) · `college`

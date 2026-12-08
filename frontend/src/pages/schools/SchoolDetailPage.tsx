@@ -1,5 +1,5 @@
 import { ChevronRight, ExternalLink } from 'lucide-react'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
 
@@ -102,16 +102,9 @@ function SchoolView({ school }: { school: SchoolDetail }) {
       </nav>
 
       {/* ---------- Header card ---------- */}
-      <header className="card relative mt-4 overflow-hidden p-5 sm:p-8">
-        {school.photo_url && (
-          // Campus photo, blurred behind the header (admin uploads it, design p.15)
-          <img
-            src={school.photo_url}
-            alt=""
-            className="absolute inset-0 size-full object-cover opacity-15 blur-sm"
-          />
-        )}
-        <div className="relative">
+      <header className="card relative mt-4 overflow-hidden">
+        {school.photo_url && <SchoolPhoto school={school} />}
+        <div className="relative p-5 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="chip rounded-full bg-navy-900 px-3 py-1 text-white">
@@ -260,5 +253,37 @@ function SchoolView({ school }: { school: SchoolDetail }) {
         </aside>
       </div>
     </div>
+  )
+}
+
+/**
+ * Campus photo from the school's official website, shown as a banner with a credit.
+ * The image stays on the school's site (we only link to it). If it no longer loads,
+ * the banner hides itself.
+ */
+function SchoolPhoto({ school }: { school: SchoolDetail }) {
+  const { t, i18n } = useTranslation()
+  const [failed, setFailed] = useState(false)
+  if (failed || !school.photo_url) return null
+  const lang: Language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
+  const name = pickText(school.name_ja, school.name_en, lang).text
+  return (
+    <figure className="relative h-44 bg-line sm:h-64">
+      <img
+        src={school.photo_url}
+        alt={t('schoolDetail.photoAlt', { name })}
+        className="size-full object-cover"
+        onError={() => setFailed(true)}
+      />
+      <figcaption className="absolute right-2 bottom-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">
+        {school.website ? (
+          <a href={school.website} target="_blank" rel="noreferrer" className="hover:underline">
+            {t('schoolDetail.photoCredit', { name })}
+          </a>
+        ) : (
+          t('schoolDetail.photoCredit', { name })
+        )}
+      </figcaption>
+    </figure>
   )
 }

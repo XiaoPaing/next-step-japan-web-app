@@ -42,6 +42,13 @@ Claude read the official sites of the team's two schools and replaced their rows
 - Dormitories: 4 at 蒲田 (2 for women, 2 for men, with meals). The fees are in the 募集要項.
 - English names are Claude's translations.
 
+## Campus photos (`photo_url`, started 2026-12-08)
+
+Photos are linked from each school's **official website** (not copied); the school page credits the site. Done for 7 schools: 東京工科大学 (八王子 campus), 日本工学院専門学校 (蒲田 campus), 明治, 慶應, 大妻女子大学短期大学部 (千代田 campus), 関西, 西南学院.
+- 関西 (`img_mv01`) and 西南学院 (`top_july_1`) are top-page slideshow images, and schools replace these. If one disappears, the banner just hides; pick a new one.
+- 大妻's photo is large (1.8 MB), so it loads slowly on phones.
+- Still to do: the other 18 schools. Many sites only share a logo or an ad, so the photo has to come from their campus page. 早稲田 refuses images shown on other sites, so it can't have one.
+
 ## Things Claude was unsure about
 
 - **Majors:** Claude added 1–4 majors per school. Faculty and department names change often, so check every one (for example: does 東京工科大学 コンピュータサイエンス学部 still have a single 学科?).

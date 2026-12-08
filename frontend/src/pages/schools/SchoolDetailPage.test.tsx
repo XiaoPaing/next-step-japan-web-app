@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import i18n from 'i18next'
 import { describe, expect, it } from 'vitest'
@@ -128,5 +128,29 @@ describe('School page', () => {
 
     await waitFor(() => expect(router.state.location.pathname).toBe('/schools/minato-intl'))
     expect(await screen.findByRole('region', { name: 'International Business' })).toBeInTheDocument()
+  })
+})
+
+describe('School photo', () => {
+  const withPhoto = { ...API, 'GET /schools/minato-intl': [200, { ...SCHOOL, photo_url: 'https://example.com/minato/campus.jpg' }] } as typeof API
+
+  it('shows the campus photo with a credit linking to the official site', async () => {
+    await renderApp('/schools/minato-intl', { api: withPhoto })
+    const photo = await screen.findByRole('img', { name: /^Campus of / })
+    expect(photo).toHaveAttribute('src', 'https://example.com/minato/campus.jpg')
+    expect(screen.getByRole('link', { name: /^Photo: .* official website$/ })).toHaveAttribute('href', 'https://example.com/minato')
+  })
+
+  it('hides the photo when it no longer loads', async () => {
+    await renderApp('/schools/minato-intl', { api: withPhoto })
+    fireEvent.error(await screen.findByRole('img', { name: /^Campus of / }))
+    expect(screen.queryByRole('img', { name: /^Campus of / })).not.toBeInTheDocument()
+    expect(screen.queryByText(/^Photo: /)).not.toBeInTheDocument()
+  })
+
+  it('shows no banner when there is no photo', async () => {
+    await renderApp('/schools/minato-intl', { api: API })
+    await screen.findByRole('heading', { level: 1 })
+    expect(screen.queryByRole('img', { name: /^Campus of / })).not.toBeInTheDocument()
   })
 })

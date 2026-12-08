@@ -32,6 +32,7 @@ COLUMNS: dict[str, list[Col]] = {
         Col("description_ja"),
         Col("has_english_program", "bool"),
         Col("has_dormitory", "bool"),
+        Col("photo_url"),
         Col("source_url"),
     ],
     "campuses": [
