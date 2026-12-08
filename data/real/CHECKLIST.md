@@ -42,6 +42,22 @@ Claude read the official sites of the team's two schools and replaced their rows
 - Dormitories: 4 at 蒲田 (2 for women, 2 for men, with meals). The fees are in the 募集要項.
 - English names are Claude's translations.
 
+## Batch A: 7 Tokyo universities checked on the official sites (2026-12-09)
+
+Claude replaced the draft rows with what the official HTML pages say, with the page in `source_url`. **Many fees and exam dates are only in each school's PDF guide (募集要項 / 学費一覧), which Claude can't read. They are blank: please fill them from the PDFs.** English names that the site doesn't give are Claude's translations.
+
+| School | Majors | What's filled in | Still blank (fill from the PDF) |
+|---|---|---|---|
+| 東京大学 | 2 (文科各類, 理科各類) | Fees (¥282,000 + ¥642,960), EJU subjects, application 11/16–12/7 (closed) | exam and result dates; the 科類 list for 第1種 |
+| 早稲田 | 13 学部 | which 学部 take the 外国学生入試, English programs | 学科, campus, fees, exam dates (the PDFs refuse downloads) |
+| 慶應 | 10 学部 | application dates (医 7/3–7/14, others 10/14–10/28), SFC exam stops in 2027 | 学科, campus, fees, exam types, EJU subjects, exam and result dates |
+| 上智 | 30 学科, all at 四谷 | 外国人入学試験 dates (closed), FLA round 2 (result 1/29), DGTech (new 2027) | fees, EJU subjects |
+| 明治 | 29 (学科, or 学部 where there are no 学科) | campuses, 2 university scholarships | fees, exam dates, which 学科 take the 留学生入試 |
+| 東洋 | 44 学科 with campus | tuition reduction (rate not published) | fees, exam dates, quotas |
+| 拓殖 | 15 学科 with campus | fees, quotas, B/C round 2 dates (apply 1/12–1/18/2027), tuition reduction amounts, dorms | none |
+
+Removed: the draft's "早稲田大学 学費減免奨学金", because that name isn't on the official site.
+
 ## Campus photos (`photo_url`, 2026-12-09)
 
 Photos are linked from each school's **official website** (not copied), and the school page credits the site. Claude opened each image and checked that it shows the right campus, not a logo, an ad or people.
@@ -78,13 +94,13 @@ Photos are linked from each school's **official website** (not copied), and the 
 | # | School | Type | Area | Checker | Done |
 |---|---|---|---|---|---|
 | 1 | 東京工科大学 | University | Tokyo | Claude (site read 2026-12-08), team to confirm | ☐ |
-| 2 | 東京大学 | University | Tokyo | | ☐ |
-| 3 | 早稲田大学 | University | Tokyo | | ☐ |
-| 4 | 慶應義塾大学 | University | Tokyo | | ☐ |
-| 5 | 上智大学 | University | Tokyo | | ☐ |
-| 6 | 明治大学 | University | Tokyo | | ☐ |
-| 7 | 東洋大学 | University | Tokyo | | ☐ |
-| 8 | 拓殖大学 | University | Tokyo | | ☐ |
+| 2 | 東京大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 3 | 早稲田大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 4 | 慶應義塾大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 5 | 上智大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 6 | 明治大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 7 | 東洋大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 8 | 拓殖大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
 | 9 | 大阪大学 | University | Osaka | | ☐ |
 | 10 | 関西大学 | University | Osaka | | ☐ |
 | 11 | 近畿大学 | University | Osaka | | ☐ |
@@ -113,6 +129,5 @@ Photos are linked from each school's **official website** (not copied), and the 
 | 4 | 佐藤陽国際奨学財団 | Foundation | | ☐ |
 | 5 | 共立国際交流奨学財団 | Foundation | | ☐ |
 | 6 | 東京工科大学 外国人留学生スカラシップ制度 | School | Claude (site read 2026-12-08) | ☐ |
-| 8 | 早稲田大学 学費減免奨学金 | School | | ☐ |
 | 9 | 大阪大学 授業料免除 | School | | ☐ |
 | 10 | 九州大学 授業料免除 | School | | ☐ |
