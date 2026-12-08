@@ -42,12 +42,25 @@ Claude read the official sites of the team's two schools and replaced their rows
 - Dormitories: 4 at 蒲田 (2 for women, 2 for men, with meals). The fees are in the 募集要項.
 - English names are Claude's translations.
 
-## Campus photos (`photo_url`, started 2026-12-08)
+## Campus photos (`photo_url`, 2026-12-09)
 
-Photos are linked from each school's **official website** (not copied); the school page credits the site. Done for 7 schools: 東京工科大学 (八王子 campus), 日本工学院専門学校 (蒲田 campus), 明治, 慶應, 大妻女子大学短期大学部 (千代田 campus), 関西, 西南学院.
+Photos are linked from each school's **official website** (not copied), and the school page credits the site. Claude opened each image and checked that it shows the right campus, not a logo, an ad or people.
+
+**Done (13):** 東京工科大学 (八王子), 日本工学院専門学校 (蒲田), 東京大学 (本郷 安田講堂), 明治, 慶應, 東洋 (白山), 大妻 (千代田), 関西, 大阪大学 (吹田 main gate), 近畿 (東大阪), 大阪女学院 (玉造), 福岡大学 (七隈), 西南学院.
 - 関西 (`img_mv01`) and 西南学院 (`top_july_1`) are top-page slideshow images, and schools replace these. If one disappears, the banner just hides; pick a new one.
 - 大妻's photo is large (1.8 MB), so it loads slowly on phones.
-- Still to do: the other 18 schools. Many sites only share a logo or an ad, so the photo has to come from their campus page. 早稲田 refuses images shown on other sites, so it can't have one.
+
+**No usable photo found (12). Please look on these sites yourselves:**
+| School | Why |
+|---|---|
+| 早稲田 | the site refuses images shown on other sites |
+| 上智 | the site builds its pages with JavaScript, so Claude couldn't read them |
+| 拓殖 | only an illustrated map or tiny thumbnails |
+| 九州大学, 大阪公立大学 | campus pages only have maps |
+| 辻調, 戸板, 文化服装 | only interior photos (classrooms, museum) |
+| HAL東京, HAL大阪 | only narrow cut-out images of the towers, too small for a banner |
+| 福岡テック | only a 320 px photo of the building (too blurry) |
+| 福岡短大 | only collages with people |
 
 ## Things Claude was unsure about
 
