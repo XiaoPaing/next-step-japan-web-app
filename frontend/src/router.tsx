@@ -3,7 +3,7 @@
  *
  * Most pages are loaded only when someone opens them (`lazy`), so the first visit
  * downloads less (HLD §10: first page load under 3 s on 4G). The home page and the
- * layouts are loaded straight away. Pages that aren't built yet show a placeholder.
+ * layouts are loaded straight away.
  */
 import type { RouteObject } from 'react-router'
 
@@ -12,7 +12,6 @@ import { AdminLayout } from '@/components/layout/AdminLayout'
 import { AuthLayout } from '@/components/layout/AuthLayout'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { PageLoading } from '@/components/PageLoading'
-import { PlaceholderPage } from '@/components/PlaceholderPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export const routes: RouteObject[] = [
@@ -53,7 +52,7 @@ export const routes: RouteObject[] = [
         path: 'japanese',
         lazy: () => import('@/pages/japanese/JapanesePage').then((m) => ({ Component: m.JapanesePage })),
       },
-      { path: 'privacy', element: <PlaceholderPage page="privacy" step="Final" /> },
+      { path: 'privacy', lazy: () => import('@/pages/privacy/PrivacyPage').then((m) => ({ Component: m.PrivacyPage })) },
       { path: 'about', lazy: () => import('@/pages/about/AboutPage').then((m) => ({ Component: m.AboutPage })) },
       {
         path: 'unsubscribe',

@@ -1163,5 +1163,95 @@
     "reasonHint": "e.g. advertising, rude words, personal information",
     "sendReport": "Send report",
     "on": "Comments on {{name}}"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: {{date}}",
+    "intro": "NxtStep is a graduation project by Group 6 (6班) for international students in Japan. It is free and non-commercial. This page explains what personal information we keep, why, who helps us run the site, and what you can do. We keep only what the site needs, we never sell it, and there are no ads or tracking.",
+    "contents": "Contents",
+    "collect": {
+      "title": "What we collect",
+      "items": [
+        "Your account: email address, display name, password (stored only as a secure hash, never as the password itself), language, optional JLPT level, whether your email is confirmed, and when you last signed in.",
+        "What you save: favorite schools, majors, scholarships and open campus events, your compare list, and saved Japanese words.",
+        "Email settings: which reminder emails you want, and a record of the reminders we sent you (so we never send the same one twice).",
+        "What you write: comments on school and major pages, and the reasons you give when you report a comment.",
+        "For a short time, your IP address, to limit how often sign-in and other actions can be tried (protection against attacks). It is kept only in the server’s memory, not in our database. Our hosting companies may keep technical logs that include IP addresses."
+      ]
+    },
+    "use": {
+      "title": "Why we use it",
+      "items": [
+        "To create your account, sign you in and keep it safe.",
+        "To show your favorites, compare list, saved words and calendar.",
+        "To send the emails you asked for: confirming your email, resetting your password, and the reminders you turned on.",
+        "To keep comments friendly: admins look at reported comments and can hide or delete them, or deactivate an account that breaks the rules.",
+        "To find and fix problems."
+      ]
+    },
+    "visible": {
+      "title": "What other people can see",
+      "items": [
+        "Comments are public: everyone can see the text, your display name and the date. Don’t write personal information in comments.",
+        "Your favorites, compare list, saved words and email settings are private. Only you can see them.",
+        "Your personal calendar link works for anyone who has it. Don’t share it; you can make a new one at any time on the Open campus page (the old link stops working).",
+        "A small team of admins can see account details (name, email, role) and who reported a comment, to manage the site. Every admin decision is recorded."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies and storage in your browser",
+      "items": [
+        "A sign-in cookie that keeps you signed in for up to 7 days. Your browser’s scripts can’t read it, and it is only sent to our sign-in addresses. It is removed when you sign out.",
+        "A security cookie that stops other websites from using your sign-in (CSRF protection).",
+        "Your language choice (English or 日本語), saved in your browser’s local storage.",
+        "We use no advertising, analytics or tracking cookies."
+      ]
+    },
+    "services": {
+      "title": "Services that help us run the site",
+      "text": "These companies store or process data for us, only to run NxtStep. Some of them are outside Japan (for example in Singapore or the United States).",
+      "neon": "Our database (all the data in “What we collect”), in Singapore.",
+      "render": "Runs our server (API), in Singapore.",
+      "vercel": "Delivers the website to your browser.",
+      "brevo": "Sends our emails. It receives your email address, display name and the email’s content.",
+      "github": "Stores our code and starts the daily jobs (reminder emails, hot topics). It receives no personal data from us.",
+      "gemini": "Helps write the daily hot topics. It receives only public news headlines, never your personal data."
+    },
+    "keep": {
+      "title": "How long we keep it",
+      "items": [
+        "Everything stays while you have an account.",
+        "When you delete your account, your account, favorites, compare list, saved words, email settings and reminder records are deleted at once.",
+        "Your comments stay on the site but no longer show who wrote them (“Former user”). Comments that were deleted or hidden stay in the database, hidden, as a record for moderation.",
+        "Links in emails expire: email confirmation after 3 days, password reset after 1 hour."
+      ]
+    },
+    "choices": {
+      "title": "Your choices",
+      "items": [
+        "Change your name, language and JLPT level, or delete your account, on My page → Account.",
+        "Turn reminder emails on or off on My page → Reminders, or with the unsubscribe link in every reminder email.",
+        "Delete your own comments at any time.",
+        "To see, correct or delete other information we hold about you, contact us (below)."
+      ]
+    },
+    "security": {
+      "title": "How we protect it",
+      "items": [
+        "Passwords are stored with Argon2, a strong one-way hash: nobody, including us, can read them.",
+        "The site uses HTTPS, so data is encrypted on the way.",
+        "Secret keys are kept only in our hosting settings, never in the code.",
+        "Only admins can open the admin area, and every admin change is recorded."
+      ]
+    },
+    "contact": {
+      "title": "Contact and changes",
+      "text": "Questions or requests about your data: contact the NxtStep team (Group 6) through the feedback form. If we change this policy, we update the date at the top of this page."
+    },
+    "links": {
+      "account": "My page → Account",
+      "reminders": "My page → Reminders",
+      "feedback": "Open the feedback form"
+    }
   }
 }

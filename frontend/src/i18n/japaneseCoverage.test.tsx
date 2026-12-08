@@ -19,6 +19,7 @@ import { renderApp } from '@/test/render'
 const ALLOWED = new Set([
   'NxtStep', 'Nxt', 'Step', 'JLPT', 'EJU', 'IT', 'EN', 'JASSO', 'Google', 'API', 'OK', 'ADMIN', 'CSV', 'csv', 'Excel', 'Shift', 'JIS', 'UTF', 'MB', 'Apple', 'Outlook', 'ics',
   'KANJIDIC', 'CC', 'BY', 'SA', 'MEXT', 'Gemini', 'AI', 'Yahoo', 'GitHub', 'Actions', // names of licenses, data and services
+  'IP', 'HTTPS', 'CSRF', 'Argon', 'English', // written in English letters in Japanese too (privacy page)
 ])
 
 /** All English words on the page (outside lang="en" parts), except allowed ones. */
@@ -158,6 +159,7 @@ describe('every page in Japanese has no English left', () => {
     ['/does-not-exist', 'ページが見つかりません'],
     ['/unsubscribe?token=x', 'すべてのメールを止める'],
     ['/about', '日本語学習の内容とクレジット'],
+    ['/privacy', '集める情報'],
     ['/japanese?category=kanji', '音読み'],
     ['/japanese?category=reading', '本文を読む'],
   ])('%s', async (path, waitForText) => {
