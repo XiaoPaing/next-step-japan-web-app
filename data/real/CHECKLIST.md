@@ -58,6 +58,20 @@ Claude replaced the draft rows with what the official HTML pages say, with the p
 
 Removed: the draft's "早稲田大学 学費減免奨学金", because that name isn't on the official site.
 
+## Batch B: Osaka and Fukuoka universities checked on the official sites (2026-12-09)
+
+Same method as batch A. Blank cells are facts that are only in PDFs; English names the sites don't give are Claude's translations.
+
+| School | Majors | What's filled in | Still blank (fill from the PDF) |
+|---|---|---|---|
+| 大阪大学 | 2 (draft, unchanged) | nothing: the site showed only graduate-school content | everything: 学部/学科, 私費外国人留学生入試, fees |
+| 関西大学 | 22 学科 with campus | 9月 and 11月 留学生入試 dates (both closed), which 学部 are document-only, 5 international dorms | places, exam subjects, EJU/JLPT, fees ([入試要項 PDF](https://files.microcms-assets.io/assets/76cac1d7ce9f4ad08d453f8f074f8419/dbe5556329784b19bb9c21128d18e460/2027_foreigner_yoko.pdf)) |
+| 近畿大学 | 21 (学部; 学科 where fees differ) with campus | fees for every 学部 (June 2026 figures), 3 university scholarships | 学科 lists, 留学生入試 dates and subjects (要項 PDF on the international exam page), dorms |
+| 大阪公立大学 | 40 学科/学類 with campus | fees (入学料 382,000 / 府民 282,000, 授業料 535,800) | 私費外国人留学生特別選抜: the site has been down since 2026-10-02; the temporary notice site is omu.moe |
+| 九州大学 | 12 学部 | fees (2026), campus for most, October 2027 English programs (**apply 12/7–12/11/2026**), tuition exemption details | 学科, the April 私費外国人留学生入試 (PDF R9_shihi2-1.pdf), 2027 fee changes |
+| 福岡大学 | 30 学科 | 前期/後期 留学生選抜 dates and exam types (both closed), 3 scholarships, dorms | campus, fees (the fee site didn't load), EJU subjects |
+| 西南学院大学 | 12 学科 | 外国人入試 dates (closed, result 1/6/2027), fees, 3 international dorms | campus, EJU/JLPT (入試要項 PDF) |
+
 ## Campus photos (`photo_url`, 2026-12-09)
 
 Photos are linked from each school's **official website** (not copied), and the school page credits the site. Claude opened each image and checked that it shows the right campus, not a logo, an ad or people.
@@ -85,7 +99,7 @@ Photos are linked from each school's **official website** (not copied), and the 
 - **辻調理師専門学校:** `調理師本科` is entered as 1 year with no degree. Check that.
 - **福岡デザイン&テクノロジー専門学校** and **福岡短期大学:** no majors yet. Please add them.
 - **福岡短期大学:** the website says it became co-ed and changed its name in April 2026. Check the official English name and the city (太宰府市?).
-- **大阪公立大学:** the city is blank (campuses in 大阪市 and 堺市). Pick the main campus or add campuses.
+- **大阪公立大学:** the city is blank; its 5 campuses are now in `campuses.csv`.
 - **Scholarships:** amounts are filled in only for JASSO (¥48,000), MEXT (¥117,000) and Rotary Yoneyama (¥100,000 for undergraduates). Check those too: they change. Check the official names of the school tuition reductions (東京工科大学, 日本工学院, 早稲田).
 - **Not included:** 平和中島財団 (Claude couldn't confirm its website), plus ECC and 麻生 (their sites didn't respond). Add them if you want.
 
@@ -102,12 +116,12 @@ Photos are linked from each school's **official website** (not copied), and the 
 | 7 | 東洋大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
 | 8 | 拓殖大学 | University | Tokyo | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
 | 9 | 大阪大学 | University | Osaka | | ☐ |
-| 10 | 関西大学 | University | Osaka | | ☐ |
-| 11 | 近畿大学 | University | Osaka | | ☐ |
-| 12 | 大阪公立大学 | University | Osaka | | ☐ |
-| 13 | 九州大学 | University | Fukuoka | | ☐ |
-| 14 | 福岡大学 | University | Fukuoka | | ☐ |
-| 15 | 西南学院大学 | University | Fukuoka | | ☐ |
+| 10 | 関西大学 | University | Osaka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 11 | 近畿大学 | University | Osaka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 12 | 大阪公立大学 | University | Osaka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 13 | 九州大学 | University | Fukuoka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 14 | 福岡大学 | University | Fukuoka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
+| 15 | 西南学院大学 | University | Fukuoka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
 | 16 | 日本工学院専門学校 | 専門学校 | Tokyo | Claude (site read 2026-12-08), team to confirm | ☐ |
 | 17 | 専門学校HAL東京 | 専門学校 | Tokyo | | ☐ |
 | 18 | 文化服装学院 | 専門学校 | Tokyo | | ☐ |
