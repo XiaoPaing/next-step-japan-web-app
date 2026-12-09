@@ -272,6 +272,7 @@ function SchoolPhoto({ school }: { school: SchoolDetail }) {
       <img
         src={school.photo_url}
         alt={t('schoolDetail.photoAlt', { name })}
+        referrerPolicy="no-referrer"
         className="size-full object-cover"
         onError={() => setFailed(true)}
       />

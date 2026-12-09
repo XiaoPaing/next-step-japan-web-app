@@ -8,7 +8,7 @@ Run locally:   flask run          (settings come from .flaskenv and .env)
 
 import logging
 
-from flask import Flask
+from flask import Flask, Response, request
 from flask_cors import CORS
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -21,6 +21,20 @@ from app.errors import NxtStepApi, register_error_handlers
 from app.extensions import db, limiter, migrate
 
 log = logging.getLogger(__name__)
+
+# Answers that belong to one person: never keep a copy (browser, proxy, CDN).
+PRIVATE_PATHS = ("/api/v1/auth", "/api/v1/me", "/api/v1/admin", "/api/v1/calendar/")
+
+
+def add_security_headers(response: Response) -> Response:
+    """Extra browser protections on every API answer (security pass, Final step)."""
+    headers = response.headers
+    headers.setdefault("X-Content-Type-Options", "nosniff")  # don't guess file types
+    headers.setdefault("X-Frame-Options", "DENY")  # no showing the API inside other sites
+    headers.setdefault("Referrer-Policy", "no-referrer")
+    if "Authorization" in request.headers or request.path.startswith(PRIVATE_PATHS):
+        headers["Cache-Control"] = "no-store"
+    return response
 
 
 def create_app(config_name: str | None = None) -> Flask:
@@ -45,6 +59,8 @@ def create_app(config_name: str | None = None) -> Flask:
         resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGIN"]}},
         supports_credentials=True,
     )
+
+    app.after_request(add_security_headers)
 
     # Database. Without a DATABASE_URL the API still starts (health check, docs),
     # so a new member can check their setup step by step.

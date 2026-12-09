@@ -38,7 +38,10 @@ def Text(max_length: int | None = None, required: bool = False, **kw):  # noqa: 
 
 
 def Link(**kw):  # noqa: N802
-    return fields.Url(allow_none=True, validate=validate.Length(max=500), **kw)
+    # Only web addresses: no javascript:, data: or ftp: links (security pass).
+    return fields.Url(
+        allow_none=True, schemes={"http", "https"}, validate=validate.Length(max=500), **kw
+    )
 
 
 def Money(**kw):  # noqa: N802
