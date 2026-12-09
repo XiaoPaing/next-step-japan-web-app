@@ -1,15 +1,6 @@
 ﻿school_slug,code,campus_name_ja,faculty_ja,faculty_en,name_ja,name_en,field,degree,duration_years,capacity,intl_quota,tuition_yearly,entrance_fee,description_en,description_ja,source_url
 osaka-u,information-science,豊中キャンパス,基礎工学部,School of Engineering Science,情報科学科,Information and Computer Sciences,it,bachelor,4,,,,,,,https://www.osaka-u.ac.jp/
 osaka-u,economics,豊中キャンパス,経済学部,School of Economics,経済・経営学科,Economics and Business,economics,bachelor,4,,,,,,,https://www.osaka-u.ac.jp/
-hal-tokyo,game-development,,,,ゲーム制作学科,Game Development,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/tokyo
-hal-tokyo,advanced-it,,,,高度情報処理学科,Advanced Information Technology,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/tokyo
-hal-osaka,game-development,,,,ゲーム制作学科,Game Development,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/osaka
-hal-osaka,advanced-it,,,,高度情報処理学科,Advanced Information Technology,it,advanced_diploma,4,,,,,,,https://www.hal.ac.jp/osaka
-bunka-fashion,fashion,,,,服装科,Fashion,design,diploma,2,,,,,,,https://www.bunka-fc.ac.jp/
-tsuji,culinary,,,,調理師本科,Culinary Arts,other,,1,,,,,,,https://www.tsuji.ac.jp/
-otsuma-jc,english,,,,英文科,English,humanities,associate,2,,,,,,,https://www.otsuma.ac.jp/
-toita-jc,intl-communication,,,,国際コミュニケーション学科,International Communication,humanities,associate,2,,,,,,,https://www.toita.ac.jp/
-osaka-jogakuin-jc,english,,,,英語科,English,humanities,associate,2,,,,,,,https://www.wilmina.ac.jp/
 tokyo-univ-technology,cs-advanced,八王子キャンパス,コンピュータサイエンス学部,School of Computer Science,コンピュータサイエンス学科 先進情報専攻,Computer Science (Advanced Information),it,bachelor,4,,7,,,,,https://www.teu.ac.jp/admission/research/international.html
 tokyo-univ-technology,cs-social,八王子キャンパス,コンピュータサイエンス学部,School of Computer Science,コンピュータサイエンス学科 社会情報専攻,Computer Science (Social Information),it,bachelor,4,,3,,,,,https://www.teu.ac.jp/admission/research/international.html
 tokyo-univ-technology,media-science,八王子キャンパス,メディア学部,School of Media Science,メディア学科,Media Science,design,bachelor,4,,10,,,,,https://www.teu.ac.jp/admission/research/international.html
@@ -328,3 +319,73 @@ seinan,child-edu,,人間科学部,Faculty of Human Sciences,児童教育学科,C
 seinan,social-welfare,,人間科学部,Faculty of Human Sciences,社会福祉学科,Social Welfare,health,bachelor,4,,,990000,200000,"Fees: entrance ¥200,000; first-year total ¥1,190,000 (2026 figures, same for every faculty).","学費：入学金200,000円、初年度納入金1,190,000円（2026年度実績、全学部共通）。",https://www.seinan-gu.ac.jp/admissions/entrance_system/other_selection/foreigner.html
 seinan,psychology,,人間科学部,Faculty of Human Sciences,心理学科,Psychology,humanities,bachelor,4,,,990000,200000,"Fees: entrance ¥200,000; first-year total ¥1,190,000 (2026 figures, same for every faculty).","学費：入学金200,000円、初年度納入金1,190,000円（2026年度実績、全学部共通）。",https://www.seinan-gu.ac.jp/admissions/entrance_system/other_selection/foreigner.html
 seinan,intercultural,,国際文化学部,Faculty of Intercultural Studies,国際文化学科,Intercultural Studies,humanities,bachelor,4,,,990000,200000,"Fees: entrance ¥200,000; first-year total ¥1,190,000 (2026 figures, same for every faculty).","学費：入学金200,000円、初年度納入金1,190,000円（2026年度実績、全学部共通）。",https://www.seinan-gu.ac.jp/admissions/entrance_system/other_selection/foreigner.html
+hal-tokyo,game-4,,,,ゲーム4年制学科,Game (4-year),it,advanced_diploma,4,,,1463000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,cg-design-anime-4,,,,CG・デザイン・アニメ4年制学科,"CG, Design and Animation (4-year)",design,advanced_diploma,4,,,1463000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,music-4,,,,ミュージック学科（4年制）,Music (4-year),other,advanced_diploma,4,,,1463000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,car-design,,,,カーデザイン学科,Car Design,design,advanced_diploma,4,,,1463000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,advanced-it,,,,高度情報学科,Advanced Information Technology,it,advanced_diploma,4,,,1463000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,game-2,,,,ゲーム学科,Game (2-year),it,diploma,2,,,1403000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,cg-2,,,,CG学科,CG (2-year),design,diploma,2,,,1403000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,music-2,,,,ミュージック学科（2年制）,Music (2-year),other,diploma,2,,,1403000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,info-processing,,,,情報処理学科,Information Processing,it,diploma,2,,,1403000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-tokyo,web,,,,WEB学科,Web,it,diploma,2,,,1403000,300000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/tokyo/enter/daytime/formality
+hal-osaka,game-4,,,,ゲーム4年制学科,Game (4-year),it,advanced_diploma,4,,,1403000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,cg-design-anime-4,,,,CG・デザイン・アニメ4年制学科,"CG, Design and Animation (4-year)",design,advanced_diploma,4,,,1403000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,music-4,,,,ミュージック学科（4年制）,Music (4-year),other,advanced_diploma,4,,,1403000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,car-design,,,,カーデザイン学科,Car Design,design,advanced_diploma,4,,,1403000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,advanced-it,,,,高度情報学科,Advanced Information Technology,it,advanced_diploma,4,,,1403000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,game-2,,,,ゲーム学科,Game (2-year),it,diploma,2,,,1343000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,cg-2,,,,CG学科,CG (2-year),design,diploma,2,,,1343000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,music-2,,,,ミュージック学科（2年制）,Music (2-year),other,diploma,2,,,1343000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,info-processing,,,,情報処理学科,Information Processing,it,diploma,2,,,1343000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+hal-osaka,web,,,,WEB学科,Web,it,diploma,2,,,1343000,280000,"Japanese requirement (one of): JLPT N1/N2, EJU Japanese 200+, BJT 400+, JPT 525+, or 1+ year at a Japanese-language school.",日本語の条件（いずれか）：JLPT N1・N2、EJU日本語200点以上、BJT400点以上、JPT525点以上、日本語教育機関で1年以上。,https://www.hal.ac.jp/osaka/enter/daytime/formality
+bunka-fashion,fukusou,,服飾専門課程,,服装科,,design,,,,,1090700,260000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,fukusyoku-kenkyuu,,服飾専門課程,,服飾研究科,,design,,,,,1090700,260000,服飾研究科 is only for university or junior-college graduates.,大学・短大・高専（5年課程）卒業（見込み）者のみ。,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,fashion-koudo,,ファッション工科専門課程,,ファッション高度専門士科,,design,,,,,1170700,300000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,fashion-kouka-kiso,,ファッション工科専門課程,,ファッション工科基礎科,,design,,,,,1090700,300000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,apparel-design,,ファッション工科専門課程,,アパレルデザイン科,,design,,,,,,,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,apparel-gijutsu,,ファッション工科専門課程,,アパレル技術科,,design,,,,,,,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,industrial-md,,ファッション工科専門課程,,インダストリアルマーチャンダイジング科,,business,,,,,,,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,knit-design,,ファッション工科専門課程,,ニットデザイン科,,design,,,,,,,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,ryuutsuu-koudo,,ファッション流通専門課程,,ファッション流通高度専門士科,,business,,,,,1170700,300000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,ryuutsuu,,ファッション流通専門課程,,ファッション流通科,,business,,,,,1090700,260000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,ryuutsuu-senkou,,ファッション流通専門課程,,ファッション流通専攻科,,business,,,,,,,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,textiles,,ファッション工芸専門課程,,ファッションテキスタイル科,,design,,,,,1090700,300000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,jewelry,,ファッション工芸専門課程,,ジュエリーデザイン科,,design,,,,,1090700,260000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+bunka-fashion,bag,,ファッション工芸専門課程,,バッグデザイン科,,design,,,,,1090700,260000,,,https://www.bunka-fc.ac.jp/application/scholarship/
+tsuji,chorishi-honka,,,,調理師本科,Culinary Arts (1-year),other,,1,,,,,Cook's licence (調理師免許) in 1 year.,1年で調理師免許を取得。,https://www.tsuji.ac.jp/college/chorishi/
+tsuji,chori-management,,,,調理技術マネジメント学科,Culinary Technology Management,other,,2,,,,,,,https://www.tsuji.ac.jp/college/chorishi/
+tsuji,koudo-chori-management,,,,高度調理技術マネジメント学科,Advanced Culinary Technology Management,other,,3,,,,,,,https://www.tsuji.ac.jp/college/chorishi/
+tsuji,seika-honka,,,,製菓衛生師本科,Confectionery (1-year),other,,1,,,,,,,https://www.tsuji.ac.jp/college/chorishi/
+tsuji,seika-management,,,,製菓技術マネジメント学科,Confectionery Technology Management,other,,2,,,,,,,https://www.tsuji.ac.jp/college/chorishi/
+tsuji,nihon-ryouri-honka,,,,日本料理本科,Japanese Cuisine (1-year),other,,1,,,,,Japanese cuisine only; not aimed at the cook's licence.,日本料理に特化。調理師免許の取得は目的としない。,https://www.tsuji.ac.jp/college/chorishi/
+tsuji,nihon-ryouri-creative,,,,日本料理クリエイティブ経営学科,Japanese Cuisine Creative Management,other,,2,,,,,Japanese cuisine only; not aimed at the cook's licence.,日本料理に特化。調理師免許の取得は目的としない。,https://www.tsuji.ac.jp/college/chorishi/
+fukuoka-tech,super-game-creator,,スーパークリエーター科,,スーパーゲームクリエーター専攻,,it,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,game-graphic-character,,スーパークリエーター科,,ゲームグラフィック＆キャラクターデザイン専攻,,design,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,game-programmer,,クリエーティブデザイン科,,ゲームプログラマー専攻,,it,diploma,3,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,esports-management,,スーパークリエーター科,,esportsマネジメント専攻,,business,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,streamer,,スーパークリエーター科,,ゲーム実況&ストリーマー専攻,,other,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,esports-progamer,,クリエーティブデザイン科,,esportsプロゲーマー専攻,,other,diploma,3,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,super-cg,,スーパークリエーター科,,スーパーCGクリエーター専攻,,design,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,super-video,,スーパークリエーター科,,スーパー映像クリエーター専攻,,design,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,super-photographer,,スーパークリエーター科,,スーパープロカメラマン専攻,,design,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,gen-ai-creator,,スーパークリエーター科,,生成AIクリエーター専攻,,design,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,net-video,,クリエーティブデザイン科,,ネット動画クリエーター専攻,,design,diploma,3,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,graphic-illust,,スーパークリエーター科,,グラフィックデザイン&イラスト専攻,,design,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,super-comic-illust,,スーパークリエーター科,,スーパーコミックイラスト専攻,,design,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,animation-master,,スーパークリエーター科,,アニメーションマスター専攻,,design,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,comic-manga,,クリエーティブデザイン科,,コミックイラスト＆マンガ専攻,,design,diploma,3,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,animation,,クリエーティブデザイン科,,アニメーション専攻,,design,diploma,3,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,novel-scenario,,クリエーティブデザイン科,,ノベル＆シナリオ専攻,,humanities,diploma,3,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,white-hacker,,スーパークリエーター科,,ホワイトハッカー専攻,,it,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,super-it-engineer,,スーパークリエーター科,,スーパーITエンジニア専攻,,it,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,ai-engineer,,スーパークリエーター科,,AIエンジニア専攻,,it,advanced_diploma,4,,,,,,,https://www.fca.ac.jp/
+fukuoka-tech,ai-it-startup,,スーパークリエーター科,,AI・ITスタートアップ専攻,,it,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+fukuoka-tech,ai-robot,,スーパークリエーター科,,AIロボットクリエーター専攻,,engineering,advanced_diploma,4,,,,,Full for April 2027 (定員に達したため募集終了).,2027年4月入学は定員に達したため募集終了。,https://www.fca.ac.jp/admissions/status-next/
+otsuma-jc,home-economics,,家政科,Department of Home Economics,家政総合コース,Comprehensive Home Economics Course,other,associate,2,,,1239000,150000,,,https://www.otsuma.ac.jp/campuslife/fees/tuition/
+otsuma-jc,food-nutrition,,家政科,Department of Home Economics,食と栄養コース,Food and Nutrition Course,health,associate,2,,,1267000,150000,Classes in Japanese. Dietitian licence (栄養士) in 2 years.,2年間で栄養士免許を取得できる。,https://www.otsuma.ac.jp/campuslife/fees/tuition/
+toita-jc,fashion-beauty,,,,ファッション・ビューティ総合学科,,design,associate,2,,,1200000,250000,Planned new name (2027) of the current 服飾芸術科.,現 服飾芸術科より2027年名称変更構想中。,https://www.toita.ac.jp/school-expense/financial-support/
+toita-jc,intl-communication,,,,国際コミュニケーション学科,,business,associate,2,,,1150000,250000,"Course models include airline, hotel/bridal/tourism, medical office, business and food.",エアライン、ホテル・ブライダル・ツーリズム、医療事務、ビジネス、フードなどのモデルがある。,https://www.toita.ac.jp/school-expense/financial-support/
+osaka-jogakuin-jc,intl-communication,,,,国際コミュニケーション学科,,humanities,associate,2,,,1256000,100000,"First-year fees from the 2023-onward table: tuition ¥970,000 + education fee ¥280,000 + ¥6,000. The school has no dormitory.","2023年度入学生以降の学費表：授業料970,000円＋教育充実費280,000円＋諸費6,000円。学生寮はない。",https://www.wilmina.ac.jp/campuslife/tuition.html
+fukuoka-jc,dietitian,,健康栄養学科,Health and Nutrition,栄養士コース,,health,associate,2,,,845000,210000,Dietitian licence (栄養士). The international student exam waives the entrance fee.,栄養士免許（国家資格）。外国人留学生特別入試は入学金全額免除。,https://www.fukuoka-wjc.ac.jp/entrance/pay.html
+fukuoka-jc,chef,,健康栄養学科,Health and Nutrition,調理師コース,,health,associate,2,,,845000,210000,Opened April 2025. Cook's licence (調理師). The international student exam waives the entrance fee.,2025年4月新設。調理師免許（国家資格）。外国人留学生特別入試は入学金全額免除。,https://www.fukuoka-wjc.ac.jp/entrance/pay.html

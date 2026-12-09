@@ -72,6 +72,21 @@ Same method as batch A. Blank cells are facts that are only in PDFs; English nam
 | 福岡大学 | 30 学科 | 前期/後期 留学生選抜 dates and exam types (both closed), 3 scholarships, dorms | campus, fees (the fee site didn't load), EJU subjects |
 | 西南学院大学 | 12 学科 | 外国人入試 dates (closed, result 1/6/2027), fees, 3 international dorms | campus, EJU/JLPT (入試要項 PDF) |
 
+## Batch C: vocational schools and junior colleges checked on the official sites (2026-12-09)
+
+Same method. English names are blank or Claude's translations where the site gives none.
+
+| School | Majors | What's filled in | Still blank |
+|---|---|---|---|
+| HAL東京 / HAL大阪 | 10 daytime 学科 each | fees (2027), 4-year = 高度専門士, 2-year = 専門士, 留学生 前期/後期 and overseas routes, Japanese requirement, HAL会奨学金 | exam dates (set one by one); night/Saturday courses left out (no student visa) |
+| 文化服装学院 | 14 学科 | fees for 9 学科 (2027), 留学生入試 第2期/第3期 (**第3期 apply 1/6–1/15/2027**) | years, degree type, English names, fees for 5 学科 |
+| 辻調理師専門学校 | 7 学科 with years | 留学生入試 open since 9/1 (some 学科 full) | degree type, fees, JLPT rules: all in the flipbook guide |
+| 福岡デザイン&テクノロジー | 22 専攻 with years and degree | which 専攻 are full for April 2027 | fees, 留学生 exam dates |
+| 大妻 短期大学部 | 2 コース | fees (2027), 留学生入試 Ⅰ/Ⅱ期 (**Ⅱ期 apply 1/6–1/12/2027**), GPA scholarship | 食と栄養 Ⅰ期 exam date (closed anyway) |
+| 戸板女子短大 | 2 学科 (食物栄養科 removed: no intake from 2026) | fees (2027), exam types, 30% exemption | exam dates (an image on the site) |
+| 大阪女学院短大 | 1 学科 | fees (check the table: the layout was unclear) | admissions (on oj-navi.net, not the official site) |
+| 福岡短期大学 | 2 コース | fees, 外国人留学生特別入試 Ⅰ–Ⅳ期 (**Ⅲ期 apply 1/6–1/18/2027**), entrance fee waived | English name, address |
+
 ## Campus photos (`photo_url`, 2026-12-09)
 
 Photos are linked from each school's **official website** (not copied), and the school page credits the site. Claude opened each image and checked that it shows the right campus, not a logo, an ad or people.
@@ -97,8 +112,7 @@ Photos are linked from each school's **official website** (not copied), and the 
 - **Majors:** Claude added 1–4 majors per school. Faculty and department names change often, so check every one (for example: does 東京工科大学 コンピュータサイエンス学部 still have a single 学科?).
 - **HAL東京 / HAL大阪:** check the exact 学科 names (`ゲーム制作学科`, `高度情報処理学科`) and the 4-year degree type.
 - **辻調理師専門学校:** `調理師本科` is entered as 1 year with no degree. Check that.
-- **福岡デザイン&テクノロジー専門学校** and **福岡短期大学:** no majors yet. Please add them.
-- **福岡短期大学:** the website says it became co-ed and changed its name in April 2026. Check the official English name and the city (太宰府市?).
+- **福岡短期大学:** the website says it became co-ed and changed its name in April 2026. The site confirms the name 福岡短期大学 (福岡女子短期大学 is a separate sister school); the English name and address are still to check.
 - **大阪公立大学:** the city is blank; its 5 campuses are now in `campuses.csv`.
 - **Scholarships:** amounts are filled in only for JASSO (¥48,000), MEXT (¥117,000) and Rotary Yoneyama (¥100,000 for undergraduates). Check those too: they change. Check the official names of the school tuition reductions (東京工科大学, 日本工学院, 早稲田).
 - **Not included:** 平和中島財団 (Claude couldn't confirm its website), plus ECC and 麻生 (their sites didn't respond). Add them if you want.
@@ -123,15 +137,15 @@ Photos are linked from each school's **official website** (not copied), and the 
 | 14 | 福岡大学 | University | Fukuoka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
 | 15 | 西南学院大学 | University | Fukuoka | Claude (site read 2026-12-09), team to fill PDF gaps | ☐ |
 | 16 | 日本工学院専門学校 | 専門学校 | Tokyo | Claude (site read 2026-12-08), team to confirm | ☐ |
-| 17 | 専門学校HAL東京 | 専門学校 | Tokyo | | ☐ |
-| 18 | 文化服装学院 | 専門学校 | Tokyo | | ☐ |
-| 19 | 辻調理師専門学校 | 専門学校 | Osaka | | ☐ |
-| 20 | 専門学校HAL大阪 | 専門学校 | Osaka | | ☐ |
-| 21 | 福岡デザイン&テクノロジー専門学校 | 専門学校 | Fukuoka | | ☐ |
-| 22 | 大妻女子大学短期大学部 | 短期大学 | Tokyo | | ☐ |
-| 23 | 戸板女子短期大学 | 短期大学 | Tokyo | | ☐ |
-| 24 | 大阪女学院短期大学 | 短期大学 | Osaka | | ☐ |
-| 25 | 福岡短期大学 | 短期大学 | Fukuoka | | ☐ |
+| 17 | 専門学校HAL東京 | 専門学校 | Tokyo | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 18 | 文化服装学院 | 専門学校 | Tokyo | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 19 | 辻調理師専門学校 | 専門学校 | Osaka | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 20 | 専門学校HAL大阪 | 専門学校 | Osaka | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 21 | 福岡デザイン&テクノロジー専門学校 | 専門学校 | Fukuoka | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 22 | 大妻女子大学短期大学部 | 短期大学 | Tokyo | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 23 | 戸板女子短期大学 | 短期大学 | Tokyo | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 24 | 大阪女学院短期大学 | 短期大学 | Osaka | Claude (site read 2026-12-09), team to fill gaps | ☐ |
+| 25 | 福岡短期大学 | 短期大学 | Fukuoka | Claude (site read 2026-12-09), team to fill gaps | ☐ |
 
 ## Scholarships
 
