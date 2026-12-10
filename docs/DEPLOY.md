@@ -215,6 +215,12 @@ Tips:
   ("Check official pages"). A page that refuses downloads is reported there; one or
   two such pages are normal.
 
+## 11. Backups
+
+Neon's free plan can undo the last 6 hours, and you can keep 1 snapshot. Take a
+snapshot before risky steps and the day before a presentation. How to restore:
+[docs/BACKUP.md](BACKUP.md).
+
 ## When something goes wrong
 
 | Problem | Where to look / what to do |

@@ -23,7 +23,7 @@ describe('Privacy policy', () => {
     for (const name of ['Neon', 'Render', 'Vercel', 'Brevo', 'GitHub', 'Google Gemini']) {
       expect(within(services).getByRole('link', { name })).toHaveAttribute('target', '_blank')
     }
-    expect(within(services).getByText(/only public news headlines, never your personal data/)).toBeInTheDocument()
+    expect(within(services).getByText(/only public news headlines and public web pages, never your personal data/)).toBeInTheDocument()
   })
 
   it('links to the account settings, and to the feedback form when it is set', async () => {

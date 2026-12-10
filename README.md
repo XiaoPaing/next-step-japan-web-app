@@ -32,6 +32,7 @@ NxtStep/
 | [docs/DEVELOPMENT_PLAN.md](docs/DEVELOPMENT_PLAN.md) | Phases, steps and decisions |
 | [docs/DATABASE.md](docs/DATABASE.md) | Database tables explained, with a diagram |
 | [docs/DEPLOY.md](docs/DEPLOY.md) | Putting the app online (Vercel, Render, Neon, Brevo) |
+| [docs/BACKUP.md](docs/BACKUP.md) | Backups: undoing mistakes with Neon, and starting again from the CSV files |
 | [docs/USER_TEST.md](docs/USER_TEST.md) | First user test: tasks, notes sheet, feedback form |
 | `docs/NxtStep – High-Level Design (HLD).pdf` | What the app does and how it is built |
 | `docs/NxtStep Front-end Design-selection.pdf` | Screen designs |

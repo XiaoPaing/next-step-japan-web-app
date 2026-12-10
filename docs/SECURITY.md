@@ -26,6 +26,7 @@ Keep this file up to date when you change sign-in, roles, uploads or settings.
 | Leaked secrets | `.env` files are ignored by git; secrets live only in `.env`, Render and GitHub settings. Git history was checked: no keys. | `.gitignore` |
 | Packages with known holes | `pnpm audit`: none in the website's packages (1 low one in a development tool). Dependabot checks every week. | `.github/dependabot.yml` |
 | School photos | Loaded from the schools' sites with `referrerPolicy="no-referrer"`, so they don't learn which page the visitor was on. | `SchoolDetailPage.tsx` |
+| Losing data (mistake, bug) | Neon can undo the last 6 hours; take a Neon snapshot before risky steps. School data is in git and can be imported again. | `docs/BACKUP.md` |
 
 ## Browser headers
 

@@ -1226,7 +1226,7 @@
       "vercel": "Delivers the website to your browser.",
       "brevo": "Sends our emails. It receives your email address, display name and the email’s content.",
       "github": "Stores our code and starts the daily jobs (reminder emails, hot topics). It receives no personal data from us.",
-      "gemini": "Helps write the daily hot topics. It receives only public news headlines, never your personal data."
+      "gemini": "Helps write the daily hot topics and reads schools' official pages to keep fees and dates up to date. It receives only public news headlines and public web pages, never your personal data."
     },
     "keep": {
       "title": "How long we keep it",
