@@ -275,6 +275,12 @@ function ProposalLine({
         ) : (
           <span className="font-semibold">{show(row.new_value)}</span>
         )}
+        {row.evidence_quote && (
+          // Compare this sentence with the official page before approving.
+          <p className="mt-1 text-xs text-muted">
+            {t('admin.review.quote')}: <q lang="ja">{row.evidence_quote}</q>
+          </p>
+        )}
       </td>
       {reviewable && (
         <td className="whitespace-nowrap px-3 py-3 text-right">

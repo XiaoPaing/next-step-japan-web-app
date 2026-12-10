@@ -62,6 +62,8 @@ class ChangeProposal(db.Model):
     source: Mapped[ProposalSource] = mapped_column(enum_column(ProposalSource), nullable=False)
     # The page where the reviewer can check the new value (the official page it came from).
     evidence_url: Mapped[str | None] = mapped_column(sa.String(500))
+    # For changes found automatically: the sentence on that page the value was read from.
+    evidence_quote: Mapped[str | None] = mapped_column(sa.String(500))
     import_job_id: Mapped[int | None] = mapped_column(
         sa.ForeignKey("import_jobs.id", ondelete="SET NULL")
     )
@@ -110,3 +112,28 @@ class JobRun(db.Model):
     ran_at: Mapped[datetime] = now_column(nullable=False)
 
     __table_args__ = (sa.Index("ix_job_runs_job_ran_at", "job", "ran_at"),)
+
+
+class SourcePage(db.Model):
+    """An official page the data check job reads (step F.5).
+
+    The job remembers a fingerprint (hash) of each page, so an unchanged page is not
+    sent to the AI again. `text` keeps the page's words, to prove that every value the
+    AI reports really is on the page. PDFs keep no text (we can't read them ourselves).
+    """
+
+    __tablename__ = "source_pages"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    url: Mapped[str] = mapped_column(sa.String(500), nullable=False, unique=True)
+    kind: Mapped[str] = mapped_column(sa.String(10), nullable=False)  # "html" or "pdf"
+    content_hash: Mapped[str | None] = mapped_column(sa.String(64))
+    text: Mapped[str | None] = mapped_column(sa.Text)
+    # Records whose values the AI found on this page, all equal to ours: ["majors:12", ...]
+    confirmed: Mapped[list] = mapped_column(
+        JSONB, nullable=False, default=list, server_default="[]"
+    )
+    answered: Mapped[bool] = mapped_column(nullable=False, default=False, server_default=sa.false())
+    checked_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True), index=True)
+    changed_at: Mapped[datetime | None] = mapped_column(sa.DateTime(timezone=True))
+    message: Mapped[str | None] = mapped_column(sa.String(300))

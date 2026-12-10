@@ -16,7 +16,7 @@ from flask import current_app, request
 from flask_smorest import Blueprint
 from marshmallow import Schema, ValidationError, fields, validate, validates
 
-from app import hot_topics, notifications
+from app import data_check, hot_topics, notifications
 from app import jobs as job_log
 from app.auth import AUTH_DOC, current_user, login_required
 from app.auth.tokens import LinkTokenError, read_unsubscribe_token
@@ -229,3 +229,99 @@ def job_failed(body):
     """The scheduler reports a run that failed before reaching us (e.g. Gemini down)"""
     check_job_secret()
     job_log.record(body["job"], False, body["message"])
+
+
+# ---------- Data check (step F.5): official pages -> changes to review ----------
+
+
+class DataCheckPagesArgs(Schema):
+    limit = fields.Integer(load_default=15, validate=validate.Range(min=1, max=50))
+
+
+class DataCheckPagesSchema(Schema):
+    urls = fields.List(fields.String())
+
+
+class DataCheckPageSchema(Schema):
+    url = fields.String(required=True, validate=validate.Length(min=8, max=500))
+    kind = fields.String(required=True, validate=validate.OneOf(["html", "pdf"]))
+    html = fields.String(load_default=None, metadata={"description": "The page (HTML only)"})
+    sha256 = fields.String(
+        load_default=None,
+        validate=validate.Regexp(r"^[0-9a-f]{64}$"),
+        metadata={"description": "Fingerprint of the file (PDF only)"},
+    )
+
+
+class DataCheckPrepareSchema(Schema):
+    action = fields.String(metadata={"description": '"ask_ai" or "done"'})
+    message = fields.String()
+    model = fields.String()
+    request = fields.Dict(metadata={"description": "The body to send to Gemini"})
+
+
+class DataCheckAnswerSchema(Schema):
+    url = fields.String(required=True, validate=validate.Length(min=8, max=500))
+    gemini = fields.Dict(required=True, metadata={"description": "Gemini's full response"})
+
+
+class DataCheckResultSchema(Schema):
+    ok = fields.Boolean()
+    proposals = fields.Integer(metadata={"description": "New changes waiting for review"})
+    confirmed = fields.Integer(metadata={"description": "Records marked as checked"})
+    message = fields.String()
+
+
+class DataCheckFinishSchema(Schema):
+    pages = fields.Integer(required=True, validate=validate.Range(min=0))
+    asked_ai = fields.Integer(required=True, validate=validate.Range(min=0))
+    proposals = fields.Integer(required=True, validate=validate.Range(min=0))
+    failed = fields.Integer(required=True, validate=validate.Range(min=0))
+    problems = fields.String(load_default="", validate=validate.Length(max=600))
+
+
+@jobs.route("/data-check/pages", methods=["POST"])
+@jobs.arguments(DataCheckPagesArgs, location="query")
+@jobs.response(200, DataCheckPagesSchema)
+def data_check_pages(args):
+    """Data check step 1: official pages due for a check (about once a week each)"""
+    check_job_secret()
+    return {"urls": data_check.pages(args["limit"])}
+
+
+@jobs.route("/data-check/prepare", methods=["POST"])
+@jobs.arguments(DataCheckPageSchema)
+@jobs.response(200, DataCheckPrepareSchema)
+def data_check_prepare(body):
+    """Data check step 2: unchanged page -> done; new or changed -> the request for Gemini"""
+    check_job_secret()
+    if body["kind"] == "html" and not body["html"]:
+        raise APIError(422, "missing_html", "Send the page as html.")
+    if body["kind"] == "pdf" and not body["sha256"]:
+        raise APIError(422, "missing_sha256", "Send the PDF's sha256.")
+    return data_check.prepare_page(body["url"], body["kind"], body["html"], body["sha256"])
+
+
+@jobs.route("/data-check/answer", methods=["POST"])
+@jobs.arguments(DataCheckAnswerSchema)
+@jobs.response(200, DataCheckResultSchema)
+def data_check_answer(body):
+    """Data check step 3: check Gemini's findings, save changes for review"""
+    check_job_secret()
+    return data_check.save_answer(body["url"], body["gemini"])
+
+
+@jobs.route("/data-check/finish", methods=["POST"])
+@jobs.arguments(DataCheckFinishSchema)
+@jobs.response(204)
+def data_check_finish(body):
+    """Data check step 4: the run's summary, shown on the admin dashboard"""
+    check_job_secret()
+    message = (
+        f"{body['pages']} pages checked, {body['asked_ai']} read by AI, "
+        f"{body['proposals']} changes to review"
+    )
+    if body["failed"]:
+        message += f", {body['failed']} failed: {body['problems']}"
+    # One or two pages that refuse downloads are normal; most failing is not.
+    job_log.record("data_check", body["failed"] <= max(2, body["pages"] // 3), message)

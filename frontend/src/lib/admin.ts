@@ -130,6 +130,8 @@ export interface ProposalRow {
   source: string
   /** The official page where the new value can be checked */
   evidence_url: string | null
+  /** Found automatically: the sentence on that page the value was read from */
+  evidence_quote: string | null
   status: string
   created_by_name: string | null
   created_at: string

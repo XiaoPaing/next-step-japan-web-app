@@ -28,7 +28,7 @@ from app.models.catalog import (
     scholarship_schools,
 )
 from app.models.japanese import HotTopic, HotTopicVocab, JpItem, SavedTopic, SavedVocab
-from app.models.pipeline import AuditLog, ChangeProposal, ImportJob, JobRun
+from app.models.pipeline import AuditLog, ChangeProposal, ImportJob, JobRun, SourcePage
 from app.models.users import NotificationSettings, RefreshToken, User
 
 __all__ = [
@@ -44,6 +44,7 @@ __all__ = [
     "HotTopicVocab",
     "ImportJob",
     "JobRun",
+    "SourcePage",
     "JpItem",
     "Major",
     "NotificationLog",

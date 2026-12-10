@@ -7,7 +7,8 @@ Settings (see config.py):
     GEMINI_MODEL    default "gemini-3.5-flash"
 
 Free-tier facts to remember: Google may use what we send to improve its products
-(we only send public news headlines, never user data), and its limits can change.
+(we only send public news headlines and public official school pages, never user
+data), and its limits can change.
 So every problem becomes an AIError, and the site keeps working without AI.
 
 Another provider (e.g. Claude) can be added later as one more branch in generate_json().

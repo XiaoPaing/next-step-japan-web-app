@@ -387,8 +387,8 @@ describe('every page in Japanese has no English left', () => {
         'GET /admin/schools': [200, { items: [], total: 0, page: 1, per_page: 100 }],
         'GET /admin/proposals': [200, {
           items: [
-            { id: 1, change_set_id: 's', target_table: 'majors', target_id: 10, target_label: '港国際大学 · 情報科学科', field: 'tuition_yearly', old_value: 1380000, new_value: 1400000, current_value: 1350000, source: 'admin_edit', evidence_url: null, status: 'pending', created_by_name: 'さくら', created_at: '2026-11-30T00:00:00Z', reviewed_at: null },
-            { id: 2, change_set_id: 's', target_table: 'majors', target_id: 10, target_label: '港国際大学 · 情報科学科', field: 'status', old_value: 'draft', new_value: 'published', current_value: 'draft', source: 'admin_edit', evidence_url: null, status: 'pending', created_by_name: 'さくら', created_at: '2026-11-30T00:00:00Z', reviewed_at: null },
+            { id: 1, change_set_id: 's', target_table: 'majors', target_id: 10, target_label: '港国際大学 · 情報科学科', field: 'tuition_yearly', old_value: 1380000, new_value: 1400000, current_value: 1350000, source: 'admin_edit', evidence_url: null, evidence_quote: null, status: 'pending', created_by_name: 'さくら', created_at: '2026-11-30T00:00:00Z', reviewed_at: null },
+            { id: 2, change_set_id: 's', target_table: 'majors', target_id: 10, target_label: '港国際大学 · 情報科学科', field: 'status', old_value: 'draft', new_value: 'published', current_value: 'draft', source: 'admin_edit', evidence_url: null, evidence_quote: null, status: 'pending', created_by_name: 'さくら', created_at: '2026-11-30T00:00:00Z', reviewed_at: null },
           ],
           total: 2, page: 1, per_page: 2,
         }],

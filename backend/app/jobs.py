@@ -5,7 +5,7 @@ import sqlalchemy as sa
 from app.extensions import db
 from app.models import JobRun
 
-JOBS = ("daily_reminders", "hot_topics", "publish_hot_topics")
+JOBS = ("daily_reminders", "hot_topics", "publish_hot_topics", "data_check")
 KEEP = 500  # older runs are removed, the table stays small
 
 

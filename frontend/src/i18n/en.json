@@ -276,7 +276,8 @@
       "job": {
         "daily_reminders": "Reminder emails (08:00)",
         "hot_topics": "Hot topics with AI (05:00)",
-        "publish_hot_topics": "Publish hot topics (07:00)"
+        "publish_hot_topics": "Publish hot topics (07:00)",
+        "data_check": "Check official pages (04:00)"
       },
       "jobState": {
         "ok": "OK",
@@ -396,6 +397,7 @@
         "approved": "Approved",
         "rejected": "Rejected"
       },
+      "quote": "On the page",
       "checkSource": "Check on the official page",
       "source": {
         "admin_edit": "Admin edit",

@@ -103,6 +103,7 @@ def test_jobs_never_run_show_empty(client, db, admin):  # noqa: F811
         ("daily_reminders", None, None),
         ("hot_topics", None, None),
         ("publish_hot_topics", None, None),
+        ("data_check", None, None),
     ]
     assert data["recent_failures"] == []
 

@@ -276,7 +276,8 @@
       "job": {
         "daily_reminders": "リマインダーメール（8:00）",
         "hot_topics": "AIでホットトピック作成（5:00）",
-        "publish_hot_topics": "ホットトピック公開（7:00）"
+        "publish_hot_topics": "ホットトピック公開（7:00）",
+        "data_check": "公式ページの確認（4:00）"
       },
       "jobState": {
         "ok": "正常",
@@ -396,6 +397,7 @@
         "approved": "承認済み",
         "rejected": "却下"
       },
+      "quote": "ページの記載",
       "checkSource": "公式ページで確認",
       "source": {
         "admin_edit": "管理者の編集",

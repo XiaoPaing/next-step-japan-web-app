@@ -1,0 +1,44 @@
+# Daily data check (step F.5): official pages -> changes for an admin to review.
+#
+#   19:00 UTC = 04:00 JST   check up to 15 pages (each page about once a week)
+#
+# scripts/data_check.py downloads each page, our server decides if it changed, Gemini
+# reads changed pages, and every value it finds waits in Admin -> Review changes
+# ("Found automatically"). Nothing goes live without an admin's approval.
+# Why GitHub calls Gemini: Google refuses free Gemini calls from our Render server.
+#
+# Needs the same settings as the hot topics job: variable API_ORIGIN, secrets
+# JOB_SECRET and GEMINI_API_KEY (docs/DEPLOY.md part 9).
+# Run it by hand: Actions -> Data check -> Run workflow.
+
+name: Data check
+
+on:
+  schedule:
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: How many pages to check
+        default: '15'
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    if: vars.API_ORIGIN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check official pages
+        env:
+          API_ORIGIN: ${{ vars.API_ORIGIN }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAGES_PER_RUN: ${{ inputs.pages || '15' }}
+        run: python scripts/data_check.py

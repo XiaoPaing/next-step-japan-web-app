@@ -170,7 +170,8 @@ On your own PC (Japan is allowed) the server can call Gemini itself:
 
 Rules we keep:
 - Only public news **headlines** go to Gemini, never user data. (On the free tier
-  Google may use what we send to improve its products.)
+  Google may use what we send to improve its products.) The data check (part 10)
+  also sends public official school pages; the team agreed to that on 2026-12-10.
 - The AI may only use a headline from our list; the link always comes from the feed,
   never from the AI. Render refuses answers with links to any other site.
 - We use only headlines and links, never article text (not even Yahoo's short page
@@ -186,6 +187,33 @@ Rules we keep:
   used: its robots.txt blocks AI tools.
 - If the free limit runs out or Gemini is down, the run shows a red ✗ on GitHub with
   Google's reason, and nothing is saved. Admins can write the topics by hand as usual.
+
+## 10. Daily data check: fees and dates from the official pages (step F.5)
+
+`.github/workflows/data-check.yml` runs every day at 04:00 JST. It needs nothing new:
+the same `API_ORIGIN`, `JOB_SECRET` and `GEMINI_API_KEY` as part 9.
+
+What it does (`scripts/data_check.py`, server side `backend/app/data_check.py`):
+1. Asks Render for up to 15 official pages that are due. These are the `source_url`
+   of majors, admission routes and scholarships; each page is checked about once a week.
+2. Downloads each page (HTML or PDF).
+3. Render compares the page with last week's copy. **Unchanged**, and the AI had
+   confirmed our values → "Last checked" moves to today, and the AI is not asked.
+   **New or changed** → Gemini reads it and reports fees, years, quotas and dates,
+   each with a short quote from the page.
+4. Render keeps only values whose quote really is on the page (HTML) and that pass the
+   admin form's checks. Different from ours → **Admin → Review changes**, labelled
+   "Found automatically", with the quote and a link to the page.
+
+Admins compare the number with the linked page and click Approve. Nothing goes live
+without that click, and a value an admin rejected is not proposed again.
+
+Tips:
+- Point a major's `source_url` at the page that has its numbers, such as the fee page
+  or a 募集要項 PDF. Gemini can read PDFs, so blanks we couldn't fill by hand get filled.
+- Try it: Actions → Data check → Run workflow. The summary is on the admin dashboard
+  ("Check official pages"). A page that refuses downloads is reported there; one or
+  two such pages are normal.
 
 ## When something goes wrong
 
