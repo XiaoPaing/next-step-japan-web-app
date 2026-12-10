@@ -168,7 +168,7 @@ export function AdminImportPage() {
           {t('admin.import.history')}
         </h2>
         {history.data && history.data.length > 0 ? (
-          <div className="card mt-3 overflow-x-auto">
+          <div className="card relative mt-3 overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="border-b border-line">
                 <tr>
@@ -188,7 +188,7 @@ export function AdminImportPage() {
                     <td className="px-4 py-3">
                       {t('admin.import.rowsOk', { count: job.rows_ok })}
                       {job.rows_failed > 0 && (
-                        <span className="ml-2 text-coral-600">{t('admin.import.rowsFailed', { count: job.rows_failed })}</span>
+                        <span className="ml-2 text-coral-800">{t('admin.import.rowsFailed', { count: job.rows_failed })}</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-muted">{job.started_by_name}</td>
@@ -237,7 +237,7 @@ function ResultPanel({ result }: { result: ImportResult }) {
         </Link>
       )}
       {result.errors.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-line">
+        <div className="relative overflow-x-auto rounded-xl border border-line">
           <table className="w-full text-sm">
             <caption className="px-4 py-2 text-left font-semibold">{t('admin.import.errors')}</caption>
             <thead className="border-y border-line bg-page">

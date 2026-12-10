@@ -24,7 +24,8 @@ export function SchoolResultCard({ school, meta }: { school: SchoolCard; meta?: 
   return (
     <article className="card group relative flex gap-4 p-4 transition-shadow hover:shadow-md sm:p-5">
       <div
-        className="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-xl font-bold text-brand-600 sm:size-14"
+        // Decorative, so hidden on phones: the name, tuition and deadline need the room.
+        className="hidden size-14 shrink-0 place-items-center rounded-xl bg-brand-50 text-xl font-bold text-brand-600 sm:grid"
         aria-hidden="true"
       >
         {TYPE_MARK[school.type] ?? '学'}
@@ -63,24 +64,24 @@ export function SchoolResultCard({ school, meta }: { school: SchoolCard; meta?: 
         </ul>
 
         <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-x-1.5">
             <dt className="text-muted">{t('schools.tuition')}</dt>
-            <dd className="font-semibold">
+            <dd className="whitespace-nowrap font-semibold">
               {school.tuition_min !== null
                 ? t('schools.perYear', { amount: formatYen(school.tuition_min, lang) })
                 : t('common.noData')}
             </dd>
           </div>
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-x-1.5">
             <dt className="text-muted">{t('schools.deadline')}</dt>
-            <dd className="font-semibold">
+            <dd className="whitespace-nowrap font-semibold">
               {school.next_deadline ? formatDate(school.next_deadline, lang) : t('common.noData')}
             </dd>
           </div>
           {school.last_verified_at && (
-            <div className="flex gap-1.5 text-muted">
+            <div className="flex flex-wrap gap-x-1.5 text-muted">
               <dt>{t('common.lastChecked')}</dt>
-              <dd>{formatDate(school.last_verified_at, lang)}</dd>
+              <dd className="whitespace-nowrap">{formatDate(school.last_verified_at, lang)}</dd>
             </div>
           )}
         </dl>

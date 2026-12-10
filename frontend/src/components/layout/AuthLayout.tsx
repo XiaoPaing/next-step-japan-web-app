@@ -56,9 +56,9 @@ export function AuthLayout() {
           </span>
           <LanguageSwitch />
         </div>
-        <div className="mx-auto my-auto w-full max-w-md py-10">
+        <main id="main" className="mx-auto my-auto w-full max-w-md py-10">
           <Outlet />
-        </div>
+        </main>
       </section>
     </div>
   )

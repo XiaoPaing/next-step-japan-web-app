@@ -47,7 +47,7 @@ export function MiniCalendar({ year, month, marks }: { year: number; month: numb
             kind === 'openCampus'
               ? 'bg-brand-600 font-bold text-white'
               : kind === 'deadline'
-                ? 'bg-coral-500 font-bold text-white'
+                ? 'bg-coral-700 font-bold text-white'
                 : 'bg-page'
           return (
             <div
@@ -66,7 +66,7 @@ export function MiniCalendar({ year, month, marks }: { year: number; month: numb
           <span className="size-2.5 rounded-sm bg-brand-600" aria-hidden="true" /> {t('home.calendar.openCampus')}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-coral-500" aria-hidden="true" /> {t('home.calendar.deadline')}
+          <span className="size-2.5 rounded-sm bg-coral-700" aria-hidden="true" /> {t('home.calendar.deadline')}
         </span>
       </div>
     </figure>

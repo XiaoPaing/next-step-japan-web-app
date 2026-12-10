@@ -76,7 +76,7 @@ export function CompareButton({
         {added ? t('compare.added') : (text ?? t('compare.add'))}
       </button>
       {full && (
-        <span role="alert" className="mt-1 max-w-56 text-right text-xs font-medium text-coral-600">
+        <span role="alert" className="mt-1 max-w-56 text-right text-xs font-medium text-coral-800">
           {t('compare.full', { max: COMPARE_MAX })}
         </span>
       )}

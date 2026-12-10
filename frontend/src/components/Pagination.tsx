@@ -34,7 +34,8 @@ export function Pagination({ page, total, perPage, onPage }: Props) {
       </button>
       <ul className="flex gap-1">
         {numbers.map((n) => (
-          <li key={n}>
+          // Phones (360 px) only have room for the current page and its neighbours.
+          <li key={n} className={Math.abs(n - page) > 1 ? 'hidden sm:block' : undefined}>
             <button
               type="button"
               aria-current={n === page ? 'page' : undefined}

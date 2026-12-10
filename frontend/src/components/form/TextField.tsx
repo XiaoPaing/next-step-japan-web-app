@@ -31,7 +31,7 @@ export function TextField({ label, error, hint, id, className = '', ...input }: 
         {...input}
       />
       {error ? (
-        <p id={`${inputId}-error`} className="mt-1.5 text-sm text-coral-600">
+        <p id={`${inputId}-error`} className="mt-1.5 text-sm text-coral-800">
           {error}
         </p>
       ) : hint ? (

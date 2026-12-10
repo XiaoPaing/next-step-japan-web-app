@@ -200,7 +200,7 @@ export function OpenCampusPage() {
               <span className="size-2.5 rounded-sm bg-brand-600" aria-hidden="true" /> {t('home.calendar.openCampus')}
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-sm bg-coral-500" aria-hidden="true" /> {t('home.calendar.deadline')}
+              <span className="size-2.5 rounded-sm bg-coral-700" aria-hidden="true" /> {t('home.calendar.deadline')}
             </span>
             {view === 'month' && (
               <span className="flex items-center gap-1.5">
@@ -287,7 +287,7 @@ function MonthGrid({
               <span
                 key={`${item.kind}-${item.kind === 'openCampus' ? item.event.id : item.deadline.id}`}
                 aria-hidden="true"
-                className={`hidden truncate rounded px-1 py-0.5 text-[11px] font-semibold text-white sm:block ${item.kind === 'openCampus' ? 'bg-brand-600' : 'bg-coral-500'}`}
+                className={`hidden truncate rounded px-1 py-0.5 text-[11px] font-semibold text-white sm:block ${item.kind === 'openCampus' ? 'bg-brand-600' : 'bg-coral-700'}`}
               >
                 {item.kind === 'openCampus'
                   ? `${pickText(item.event.school.name_ja, item.event.school.name_en, lang).text} ${item.event.is_online ? t('calendar.onlineOc') : t('calendar.oc')}`
@@ -297,7 +297,7 @@ function MonthGrid({
             {items.length > 0 && (
               <span aria-hidden="true" className="flex gap-0.5 sm:hidden">
                 {items.slice(0, 3).map((item, n) => (
-                  <span key={n} className={`size-1.5 rounded-full ${item.kind === 'openCampus' ? 'bg-brand-600' : 'bg-coral-500'}`} />
+                  <span key={n} className={`size-1.5 rounded-full ${item.kind === 'openCampus' ? 'bg-brand-600' : 'bg-coral-700'}`} />
                 ))}
               </span>
             )}

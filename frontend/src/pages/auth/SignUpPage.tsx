@@ -144,7 +144,7 @@ export function SignUpPage() {
             </span>
           </label>
           {errors.agree_privacy && (
-            <p className="mt-1.5 text-sm text-coral-600">{errors.agree_privacy}</p>
+            <p className="mt-1.5 text-sm text-coral-800">{errors.agree_privacy}</p>
           )}
         </div>
 

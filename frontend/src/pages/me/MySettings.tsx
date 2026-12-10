@@ -168,7 +168,7 @@ function Card({ title, children, danger = false }: { title: string; children: Re
   const id = useId()
   return (
     <div className={`card p-5 ${danger ? 'border-coral-500/50' : ''}`} role="group" aria-labelledby={id}>
-      <h3 id={id} className={`text-lg ${danger ? 'text-coral-600' : ''}`}>
+      <h3 id={id} className={`text-lg ${danger ? 'text-coral-800' : ''}`}>
         {title}
       </h3>
       <div className="mt-3">{children}</div>
@@ -243,7 +243,7 @@ function ProfileForm({ user }: { user: User }) {
           <span aria-live="polite" className="text-sm">
             {save.isSuccess && <span className="text-brand-700">{t('account.saved')}</span>}
             {save.isError && Object.keys(errors).length === 0 && (
-              <span className="text-coral-600">{errorMessage(save.error, t)}</span>
+              <span className="text-coral-800">{errorMessage(save.error, t)}</span>
             )}
           </span>
         </div>
@@ -273,7 +273,7 @@ function DeleteAccount() {
     <Card title={t('account.deleteTitle')} danger>
       <p className="text-sm">{t('account.deleteExplain')}</p>
       {!open ? (
-        <button type="button" className="btn-outline mt-4 border-coral-500 text-coral-600" onClick={() => setOpen(true)}>
+        <button type="button" className="btn-outline mt-4 border-coral-500 text-coral-800" onClick={() => setOpen(true)}>
           {t('account.deleteButton')}
         </button>
       ) : (
@@ -284,7 +284,7 @@ function DeleteAccount() {
             remove.mutate()
           }}
         >
-          <p className="flex items-start gap-2 text-sm font-semibold text-coral-600">
+          <p className="flex items-start gap-2 text-sm font-semibold text-coral-800">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {t('account.deleteWarning')}
           </p>
           <PasswordField
@@ -295,7 +295,7 @@ function DeleteAccount() {
             error={remove.isError ? errorMessage(remove.error, t) : undefined}
           />
           <div className="flex flex-wrap gap-3">
-            <button type="submit" className="btn bg-coral-600 text-white hover:bg-coral-500" disabled={!password || remove.isPending}>
+            <button type="submit" className="btn bg-coral-700 text-white hover:bg-coral-800" disabled={!password || remove.isPending}>
               {remove.isPending && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
               {t('account.deleteConfirm')}
             </button>

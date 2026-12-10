@@ -19,7 +19,7 @@ export function StatusChip({ status }: { status: Status }) {
   const style = {
     draft: 'bg-page text-muted',
     published: 'bg-emerald-50 text-emerald-700',
-    archived: 'bg-coral-50 text-coral-600',
+    archived: 'bg-coral-50 text-coral-800',
   }[status]
   return <span className={`chip ${style}`}>{t(`admin.status.${status}`)}</span>
 }
@@ -172,7 +172,7 @@ export function RecordActions({
           )}
           <button
             type="button"
-            className="btn-outline text-coral-600"
+            className="btn-outline text-coral-800"
             disabled={run.isPending}
             onClick={() => window.confirm(t('admin.publish.confirmUnpublish')) && run.mutate('unpublish')}
           >
@@ -201,7 +201,7 @@ export function RecordActions({
         </>
       )}
       {message && (
-        <p role={message.tone === 'error' ? 'alert' : 'status'} className={message.tone === 'error' ? 'text-coral-600' : 'text-emerald-700'}>
+        <p role={message.tone === 'error' ? 'alert' : 'status'} className={message.tone === 'error' ? 'text-coral-800' : 'text-emerald-700'}>
           {message.text}
         </p>
       )}

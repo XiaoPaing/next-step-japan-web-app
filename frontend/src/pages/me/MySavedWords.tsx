@@ -108,7 +108,7 @@ function SavedWordRow({ word }: { word: SavedWord }) {
         onClick={() => toggle.mutate({ target: { jp_item_id: word.jp_item_id ?? 0 }, savedId: word.id })}
         aria-label={t('savedWords.remove', { word: word.word })}
         title={t('jp.unsaveTitle')}
-        className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-muted hover:border-coral-500 hover:text-coral-600"
+        className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-muted hover:border-coral-500 hover:text-coral-800"
       >
         <Trash2 className="size-4" aria-hidden="true" />
       </button>

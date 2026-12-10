@@ -199,7 +199,7 @@ function SchoolView({ school }: { school: SchoolDetail }) {
                         className={
                           'inline-flex items-center gap-1 rounded-full border px-4 py-2 text-sm font-medium transition-colors ' +
                           (active
-                            ? 'border-coral-500 bg-coral-500 text-white'
+                            ? 'border-coral-700 bg-coral-700 text-white'
                             : 'border-line bg-white hover:border-coral-500')
                         }
                       >

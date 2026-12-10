@@ -39,7 +39,7 @@ export function SaveWordButton({ target, word, size = 'md' }: { target: SaveTarg
       title={status === 'signedIn' ? (on ? t('jp.unsaveTitle') : t('jp.saveTitle')) : t('jp.signInToSave')}
       className={
         `grid ${box} shrink-0 place-items-center rounded-lg border transition-colors ` +
-        (on ? 'border-coral-100 bg-coral-100 text-coral-600' : 'border-line bg-white text-muted hover:border-coral-500 hover:text-coral-600')
+        (on ? 'border-coral-100 bg-coral-100 text-coral-800' : 'border-line bg-white text-muted hover:border-coral-500 hover:text-coral-800')
       }
     >
       <Star className={`size-4 ${on ? 'fill-current' : ''}`} aria-hidden="true" />

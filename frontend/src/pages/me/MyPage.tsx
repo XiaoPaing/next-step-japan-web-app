@@ -126,7 +126,7 @@ function FavoritesList({ favorites }: { favorites?: Favorite[] }) {
 
   return (
     <>
-      <div className="mt-4 flex gap-1 overflow-x-auto border-b border-line" role="tablist" aria-label={t('favorites.title')}>
+      <div className="relative mt-4 flex gap-1 overflow-x-auto border-b border-line" role="tablist" aria-label={t('favorites.title')}>
         {TABS.map((key) => {
           const count = favorites?.filter((f) => key === 'all' || f.target_type === key).length
           return (
@@ -242,7 +242,7 @@ function FavoriteRow({ favorite }: { favorite: Favorite }) {
   return (
     <li className="card group relative flex items-center gap-4 p-4 transition-shadow hover:shadow-md">
       <span
-        className={`grid size-11 shrink-0 place-items-center rounded-xl text-lg font-bold ${type === 'scholarship' ? 'bg-coral-100 text-coral-600' : 'bg-brand-50 text-brand-600'}`}
+        className={`grid size-11 shrink-0 place-items-center rounded-xl text-lg font-bold ${type === 'scholarship' ? 'bg-coral-100 text-coral-800' : 'bg-brand-50 text-brand-600'}`}
         aria-hidden="true"
       >
         {mark}

@@ -290,11 +290,11 @@ function TopicEditor({ date, topic, onDone }: { date: string; topic?: AdminHotTo
           )}
           {topic &&
             (confirmDelete ? (
-              <button type="button" className="ml-auto font-semibold text-coral-600 hover:underline" onClick={() => action.mutate('delete')}>
+              <button type="button" className="ml-auto font-semibold text-coral-800 hover:underline" onClick={() => action.mutate('delete')}>
                 {t('admin.hotTopics.reallyDelete')}
               </button>
             ) : (
-              <button type="button" className="ml-auto text-sm font-semibold text-muted hover:text-coral-600" onClick={() => setConfirmDelete(true)}>
+              <button type="button" className="ml-auto text-sm font-semibold text-muted hover:text-coral-800" onClick={() => setConfirmDelete(true)}>
                 {t('admin.hotTopics.delete')}
               </button>
             ))}

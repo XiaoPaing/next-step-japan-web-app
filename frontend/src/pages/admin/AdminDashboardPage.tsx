@@ -108,7 +108,7 @@ function JobsCard({ stats, lang, loadedAt }: { stats: AdminStats; lang: 'en' | '
           const state = job.last_run_at === null ? 'never' : job.last_ok === false ? 'failed' : late ? 'late' : 'ok'
           const tone = {
             ok: 'bg-emerald-50 text-emerald-700',
-            failed: 'bg-coral-50 text-coral-600',
+            failed: 'bg-coral-50 text-coral-800',
             late: 'bg-amber-50 text-amber-700',
             never: 'bg-page text-muted',
           }[state]
@@ -206,7 +206,7 @@ function StaleCard({ stats, lang }: { stats: AdminStats; lang: 'en' | 'ja' }) {
                 </li>
               ))}
           </ul>
-          <div className="mt-3 overflow-x-auto">
+          <div className="relative mt-3 overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-sm">
               <thead className="border-b border-line text-xs text-muted">
                 <tr>
@@ -226,7 +226,7 @@ function StaleCard({ stats, lang }: { stats: AdminStats; lang: 'en' | 'ja' }) {
                     </td>
                     <td className="py-2 pr-3 text-muted">{t(`admin.dashboard.kind.${item.kind}`)}</td>
                     <td className="py-2 pr-3 whitespace-nowrap">
-                      {item.last_verified_at ? formatDate(item.last_verified_at, lang) : <span className="text-coral-600">{t('admin.dashboard.never')}</span>}
+                      {item.last_verified_at ? formatDate(item.last_verified_at, lang) : <span className="text-coral-800">{t('admin.dashboard.never')}</span>}
                     </td>
                     <td className="py-2 text-right">
                       <Link to={item.edit_path} className="font-semibold text-brand-600 hover:underline">
@@ -270,7 +270,7 @@ function ImportsCard({ lang }: { lang: 'en' | 'ja' }) {
               <span
                 className={
                   'chip ' +
-                  (job.status === 'failed' || job.rows_failed > 0 ? 'bg-coral-50 text-coral-600' : job.status === 'running' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700')
+                  (job.status === 'failed' || job.rows_failed > 0 ? 'bg-coral-50 text-coral-800' : job.status === 'running' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700')
                 }
               >
                 {t(`admin.dashboard.importState.${job.status}`)}

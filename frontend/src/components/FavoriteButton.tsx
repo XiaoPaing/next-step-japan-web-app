@@ -54,8 +54,8 @@ export function FavoriteButton({
       className={
         `relative z-10 grid ${box} shrink-0 place-items-center rounded-xl border transition-colors ` +
         (on
-          ? 'border-coral-100 bg-coral-100 text-coral-600'
-          : 'border-line bg-white text-muted hover:border-coral-500 hover:text-coral-600') +
+          ? 'border-coral-100 bg-coral-100 text-coral-800'
+          : 'border-line bg-white text-muted hover:border-coral-500 hover:text-coral-800') +
         ` ${className}`
       }
     >

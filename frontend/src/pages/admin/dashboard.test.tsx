@@ -46,7 +46,8 @@ describe('Admin dashboard', () => {
   it('shows what needs attention, with links', async () => {
     await renderDashboard()
     const todo = await screen.findByRole('region', { name: 'Needs attention' })
-    expect(within(todo).getByRole('link', { name: /Reported comments\s*1/ })).toHaveAttribute('href', '/admin/reports')
+    // The counts come from a second request (/admin/summary), so wait for them.
+    expect(await within(todo).findByRole('link', { name: /Reported comments\s*1/ })).toHaveAttribute('href', '/admin/reports')
     expect(within(todo).getByRole('link', { name: /Today’s hot topic drafts\s*3/ })).toHaveAttribute('href', '/admin/hot-topics')
     expect(within(todo).getByRole('link', { name: /Changes waiting for review\s*2/ })).toBeInTheDocument()
   })

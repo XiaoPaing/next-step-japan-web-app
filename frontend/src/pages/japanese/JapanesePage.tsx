@@ -98,7 +98,7 @@ export function JapanesePage() {
                 onClick={() => choose({ level: l })}
                 className={
                   'rounded-xl border px-5 py-2.5 text-sm font-bold transition-colors ' +
-                  (level === l ? 'border-coral-500 bg-coral-500' : 'border-white/20 hover:bg-white/10')
+                  (level === l ? 'border-coral-700 bg-coral-700' : 'border-white/20 hover:bg-white/10')
                 }
               >
                 {l}
@@ -162,7 +162,7 @@ export function JapanesePage() {
           </p>
         </section>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <HotTopics />
           <SavedCard />
         </aside>
@@ -413,15 +413,17 @@ function TopicPanel({ topic, open, onToggle }: { topic: HotTopic; open: boolean;
           <ul className="mt-3 space-y-2">
             {topic.vocab.map((v) => (
               <li key={v.id} className="flex items-center gap-2 rounded-xl bg-page px-3 py-2 text-sm">
-                <span lang="ja" className="font-bold">
+                {/* The word and reading never shrink (kanji broke onto separate lines at 360 px);
+                    only the meaning gets shorter, with "…". */}
+                <span lang="ja" className="shrink-0 font-bold">
                   {v.word}
                 </span>
                 {v.reading && v.reading !== v.word && (
-                  <span lang="ja" className="text-xs text-muted">
+                  <span lang="ja" className="shrink-0 text-xs text-muted">
                     {v.reading}
                   </span>
                 )}
-                <span lang="en" className="ml-auto truncate text-right">
+                <span lang="en" className="ml-auto min-w-0 truncate text-right">
                   {v.meaning_en}
                 </span>
                 {v.jlpt_level && <span className="chip bg-brand-50 text-brand-700">{v.jlpt_level}</span>}

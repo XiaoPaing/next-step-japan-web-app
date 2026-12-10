@@ -82,7 +82,7 @@ export function AdminUsersPage() {
       </form>
 
       {users.isError && <Alert tone="error">{errorMessage(users.error, t)}</Alert>}
-      <div className="card mt-6 overflow-x-auto">
+      <div className="card relative mt-6 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="border-b border-line text-xs text-muted uppercase">
             <tr>
@@ -141,7 +141,7 @@ function UserRow({ row }: { row: AdminUserRow }) {
           {row.email}
           {!row.email_verified && ` · ${t('admin.users.unverified')}`}
         </p>
-        {change.isError && <p className="mt-1 text-xs text-coral-600">{errorMessage(change.error, t)}</p>}
+        {change.isError && <p className="mt-1 text-xs text-coral-800">{errorMessage(change.error, t)}</p>}
       </td>
       <td className="px-4 py-3">{t(`role.${row.role}`)}</td>
       <td className="px-4 py-3">{row.is_active ? t('admin.users.active') : t('admin.users.inactive')}</td>
@@ -159,7 +159,7 @@ function UserRow({ row }: { row: AdminUserRow }) {
             </button>
             <button
               type="button"
-              className={'btn-outline px-3 py-1.5 text-xs ' + (row.is_active ? 'hover:text-coral-600' : '')}
+              className={'btn-outline px-3 py-1.5 text-xs ' + (row.is_active ? 'hover:text-coral-800' : '')}
               disabled={change.isPending}
               onClick={() => change.mutate({ is_active: !row.is_active })}
             >

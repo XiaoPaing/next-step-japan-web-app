@@ -8,6 +8,7 @@ import { useAdminSummary } from '@/lib/admin'
 
 import { LanguageSwitch } from './LanguageSwitch'
 import { LogoMark } from './Logo'
+import { SkipLink } from './SkipLink'
 
 interface Item {
   to: string
@@ -65,7 +66,7 @@ export function AdminLayout() {
           >
             {t(item.labelKey)}
             {item.badge ? (
-              <span className="rounded-full bg-coral-500 px-2 py-0.5 text-xs font-bold text-white">
+              <span className="rounded-full bg-coral-700 px-2 py-0.5 text-xs font-bold text-white">
                 {item.badge}
               </span>
             ) : null}
@@ -98,6 +99,7 @@ export function AdminLayout() {
 
   return (
     <div className="min-h-dvh bg-page md:flex">
+      <SkipLink />
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 bg-navy-900 p-4 md:flex">
         {brand}
@@ -125,7 +127,9 @@ export function AdminLayout() {
         <div className="flex justify-end px-4 pt-4 sm:px-6 lg:px-8">
           <LanguageSwitch />
         </div>
-        <Outlet />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Outlet />
+        </main>
       </div>
     </div>
   )

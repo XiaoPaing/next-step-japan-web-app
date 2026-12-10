@@ -189,7 +189,7 @@ function CommentItem({ comment, target, id }: { comment: Comment; target: Commen
           </p>
           {mode === 'idle' &&
             (comment.is_mine ? (
-              <button type="button" className="rounded-lg border border-line px-2.5 py-1 text-xs text-muted hover:text-coral-600" onClick={() => setMode('delete')}>
+              <button type="button" className="rounded-lg border border-line px-2.5 py-1 text-xs text-muted hover:text-coral-800" onClick={() => setMode('delete')}>
                 {t('comments.delete')}
               </button>
             ) : comment.reported ? (
@@ -210,7 +210,7 @@ function CommentItem({ comment, target, id }: { comment: Comment; target: Commen
         {mode === 'delete' && (
           <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
             <span>{t('comments.reallyDelete')}</span>
-            <button type="button" className="font-semibold text-coral-600 hover:underline" onClick={() => remove.mutate(comment.id)} disabled={remove.isPending}>
+            <button type="button" className="font-semibold text-coral-800 hover:underline" onClick={() => remove.mutate(comment.id)} disabled={remove.isPending}>
               {t('comments.delete')}
             </button>
             <button type="button" className="text-muted hover:underline" onClick={() => setMode('idle')}>

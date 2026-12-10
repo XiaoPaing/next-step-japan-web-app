@@ -163,7 +163,7 @@ function ChangeSetCard({
         )}
       </div>
 
-      <div className="mt-4 overflow-x-auto">
+      <div className="relative mt-4 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="border-b border-line">
             <tr>
@@ -238,7 +238,7 @@ function ProposalLine({
       <td className="px-3 py-3 text-muted">
         <span className="line-through">{show(row.old_value)}</span>
         {reviewable && changedSince && (
-          <p className="mt-1 flex items-start gap-1 text-xs text-coral-600">
+          <p className="mt-1 flex items-start gap-1 text-xs text-coral-800">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
             {t('admin.review.changedSince', { value: show(row.current_value) })}
           </p>
@@ -282,7 +282,7 @@ function ProposalLine({
               )}
               <button
                 type="button"
-                className="rounded-lg p-2 text-coral-600 hover:bg-coral-50"
+                className="rounded-lg p-2 text-coral-800 hover:bg-coral-50"
                 aria-label={t('admin.review.reject', { field: fieldLabel })}
                 disabled={busy}
                 onClick={() => onAction('reject', [row.id])}

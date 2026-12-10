@@ -62,7 +62,7 @@ function PendingNote({ field, value, context }: { field: FieldDef; value: unknow
   const lang = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
   return (
     <p className="mt-1.5 flex items-start gap-1.5 rounded-lg bg-coral-50 px-2.5 py-1.5 text-xs text-ink">
-      <Clock className="mt-0.5 size-3.5 shrink-0 text-coral-600" aria-hidden="true" />
+      <Clock className="mt-0.5 size-3.5 shrink-0 text-coral-800" aria-hidden="true" />
       <span>
         <strong>{t('admin.waitingForReview')}:</strong>{' '}
         {displayValue(field, field.name, value, t, lang, context)}
@@ -94,12 +94,12 @@ function FieldInput({
   const label = (
     <>
       {t(`adminField.${field.name}`)}
-      {field.required && <span className="text-coral-600"> *</span>}
+      {field.required && <span className="text-coral-800"> *</span>}
     </>
   )
   const describedBy = error ? `${id}-error` : field.hintKey ? `${id}-hint` : undefined
   const below = error ? (
-    <p id={`${id}-error`} className="mt-1 text-xs text-coral-600">
+    <p id={`${id}-error`} className="mt-1 text-xs text-coral-800">
       {error}
     </p>
   ) : field.hintKey ? (

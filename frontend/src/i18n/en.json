@@ -622,6 +622,7 @@
     "sent": "Sent! Check your inbox."
   },
   "common": {
+    "skipToContent": "Skip to main content",
     "jaOnly": "JA only",
     "noData": "No data",
     "lastChecked": "Last checked",

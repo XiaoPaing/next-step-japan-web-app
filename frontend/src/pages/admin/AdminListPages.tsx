@@ -79,7 +79,7 @@ export function AdminSchoolsPage() {
       </div>
       <Toolbar {...filters} searchLabel={t('admin.searchSchools')} />
 
-      <div className="card mt-4 overflow-x-auto">
+      <div className="card relative mt-4 overflow-x-auto">
         {list.isError ? (
           <div className="p-4">
             <Alert tone="error">{errorMessage(list.error, t)}</Alert>
@@ -142,7 +142,7 @@ export function AdminScholarshipsPage() {
       </div>
       <Toolbar {...filters} searchLabel={t('admin.searchScholarships')} />
 
-      <div className="card mt-4 overflow-x-auto">
+      <div className="card relative mt-4 overflow-x-auto">
         {list.isError ? (
           <div className="p-4">
             <Alert tone="error">{errorMessage(list.error, t)}</Alert>

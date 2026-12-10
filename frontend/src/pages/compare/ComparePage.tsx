@@ -165,7 +165,7 @@ export function ComparePage() {
       ) : (
         <>
           <p className="mt-6 text-sm text-muted">{t('compare.selected', { count: items.length, max: COMPARE_MAX })}</p>
-          <div className="card mt-2 overflow-x-auto">
+          <div className="card relative mt-2 overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-sm">
               <caption className="sr-only">{t(`compare.heading.${type}`)}</caption>
               <thead>
@@ -211,7 +211,7 @@ export function ComparePage() {
                     <tr key={row.key} className={`border-b border-line last:border-0 ${differs && highlight ? 'bg-coral-100/40' : ''}`}>
                       <th scope="row" className="p-4 text-left align-top font-semibold">
                         {row.label}
-                        {differs && <span className="chip ml-2 bg-coral-100 text-[10px] text-coral-600">{t('compare.differs')}</span>}
+                        {differs && <span className="chip ml-2 bg-coral-100 text-[10px] text-coral-800">{t('compare.differs')}</span>}
                       </th>
                       {values.map((value, i) => (
                         <td key={items[i].id} className={`p-4 align-top ${value === null ? 'text-muted' : 'font-medium'}`}>

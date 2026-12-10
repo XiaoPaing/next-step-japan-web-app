@@ -14,7 +14,7 @@ export function Alert({ tone, children }: { tone: 'error' | 'success'; children:
       className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${styles}`}
     >
       <Icon
-        className={`mt-0.5 size-5 shrink-0 ${tone === 'error' ? 'text-coral-600' : 'text-emerald-600'}`}
+        className={`mt-0.5 size-5 shrink-0 ${tone === 'error' ? 'text-coral-800' : 'text-emerald-600'}`}
         aria-hidden="true"
       />
       <div>{children}</div>

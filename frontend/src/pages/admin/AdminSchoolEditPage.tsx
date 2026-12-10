@@ -202,7 +202,7 @@ function CampusesCard({ school }: { school: AdminSchool }) {
         </button>
       </form>
       {(add.isError || remove.isError) && (
-        <p className="mt-2 text-sm text-coral-600">{errorMessage(add.error ?? remove.error, t)}</p>
+        <p className="mt-2 text-sm text-coral-800">{errorMessage(add.error ?? remove.error, t)}</p>
       )}
     </section>
   )

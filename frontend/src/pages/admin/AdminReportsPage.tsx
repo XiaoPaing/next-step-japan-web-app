@@ -79,7 +79,7 @@ function ReportCard({ item, open }: { item: ReportedComment; open: boolean }) {
         <span
           className={
             'chip ' +
-            (item.status === 'visible' ? 'bg-emerald-50 text-emerald-700' : item.status === 'hidden' ? 'bg-amber-50 text-amber-700' : 'bg-coral-50 text-coral-600')
+            (item.status === 'visible' ? 'bg-emerald-50 text-emerald-700' : item.status === 'hidden' ? 'bg-amber-50 text-amber-700' : 'bg-coral-50 text-coral-800')
           }
         >
           {t(`admin.reports.status.${item.status}`)}
@@ -120,11 +120,11 @@ function ReportCard({ item, open }: { item: ReportedComment; open: boolean }) {
         )}
         {item.status !== 'deleted' &&
           (confirmDelete ? (
-            <button type="button" className="ml-auto font-semibold text-coral-600 hover:underline" onClick={() => decide.mutate('delete')}>
+            <button type="button" className="ml-auto font-semibold text-coral-800 hover:underline" onClick={() => decide.mutate('delete')}>
               {t('admin.reports.reallyDelete')}
             </button>
           ) : (
-            <button type="button" className="ml-auto text-sm font-semibold text-muted hover:text-coral-600" onClick={() => setConfirmDelete(true)}>
+            <button type="button" className="ml-auto text-sm font-semibold text-muted hover:text-coral-800" onClick={() => setConfirmDelete(true)}>
               {t('admin.reports.delete')}
             </button>
           ))}

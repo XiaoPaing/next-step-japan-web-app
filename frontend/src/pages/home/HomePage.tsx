@@ -90,7 +90,10 @@ function Hero({ schools }: { schools: SchoolCard[] }) {
     navigate(`/schools${params.size ? `?${params}` : ''}`)
   }
 
-  const select = 'w-full bg-transparent text-sm font-semibold outline-none'
+  // py-1: a taller tap target on phones. The select hides its own outline, so the
+  // box around it shows the focus ring instead (keyboard users must see where they are).
+  const select = 'w-full bg-transparent py-1 text-sm font-semibold outline-none'
+  const selectBox = 'rounded-xl bg-page px-3 py-2 focus-within:ring-2 focus-within:ring-brand-500'
   const popular = [
     { to: '/schools?field=it&prefecture=tokyo', label: t('home.popular.itTokyo') },
     { to: '/schools?no_eju=true', label: t('home.popular.noEju') },
@@ -115,7 +118,7 @@ function Hero({ schools }: { schools: SchoolCard[] }) {
 
         <form onSubmit={search} role="search" aria-label={t('home.search.label')} className="card mt-8 p-3">
           <div className="grid gap-2 sm:grid-cols-3">
-            <label className="rounded-xl bg-page px-3 py-2">
+            <label className={selectBox}>
               <span className="block text-xs text-muted">{t('home.search.type')}</span>
               <select value={type} onChange={(e) => setType(e.target.value)} className={select}>
                 <option value="">{t('home.search.allTypes')}</option>
@@ -126,7 +129,7 @@ function Hero({ schools }: { schools: SchoolCard[] }) {
                 ))}
               </select>
             </label>
-            <label className="rounded-xl bg-page px-3 py-2">
+            <label className={selectBox}>
               <span className="block text-xs text-muted">{t('schools.region')}</span>
               <select value={region} onChange={(e) => setRegion(e.target.value)} className={select}>
                 <option value="">{t('home.search.anywhere')}</option>
@@ -137,7 +140,7 @@ function Hero({ schools }: { schools: SchoolCard[] }) {
                 ))}
               </select>
             </label>
-            <label className="rounded-xl bg-page px-3 py-2">
+            <label className={selectBox}>
               <span className="block text-xs text-muted">{t('schools.field')}</span>
               <select value={field} onChange={(e) => setField(e.target.value)} className={select}>
                 <option value="">{t('home.search.allFields')}</option>
@@ -195,7 +198,7 @@ function HeroVisual({ schools }: { schools: SchoolCard[] }) {
                 {prefectureName(school.prefecture, meta.data, lang)} · {t(`ownership.${school.ownership}`)}
               </p>
             </div>
-            <span className="grid size-8 place-items-center rounded-lg bg-coral-100 text-coral-600">
+            <span className="grid size-8 place-items-center rounded-lg bg-coral-100 text-coral-800">
               <Heart className="size-4 fill-current" />
             </span>
           </div>
@@ -284,7 +287,7 @@ function Features() {
     { key: 'search', icon: <Search className="size-5" />, tone: 'bg-brand-50 text-brand-600' },
     { key: 'compare', icon: <Columns2 className="size-5" />, tone: 'bg-brand-50 text-brand-600' },
     { key: 'dates', icon: <CalendarDays className="size-5" />, tone: 'bg-brand-50 text-brand-600' },
-    { key: 'japanese', icon: <span className="text-lg font-bold">あ</span>, tone: 'bg-coral-100 text-coral-600' },
+    { key: 'japanese', icon: <span className="text-lg font-bold">あ</span>, tone: 'bg-coral-100 text-coral-800' },
   ]
   return (
     <section className="container-page py-16" aria-labelledby="features">
@@ -323,7 +326,7 @@ function HowItWorks() {
         <ol className="grid gap-3 sm:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s} className={`rounded-2xl p-5 ${i === 2 ? 'bg-navy-900 text-white' : 'bg-white'}`}>
-              <span className={`grid size-7 place-items-center rounded-lg text-sm font-bold text-white ${i === 2 ? 'bg-coral-500' : 'bg-brand-600'}`}>
+              <span className={`grid size-7 place-items-center rounded-lg text-sm font-bold text-white ${i === 2 ? 'bg-coral-700' : 'bg-brand-600'}`}>
                 {i + 1}
               </span>
               <h3 className="mt-3 text-lg">{t(`home.how.${s}.title`)}</h3>
@@ -367,7 +370,7 @@ function JapaneseTeaser() {
                 onClick={() => setLevel(l)}
                 className={
                   'rounded-lg border px-4 py-2 text-sm font-bold ' +
-                  (level === l ? 'border-coral-500 bg-coral-500' : 'border-white/20 hover:bg-white/10')
+                  (level === l ? 'border-coral-700 bg-coral-700' : 'border-white/20 hover:bg-white/10')
                 }
               >
                 {l}
@@ -492,13 +495,14 @@ function NextOpenCampus({ school, lang }: { school: SchoolCard; lang: Language }
         <span className="text-[10px] font-bold leading-none text-brand-600">{month}</span>
         <span className="text-xl font-extrabold leading-tight">{day}</span>
       </div>
-      <div className="min-w-0 flex-1">
+      {/* basis-48: on a narrow phone the button moves to its own line instead of covering the name */}
+      <div className="min-w-0 flex-1 basis-48">
         <Link to={`/schools/${school.slug}`} className="font-bold hover:text-brand-600">
           {title}
         </Link>
         <p className="text-sm text-muted">{formatEventTime(start, null, lang)}</p>
       </div>
-      <a href={googleCalendarUrl({ title, start })} target="_blank" rel="noreferrer" className="btn-primary">
+      <a href={googleCalendarUrl({ title, start })} target="_blank" rel="noreferrer" className="btn-primary w-full sm:w-auto">
         {t('home.calendar.google')} <ExternalLink className="size-4" aria-hidden="true" />
       </a>
     </div>

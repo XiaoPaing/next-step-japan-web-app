@@ -86,7 +86,8 @@ export function SchoolSearchPage() {
           {panel}
         </aside>
 
-        <section aria-labelledby="results-heading" aria-busy={search.isFetching}>
+        {/* min-w-0: a grid column may shrink to the screen width (else the cards overflow at 360 px) */}
+        <section className="min-w-0" aria-labelledby="results-heading" aria-busy={search.isFetching}>
           <CompareTray type="school" />
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 id="results-heading" className="text-sm text-muted" aria-live="polite">

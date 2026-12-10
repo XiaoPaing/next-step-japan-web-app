@@ -29,6 +29,9 @@
   --color-coral-100: #ffe6dd;
   --color-coral-500: #ff7a59;
   --color-coral-600: #ef6240;
+  /* Darker coral for backgrounds behind white text: 4.9:1 contrast (WCAG AA needs 4.5) */
+  --color-coral-700: #c4462a;
+  --color-coral-800: #a63a20;
 
   /* Neutrals */
   --color-ink: #17163a; /* main text */
@@ -82,7 +85,7 @@
   @apply btn bg-brand-600 text-white hover:bg-brand-700;
 }
 @utility btn-accent {
-  @apply btn bg-coral-500 text-white hover:bg-coral-600;
+  @apply btn bg-coral-700 text-white hover:bg-coral-800;
 }
 @utility btn-outline {
   @apply btn border border-line bg-white text-ink hover:bg-page;

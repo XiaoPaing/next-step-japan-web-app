@@ -17,14 +17,14 @@ export function VerifyEmailBanner() {
   return (
     <div className="border-b border-coral-100 bg-coral-50">
       <div className="container-page flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-sm">
-        <MailWarning className="size-4 shrink-0 text-coral-600" aria-hidden="true" />
+        <MailWarning className="size-4 shrink-0 text-coral-800" aria-hidden="true" />
         <span>{t('verifyBanner.text', { email: user.email })}</span>
         {resend.isSuccess ? (
           <span role="status" className="font-semibold">
             {t('verifyBanner.sent')}
           </span>
         ) : resend.isError ? (
-          <span role="alert" className="font-semibold text-coral-600">
+          <span role="alert" className="font-semibold text-coral-800">
             {errorMessage(resend.error, t)}
           </span>
         ) : (

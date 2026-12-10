@@ -44,7 +44,7 @@ export function PasswordField({ label, error, hint, id, ...input }: PasswordFiel
         </button>
       </div>
       {error ? (
-        <p id={`${inputId}-error`} className="mt-1.5 text-sm text-coral-600">
+        <p id={`${inputId}-error`} className="mt-1.5 text-sm text-coral-800">
           {error}
         </p>
       ) : hint ? (
