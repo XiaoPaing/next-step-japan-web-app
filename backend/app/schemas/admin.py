@@ -326,6 +326,9 @@ class ProposalRow(Schema):
     old_value = fields.Raw(allow_none=True)
     new_value = fields.Raw(allow_none=True)
     source = fields.String()
+    evidence_url = fields.String(
+        allow_none=True, metadata={"description": "Page where the new value can be checked"}
+    )
     status = fields.String()
     created_by_name = fields.String(allow_none=True)
     created_at = fields.DateTime()

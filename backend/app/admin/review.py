@@ -148,6 +148,7 @@ def request_publish(table: str, obj, admin: User, include_children: bool) -> tup
                 old_value=str(record.status),
                 new_value=PublishStatus.PUBLISHED.value,
                 source=ProposalSource.ADMIN_EDIT,
+                evidence_url=getattr(record, "source_url", None),
                 created_by=admin.id,
             )
         )

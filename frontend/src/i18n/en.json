@@ -396,6 +396,12 @@
         "approved": "Approved",
         "rejected": "Rejected"
       },
+      "checkSource": "Check on the official page",
+      "source": {
+        "admin_edit": "Admin edit",
+        "csv": "CSV import",
+        "crawler": "Found automatically"
+      },
       "reviewed": "reviewed",
       "rejectAll": "Reject all",
       "approveAll_one": "Approve {{count}} change",

@@ -126,7 +126,10 @@ export interface ProposalRow {
   field: string
   old_value: unknown
   new_value: unknown
+  /** admin_edit, csv or crawler (found automatically) */
   source: string
+  /** The official page where the new value can be checked */
+  evidence_url: string | null
   status: string
   created_by_name: string | null
   created_at: string

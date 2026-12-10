@@ -111,6 +111,8 @@ def save(
         return SaveResult(applied=True, changed_fields=changed)
 
     change_set_id = str(uuid.uuid4())
+    # Where the reviewer can check the values: the page sent with the change, else the record's.
+    evidence_url = data.get("source_url") or getattr(obj, "source_url", None)
     for key in changed:
         # A newer edit of the same field replaces an older one nobody has reviewed yet.
         db.session.execute(
@@ -130,6 +132,7 @@ def save(
                 old_value=old.get(key),
                 new_value=new[key],
                 source=source,
+                evidence_url=evidence_url,
                 import_job_id=import_job_id,
                 created_by=admin.id,
             )

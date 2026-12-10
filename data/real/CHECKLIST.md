@@ -159,3 +159,21 @@ Photos are linked from each school's **official website** (not copied), and the 
 | 6 | 東京工科大学 外国人留学生スカラシップ制度 | School | Claude (site read 2026-12-08) | ☐ |
 | 9 | 大阪大学 授業料免除 | School | | ☐ |
 | 10 | 九州大学 授業料免除 | School | | ☐ |
+
+## Batch D: data from the team's previous project (2026-12-10)
+
+Source: the previous project's checked files (`D:\Nxt\backend\school_data\*.json`, checked by the team on 2026-11-12, using each school's official site plus shingakunet.com and passnavi.obunsha.co.jp). Claude converted them with a script; nothing was typed by hand.
+
+**11 new schools**: 立教, 立命館, 関西学院, 京都先端科学, APU, 名古屋, 東北, 北海道, 大阪モード学園, 山野美容芸術短期大学, 京都光華短期大学部. That is 22 campuses and 216 majors, one per 学科 (or コース), with fees, years and campus.
+- Fees follow this file's rule: `tuition_yearly` = first-year total minus the entrance fee. For the national universities (and 立命館, APU), the old data gave yearly tuition, which is used as is.
+- `field` (the subject group) was chosen by keywords in the 学科 name. Please glance over it.
+- `degree`: universities `bachelor`, junior colleges `associate`. For 専門学校 it is blank (the data doesn't say 専門士 / 高度専門士).
+- A 学科 taught on more than one campus has no single campus; its campuses are listed in the description.
+- Left out: 実践女子大学短期大学部 (the old data says it no longer takes students).
+- `source_url` is the school's top page: the old data names the sites it used but not the exact pages.
+
+**8 schools NxtStep already had** (早稲田, 明治, 東洋, 九州, 日本工学院, HAL東京, 文化服装学院, 大阪女学院): **only blank cells were filled** (214 cells: fees, years, campus), and 6 missing campuses were added. No existing value was changed. A faculty row (e.g. 早稲田 政治経済学部) was filled only where all its 学科 have the same value. For 日本工学院, only 蒲田 rows were used: the old data also has the 北海道 campus, which is a separate school.
+
+**Not added** (the old data has them, NxtStep doesn't, so a decision is needed): 東洋 evening (イブニングコース) 学科, HAL東京 evening courses, 文化服装学院 Ⅱ部 (evening), 日本工学院's other 蒲田 courses, and 大阪女学院's three コース (folded into its one 学科).
+
+**Scholarships**: the old project's scholarship list was sample data (for example, a "Sample Regional Bank" loan, and a Kobe amount that was wrong), so it was not copied. Two of its schemes were checked on the official pages and added: APU 国際学生授業料減免制度（学部） and 神戸市留学生奨学金 (KICC). Not added: Atsumi (doctoral students only), "Waseda Tuition Waiver" (not on Waseda's site), and the fake loan.

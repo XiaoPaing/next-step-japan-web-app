@@ -396,6 +396,12 @@
         "approved": "承認済み",
         "rejected": "却下"
       },
+      "checkSource": "公式ページで確認",
+      "source": {
+        "admin_edit": "管理者の編集",
+        "csv": "CSVインポート",
+        "crawler": "自動で取得"
+      },
       "reviewed": "確認日",
       "rejectAll": "すべて却下",
       "approveAll_one": "{{count}}件を承認",

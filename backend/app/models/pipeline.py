@@ -60,6 +60,8 @@ class ChangeProposal(db.Model):
     old_value: Mapped[object | None] = mapped_column(JSONB)
     new_value: Mapped[object | None] = mapped_column(JSONB)
     source: Mapped[ProposalSource] = mapped_column(enum_column(ProposalSource), nullable=False)
+    # The page where the reviewer can check the new value (the official page it came from).
+    evidence_url: Mapped[str | None] = mapped_column(sa.String(500))
     import_job_id: Mapped[int | None] = mapped_column(
         sa.ForeignKey("import_jobs.id", ondelete="SET NULL")
     )

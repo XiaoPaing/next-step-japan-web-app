@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { AlertTriangle, Check, ExternalLink, Pencil, X } from 'lucide-react'
+import { AlertTriangle, ArrowUpRight, Check, ExternalLink, Pencil, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -135,18 +135,37 @@ function ChangeSetCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <ul className="space-y-0.5">
-            {records.map((r) => (
-              <li key={`${r.target_table}:${r.target_id}`}>
-                <Link
-                  to={recordLink(r.target_table, r.target_id)}
-                  className="inline-flex items-center gap-1 font-bold text-brand-700 hover:underline"
-                >
-                  {r.target_label} <ExternalLink className="size-3.5" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+            {records.map((r) => {
+              // The official page where the reviewer can compare the new values.
+              const evidence = rows.find(
+                (x) => x.target_table === r.target_table && x.target_id === r.target_id && x.evidence_url,
+              )?.evidence_url
+              return (
+                <li key={`${r.target_table}:${r.target_id}`} className="flex flex-wrap items-center gap-x-3">
+                  <Link
+                    to={recordLink(r.target_table, r.target_id)}
+                    className="inline-flex items-center gap-1 font-bold text-brand-700 hover:underline"
+                  >
+                    {r.target_label} <ExternalLink className="size-3.5" aria-hidden="true" />
+                  </Link>
+                  {evidence && (
+                    <a
+                      href={evidence}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline"
+                    >
+                      {t('admin.review.checkSource')} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </li>
+              )
+            })}
           </ul>
           <p className="mt-1 text-xs text-muted">
+            <span className={`chip mr-1 ${first.source === 'crawler' ? 'bg-amber-50 text-amber-700' : 'bg-page text-muted'}`}>
+              {t(`admin.review.source.${first.source}`)}
+            </span>
             {first.created_by_name} · {formatDate(first.created_at, lang)}
             {first.reviewed_at && ` · ${t('admin.review.reviewed')} ${formatDate(first.reviewed_at, lang)}`}
           </p>

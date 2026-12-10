@@ -13,7 +13,7 @@ function proposal(overrides: Partial<ProposalRow> = {}): ProposalRow {
   return {
     id: 1, change_set_id: 'set-1', target_table: 'majors', target_id: 2,
     target_label: 'Minato · Computer Science', field: 'tuition_yearly', old_value: 1380000,
-    new_value: 1400000, current_value: 1380000, source: 'admin_edit', status: 'pending',
+    new_value: 1400000, current_value: 1380000, source: 'admin_edit', evidence_url: null, status: 'pending',
     created_by_name: 'Admin Hset', created_at: '2026-11-30T00:00:00Z', reviewed_at: null,
     ...overrides,
   }
@@ -52,6 +52,16 @@ describe('Review changes', () => {
     expect(row).toHaveTextContent('1,380,000')
     expect(row).toHaveTextContent('1,400,000')
     expect(card).toHaveTextContent('Admin Hset')
+  })
+
+  it('links to the official page to check, and says the change was found automatically', async () => {
+    await renderReview([proposal({ source: 'crawler', evidence_url: 'https://minato.example.ac.jp/fees' })])
+
+    const card = await screen.findByRole('region', { name: 'Minato · Computer Science' })
+    const check = within(card).getByRole('link', { name: /Check on the official page/ })
+    expect(check).toHaveAttribute('href', 'https://minato.example.ac.jp/fees')
+    expect(check).toHaveAttribute('target', '_blank')
+    expect(card).toHaveTextContent('Found automatically')
   })
 
   it('approves one change', async () => {

@@ -490,3 +490,25 @@ def test_unknown_record_is_404(client, admin, catalog):
         "scholarships/99999",
     ):
         assert client.get(f"{A}/{path}", headers=admin).status_code == 404
+
+
+def test_each_change_links_to_the_page_where_it_can_be_checked(client, admin, db, catalog):
+    # A page sent with the change wins...
+    client.patch(
+        f"{A}/majors/{catalog.major.id}",
+        json={"tuition_yearly": 1_400_000, "source_url": "https://minato.example.ac.jp/fees"},
+        headers=admin,
+    )
+    items = client.get(f"{A}/proposals", headers=admin).get_json()["items"]
+    assert {i["evidence_url"] for i in items} == {"https://minato.example.ac.jp/fees"}
+
+    # ...otherwise the record's own source page is used.
+    db.session.get(School, catalog.school.id).source_url = "https://minato.example.ac.jp/about"
+    db.session.commit()
+    client.patch(f"{A}/schools/{catalog.school.id}", json={"name_en": "New"}, headers=admin)
+    school_change = next(
+        i
+        for i in client.get(f"{A}/proposals", headers=admin).get_json()["items"]
+        if i["target_table"] == "schools"
+    )
+    assert school_change["evidence_url"] == "https://minato.example.ac.jp/about"
