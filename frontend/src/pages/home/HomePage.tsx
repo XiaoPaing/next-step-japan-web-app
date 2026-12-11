@@ -205,9 +205,11 @@ function HeroVisual({ schools }: { schools: SchoolCard[] }) {
           <div className="mt-3 flex flex-wrap gap-1.5">
             <span className="chip bg-brand-50 text-brand-700">{t(`schoolType.${school.type}`)}</span>
             {school.jlpt_easiest && <span className="chip bg-brand-50 text-brand-700">JLPT {school.jlpt_easiest}</span>}
-            <span className="chip bg-brand-50 text-brand-700">
-              {school.eju_required ? t('schools.ejuRequired') : t('schools.noEju')}
-            </span>
+            {school.eju_required !== null && (
+              <span className="chip bg-brand-50 text-brand-700">
+                {school.eju_required ? t('schools.ejuRequired') : t('schools.noEju')}
+              </span>
+            )}
           </div>
           <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
             <div className="rounded-lg bg-page p-2">

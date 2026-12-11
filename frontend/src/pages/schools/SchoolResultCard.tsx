@@ -50,7 +50,7 @@ export function SchoolResultCard({ school, meta }: { school: SchoolCard; meta?: 
           {school.jlpt_easiest && (
             <li className="chip bg-brand-50 text-brand-700">JLPT {school.jlpt_easiest}</li>
           )}
-          {school.majors_count > 0 && (
+          {school.eju_required !== null && (
             <li className="chip bg-page text-ink">
               {school.eju_required ? t('schools.ejuRequired') : t('schools.noEju')}
             </li>

@@ -88,7 +88,7 @@ const SCHOOL: SchoolDetail = {
   }],
 }
 const MAJOR: MajorDetail = {
-  ...major, description_ja: null, description_en: null,
+  ...major, eju_required: false, description_ja: null, description_en: null,
   school: { id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato', prefecture: 'tokyo' },
   admissions: [{
     id: 100, year: 2027, name_ja: '私費外国人留学生入試', name_en: 'International admission',

@@ -110,6 +110,18 @@ describe('School page', () => {
     expect(await screen.findByText(/haven’t been entered yet/)).toBeInTheDocument()
   })
 
+  it('shows "EJU required" when an admin ticked it, even without admission details', async () => {
+    await renderApp('/schools/minato-intl', {
+      api: {
+        ...API,
+        'GET /majors/10': [200, majorDetail(10, 'International Business', { admissions: [], eju_required: true })],
+      },
+    })
+
+    expect(await screen.findByText(/haven’t been entered yet/)).toBeInTheDocument()
+    expect(screen.getByText('EJU required')).toBeInTheDocument()
+  })
+
   it('shows "not found" for an unknown or draft school', async () => {
     await renderApp('/schools/yokohama-it', {
       api: { 'GET /schools/yokohama-it': [404, { error: { code: 'not_found', message: 'School not found.' } }] },

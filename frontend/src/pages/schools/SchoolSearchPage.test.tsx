@@ -79,6 +79,14 @@ describe('Find your school', () => {
     expect(screen.getByText('1 school matches')).toBeInTheDocument()
   })
 
+  it('shows "No EJU" only when a route without EJU is known', async () => {
+    await renderSearch('/schools', page([card({ eju_required: false }), card({ id: 2, slug: 'unknown', eju_required: null })]))
+
+    const [known, unknown] = await screen.findAllByRole('article')
+    expect(within(known).getByText('No EJU')).toBeInTheDocument()
+    expect(unknown).not.toHaveTextContent(/EJU/)
+  })
+
   it('marks English-less names as "JA only"', async () => {
     await renderSearch('/schools', page([card({ name_en: null })]))
 

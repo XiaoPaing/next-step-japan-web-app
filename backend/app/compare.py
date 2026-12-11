@@ -123,7 +123,12 @@ def _schools(ids: list[int]) -> dict[int, dict]:
         ).mappings()
     }
     routes = db.session.execute(
-        sa.select(Major.school_id, Admission.exam_types, Admission.eju_required)
+        sa.select(
+            Major.school_id,
+            Admission.exam_types,
+            # Ticked "EJU required" on the major counts for all its routes
+            sa.or_(Admission.eju_required, Major.eju_required).label("eju_required"),
+        )
         .join(Admission, Admission.major_id == Major.id)
         .where(Major.school_id.in_(schools), published(Major), published(Admission))
     ).all()
@@ -143,7 +148,7 @@ def _schools(ids: list[int]) -> dict[int, dict]:
             "majors_count": card["majors_count"],
             "exam_types": sorted({t for r in mine for t in r.exam_types}),
             "jlpt_easiest": card["jlpt_easiest"],
-            "eju": _eju([r.eju_required for r in mine]),
+            "eju": "required" if school.eju_required else _eju([r.eju_required for r in mine]),
             "next_deadline": card["next_deadline"],
             "next_open_campus": events.get(school_id),
             "has_english_program": school.has_english_program,
@@ -190,7 +195,9 @@ def _majors(ids: list[int]) -> dict[int, dict]:
             "exam_types": sorted({t for r in mine for t in r.exam_types}),
             # N1 = 1 is the hardest, so the easiest level any route accepts is the largest number.
             "jlpt_easiest": max(levels) if levels else None,
-            "eju": _eju([r.eju_required for r in mine]),
+            "eju": "required"
+            if m.eju_required or m.school.eju_required
+            else _eju([r.eju_required for r in mine]),
             "next_deadline": min(deadlines) if deadlines else None,
             "next_open_campus": events.get(m.school_id),
             "last_verified_at": m.last_verified_at,

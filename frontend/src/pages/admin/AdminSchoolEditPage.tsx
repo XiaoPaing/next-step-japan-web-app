@@ -122,7 +122,7 @@ function previewCard(values: FormValues, record: AdminSchool | null): SchoolCard
     next_deadline: null,
     next_open_campus: null,
     jlpt_easiest: null,
-    eju_required: false,
+    eju_required: values.eju_required === true ? true : null,
     last_verified_at: record?.last_verified_at ?? null,
     source_url: null,
   }

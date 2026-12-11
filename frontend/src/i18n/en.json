@@ -388,7 +388,9 @@
       "tags": "Separate with commas: Interview, Essay",
       "photo": "Address of a campus photo on the school’s official website (shown at the top of the school page, with a credit)",
       "emblem": "Square image",
-      "source": "Where the data was checked"
+      "source": "Where the data was checked",
+      "ejuSchool": "Tick if every way into this school needs the EJU. Cards then show “EJU required”, even before the admission routes are entered.",
+      "ejuMajor": "Tick if this major needs the EJU. Its page and cards then show “EJU required”, even before the admission routes are entered."
     },
     "review": {
       "intro": "Approve or reject what was changed. Approved values go live and the record is marked as checked today.",
@@ -746,6 +748,7 @@
     "examTypes": "Exam types",
     "ejuSubjects": "EJU subjects",
     "ejuRequired": "Required",
+    "ejuNeeded": "EJU required",
     "ejuNotRequired": "Not required",
     "jlptRequired": "JLPT required",
     "jlptOrAbove": "{{level}} or above",

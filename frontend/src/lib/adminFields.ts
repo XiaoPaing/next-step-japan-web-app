@@ -61,6 +61,7 @@ export const SCHOOL_SECTIONS: Section[] = [
       { name: 'city_en', type: 'text', half: true },
       { name: 'has_english_program', type: 'checkbox', half: true },
       { name: 'has_dormitory', type: 'checkbox', half: true },
+      { name: 'eju_required', type: 'checkbox', hintKey: 'admin.hint.ejuSchool' },
     ],
   },
   {
@@ -94,6 +95,7 @@ export const MAJOR_SECTIONS: Section[] = [
       { name: 'intl_quota', type: 'number', half: true },
       { name: 'tuition_yearly', type: 'number', half: true, hintKey: 'admin.hint.yen' },
       { name: 'entrance_fee', type: 'number', half: true, hintKey: 'admin.hint.yen' },
+      { name: 'eju_required', type: 'checkbox', hintKey: 'admin.hint.ejuMajor' },
       { name: 'description_en', type: 'textarea' },
       { name: 'description_ja', type: 'textarea' },
       { name: 'source_url', type: 'url', hintKey: 'admin.hint.source' },

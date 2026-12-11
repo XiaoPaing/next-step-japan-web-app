@@ -45,7 +45,8 @@ export interface SchoolCard {
   next_deadline: string | null
   next_open_campus: string | null
   jlpt_easiest: JlptLevel | null
-  eju_required: boolean
+  /** true: EJU needed · false: a route without EJU exists · null: not known yet */
+  eju_required: boolean | null
   last_verified_at: string | null
   source_url: string | null
 }
@@ -209,6 +210,8 @@ export interface Admission {
 }
 
 export interface MajorDetail extends MajorSummary {
+  /** An admin ticked "EJU required" on this major or its school */
+  eju_required: boolean
   description_ja: string | null
   description_en: string | null
   school: Pick<SchoolCard, 'id' | 'slug' | 'type' | 'name_ja' | 'name_en' | 'prefecture'>

@@ -46,6 +46,7 @@ export function majorDetail(id: number, name: string, overrides: Partial<MajorDe
   return {
     ...summary,
     name_en: name,
+    eju_required: false,
     description_ja: null,
     description_en: null,
     school: { id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato International University', prefecture: 'tokyo' },

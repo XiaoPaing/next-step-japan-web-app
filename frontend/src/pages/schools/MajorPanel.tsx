@@ -75,6 +75,12 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
         />
       </dl>
 
+      {major.eju_required && (
+        <p className="mt-4">
+          <span className="chip bg-brand-50 text-brand-700">{t('major.ejuNeeded')}</span>
+        </p>
+      )}
+
       {major.admissions.length === 0 ? (
         <p className="mt-6 rounded-xl bg-page p-4 text-sm text-muted">{t('major.noAdmissions')}</p>
       ) : (
@@ -82,6 +88,7 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
           <AdmissionRoute
             key={route.id}
             route={route}
+            ejuRequired={major.eju_required}
             lang={lang}
             showName={major.admissions.length > 1}
           />
@@ -96,10 +103,13 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
 /** Exam types + the dates table for one admission route. */
 function AdmissionRoute({
   route,
+  ejuRequired,
   lang,
   showName,
 }: {
   route: Admission
+  /** Ticked on the major or school: counts for every route */
+  ejuRequired: boolean
   lang: Language
   showName: boolean
 }) {
@@ -111,7 +121,7 @@ function AdmissionRoute({
   const rows: [string, React.ReactNode][] = [
     [
       t('major.ejuSubjects'),
-      route.eju_required
+      route.eju_required || ejuRequired
         ? route.eju_subjects.length > 0
           ? route.eju_subjects.map((code) => t(`ejuSubject.${code}`)).join(', ')
           : t('major.ejuRequired')

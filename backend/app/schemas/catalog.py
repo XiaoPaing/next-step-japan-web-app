@@ -106,7 +106,11 @@ class SchoolCardSchema(SchoolRefSchema, PublicInfoSchema):
         allow_none=True, metadata={"description": "Easiest JLPT level any route accepts"}
     )
     eju_required = fields.Boolean(
-        metadata={"description": "True when every matching route needs the EJU"}
+        allow_none=True,
+        metadata={
+            "description": "True: EJU needed (ticked by an admin, or every matching route "
+            "needs it). False: a route without EJU exists. null: not known yet."
+        },
     )
 
 
@@ -178,6 +182,9 @@ class AdmissionSchema(PublicInfoSchema):
 
 
 class MajorDetailSchema(MajorSummarySchema):
+    eju_required = fields.Boolean(
+        metadata={"description": "An admin ticked EJU required on this major or its school"}
+    )
     description_ja = fields.String(allow_none=True)
     description_en = fields.String(allow_none=True)
     school = fields.Nested(SchoolRefSchema)

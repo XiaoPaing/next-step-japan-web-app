@@ -6,6 +6,11 @@ A school matches when at least ONE of its published majors matches every major
 filter (field, max tuition) and has at least one published admission route that
 matches every route filter (JLPT level, no EJU, exam type).
 
+The EJU tag on a card: "EJU required" when an admin ticked "EJU required" on the
+school or on every matching major, or when every matching route needs the EJU;
+"No EJU" only when there is a real route without it; nothing when we don't know
+(e.g. no routes entered yet). Missing data must never look like "No EJU".
+
 The numbers on each card (lowest tuition, next deadline, ...) are worked out from
 those matching majors and routes only. So with "field = IT", the card shows the
 IT tuition, not the school's cheapest course.
@@ -70,6 +75,8 @@ def _major_filters(args: dict) -> list:
         conditions.append(Major.field.in_(args["field"]))
     if args.get("tuition_max") is not None:
         conditions.append(Major.tuition_yearly <= args["tuition_max"])
+    if args.get("no_eju"):
+        conditions.append(Major.eju_required.is_(False))
     # A separate copy of the admissions table for this check, so SQL doesn't mix it
     # up with the admissions table used around it (in the "routes" summary).
     other_route = aliased(Admission)
@@ -90,6 +97,8 @@ def _school_filters(args: dict) -> list:
     conditions = [published(School)]
     if args.get("type"):
         conditions.append(School.type.in_(args["type"]))
+    if args.get("no_eju"):
+        conditions.append(School.eju_required.is_(False))
 
     places = set(args.get("prefecture") or []) | set(prefectures_in(args.get("region") or []))
     if places:
@@ -131,6 +140,7 @@ def _search_query(args: dict, only_school_id: int | None = None):
             Major.school_id.label("school_id"),
             sa.func.count(Major.id).label("majors_count"),
             sa.func.min(Major.tuition_yearly).label("tuition_min"),
+            sa.func.bool_and(Major.eju_required).label("majors_eju"),
         )
         .where(*major_filters)
         .group_by(Major.school_id)
@@ -145,7 +155,10 @@ def _search_query(args: dict, only_school_id: int | None = None):
                 sa.case((Admission.application_end >= today, Admission.application_end))
             ).label("next_deadline"),
             sa.func.max(Admission.jlpt_min_level).label("jlpt_easiest"),
-            sa.func.bool_and(Admission.eju_required).label("eju_required"),
+            # A route needs the EJU if it says so, or if its major is ticked
+            sa.func.bool_and(sa.or_(Admission.eju_required, Major.eju_required)).label(
+                "eju_required"
+            ),
         )
         .join(Admission, Admission.major_id == Major.id)
         .where(*major_filters, published(Admission), *route_filters)
@@ -170,7 +183,12 @@ def _search_query(args: dict, only_school_id: int | None = None):
         majors.c.tuition_min,
         routes.c.next_deadline,
         routes.c.jlpt_easiest,
-        sa.func.coalesce(routes.c.eju_required, False).label("eju_required"),
+        # True, False, or None (unknown: no badge). See the top of this file.
+        sa.case(
+            (School.eju_required, sa.true()),
+            (majors.c.majors_eju.is_(True), sa.true()),
+            else_=routes.c.eju_required,
+        ).label("eju_required"),
         events.c.next_open_campus,
         sa.func.count().over().label("total"),  # total matches, in the same query
     )
@@ -297,6 +315,7 @@ def major_detail(major_id: int) -> dict:
     ).all()
     return {
         **_as_dict(major),
+        "eju_required": major.eju_required or major.school.eju_required,
         "campus": major.campus,
         "school": major.school,
         "admissions": admissions,

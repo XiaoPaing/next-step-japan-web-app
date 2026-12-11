@@ -67,7 +67,12 @@ class School(PublicDataMixin, TimestampMixin, db.Model):
     intl_student_page: Mapped[str | None] = mapped_column(sa.String(500))
     description_ja: Mapped[str | None] = mapped_column(sa.Text)
     description_en: Mapped[str | None] = mapped_column(sa.Text)
-    # Card tags (UI design). "No EJU required" is worked out from admissions.
+    # Card tags (UI design). The EJU tag is worked out from this checkbox, the majors'
+    # checkboxes and the admission routes (see catalog/schools.py).
+    # Ticked by an admin when every route into this school needs the EJU.
+    eju_required: Mapped[bool] = mapped_column(
+        nullable=False, default=False, server_default=sa.false()
+    )
     has_english_program: Mapped[bool] = mapped_column(
         nullable=False, default=False, server_default=sa.false()
     )
@@ -142,6 +147,10 @@ class Major(PublicDataMixin, TimestampMixin, db.Model):
     intl_quota: Mapped[int | None]
     tuition_yearly: Mapped[int | None] = mapped_column(index=True)
     entrance_fee: Mapped[int | None]
+    # Ticked by an admin when this major needs the EJU, even before its routes are entered
+    eju_required: Mapped[bool] = mapped_column(
+        nullable=False, default=False, server_default=sa.false()
+    )
     description_ja: Mapped[str | None] = mapped_column(sa.Text)
     description_en: Mapped[str | None] = mapped_column(sa.Text)
 
