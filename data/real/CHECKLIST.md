@@ -172,7 +172,7 @@ Source: the previous project's checked files (`D:\Nxt\backend\school_data\*.json
 - Left out: 実践女子大学短期大学部 (the old data says it no longer takes students).
 - `source_url` is the school's top page: the old data names the sites it used but not the exact pages.
 
-**8 schools NxtStep already had** (早稲田, 明治, 東洋, 九州, 日本工学院, HAL東京, 文化服装学院, 大阪女学院): **only blank cells were filled** (214 cells: fees, years, campus), and 6 missing campuses were added. No existing value was changed. A faculty row (e.g. 早稲田 政治経済学部) was filled only where all its 学科 have the same value. For 日本工学院, only 蒲田 rows were used: the old data also has the 北海道 campus, which is a separate school.
+**8 schools NxtStep already had** (早稲田, 明治, 東洋, 九州, 日本工学院, HAL東京, 文化服装学院, 大阪女学院): **only blank cells were filled** (214 cells: fees, years, campus), and 6 missing campuses were added. No existing value was changed. A faculty row (e.g. 早稲田 政治経済学部) was filled only where all its 学科 have the same value. 日本工学院 has three campuses: 蒲田, 八王子 (officially 日本工学院八王子専門学校) and 北海道 in 登別 (日本工学院北海道専門学校). A 学科 taught at both 蒲田 and 八王子 has one row per campus (code ending in `-hachioji`), with the same fees. 北海道 fees and 八王子 admission routes are still blank. 東京工科大学 医療保健学部 is on the 蒲田 campus.
 
 **Not added** (the old data has them, NxtStep doesn't, so a decision is needed): 東洋 evening (イブニングコース) 学科, HAL東京 evening courses, 文化服装学院 Ⅱ部 (evening), 日本工学院's other 蒲田 courses, and 大阪女学院's three コース (folded into its one 学科).
 

@@ -8,6 +8,7 @@
     flask jp-import         load the Japanese study content from backend/data/japanese
     flask hot-topics        draft today's hot topics with AI now (the 05:00 job, by hand)
     flask publish-hot-topics  publish today's draft topics (the 07:00 job, by hand)
+    flask remove-stale-majors  remove majors that are no longer in data/real/majors.csv
 
 Admin accounts are never created through public sign-up (HLD §2).
 """
@@ -34,6 +35,7 @@ def register_cli(app: Flask) -> None:
     app.cli.add_command(jp_import_command)
     app.cli.add_command(hot_topics_command)
     app.cli.add_command(publish_hot_topics_command)
+    app.cli.add_command(remove_stale_majors_command)
 
 
 @click.command("seed")
@@ -181,3 +183,66 @@ def publish_hot_topics_command(day) -> None:
     from app.hot_topics import publish_drafts
 
     click.echo(publish_drafts(day.date() if day else None).message)
+
+
+@click.command("remove-stale-majors")
+@click.option(
+    "--csv",
+    "csv_path",
+    type=click.Path(exists=True, dir_okay=False),
+    help="Default: data/real/majors.csv",
+)
+@click.option("--yes", is_flag=True, help="Don't ask; remove right away (for tests).")
+def remove_stale_majors_command(csv_path, yes) -> None:
+    """List majors that are no longer in the CSV, then remove them after you type "yes".
+
+    Majors that students use (favorites, compare lists, comments, data reports) are
+    only listed, never removed.
+    """
+    from pathlib import Path
+
+    from app.stale_majors import DEFAULT_CSV, csv_keys, find_stale, remove
+
+    path = Path(csv_path) if csv_path else DEFAULT_CSV
+    stale = find_stale(csv_keys(path))
+    if not stale:
+        click.secho(f"Nothing to do: every major matches {path.name}.", fg="green")
+        return
+
+    click.echo(f"Majors in the database that are not in {path.name}:\n")
+    school = None
+    for item in stale:
+        if item.school.slug != school:
+            school = item.school.slug
+            click.echo(f"{item.school.name_ja} ({school})")
+        m = item.major
+        line = (
+            f"  #{m.id} {m.code}: {m.name_ja} / {m.name_en or '-'}"
+            f" [{m.status.value}, {item.admissions} admission routes]"
+        )
+        if item.in_use:
+            uses = ", ".join(f"{n} {name}" for name, n in item.in_use.items())
+            click.secho(f"{line}  KEPT, in use: {uses}", fg="yellow")
+        else:
+            click.echo(f"{line}  -> remove")
+
+    removable = [item for item in stale if not item.in_use]
+    kept = len(stale) - len(removable)
+    click.echo()
+    if kept:
+        click.secho(
+            f"{kept} kept because students use them. Unpublish them in the admin if needed.",
+            fg="yellow",
+        )
+    if not removable:
+        return
+    if not yes:
+        answer = click.prompt(
+            f"Remove {len(removable)} majors and their admission routes? Type yes",
+            default="no",
+            show_default=False,
+        )
+        if answer.strip().lower() != "yes":
+            click.echo("Nothing removed.")
+            return
+    click.secho(f"Removed {remove(stale)} majors.", fg="green")
