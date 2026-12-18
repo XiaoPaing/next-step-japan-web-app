@@ -110,6 +110,21 @@ describe('School page', () => {
     expect(await screen.findByText(/haven’t been entered yet/)).toBeInTheDocument()
   })
 
+  it('marks a round whose deadline has passed as closed, and lists open rounds first', async () => {
+    const base = majorDetail(10, 'International Business').admissions[0]
+    const passed = { ...base, id: 201, name_en: 'Round 1', application_start: '2020-01-06', application_end: '2020-01-10' }
+    const open = { ...base, id: 202, name_en: 'Round 2', application_start: '2099-01-06', application_end: '2099-01-10' }
+    await renderApp('/schools/minato-intl', {
+      api: { ...API, 'GET /majors/10': [200, majorDetail(10, 'International Business', { admissions: [passed, open] })] },
+    })
+
+    const panel = await screen.findByRole('region', { name: 'International Business' })
+    const headings = within(panel).getAllByRole('heading', { level: 3 })
+    expect(headings.map((h) => h.textContent)).toEqual(['Round 2 (2027)', 'Round 1 (2027)Closed'])
+    expect(panel).toHaveTextContent('Jan 10, 2020 (Closed)')
+    expect(within(panel).getByText('Jan 10, 2099').tagName).toBe('MARK') // still highlighted
+  })
+
   it('shows "EJU required" when an admin ticked it, even without admission details', async () => {
     await renderApp('/schools/minato-intl', {
       api: {

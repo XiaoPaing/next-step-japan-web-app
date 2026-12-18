@@ -749,6 +749,7 @@
     "ejuSubjects": "EJU科目",
     "ejuRequired": "必須",
     "ejuNeeded": "EJU必須",
+    "closed": "受付終了",
     "ejuNotRequired": "不要",
     "jlptRequired": "JLPT",
     "jlptOrAbove": "{{level}}以上",

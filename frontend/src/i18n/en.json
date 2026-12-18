@@ -749,6 +749,7 @@
     "ejuSubjects": "EJU subjects",
     "ejuRequired": "Required",
     "ejuNeeded": "EJU required",
+    "closed": "Closed",
     "ejuNotRequired": "Not required",
     "jlptRequired": "JLPT required",
     "jlptOrAbove": "{{level}} or above",

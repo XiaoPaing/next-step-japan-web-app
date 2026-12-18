@@ -5,7 +5,12 @@ import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import type { Admission, MajorDetail } from '@/lib/catalog'
-import { formatDate, formatNumber, formatYen, pickText } from '@/lib/format'
+import { daysUntil, formatDate, formatNumber, formatYen, pickText } from '@/lib/format'
+
+/** The application deadline has passed (the deadline day itself still counts as open). */
+function isClosed(route: Admission): boolean {
+  return route.application_end !== null && daysUntil(route.application_end) < 0
+}
 
 /** One number box: "Capacity / 120" (design p.7). */
 function Stat({ label, value }: { label: string; value: string }) {
@@ -84,7 +89,8 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
       {major.admissions.length === 0 ? (
         <p className="mt-6 rounded-xl bg-page p-4 text-sm text-muted">{t('major.noAdmissions')}</p>
       ) : (
-        major.admissions.map((route) => (
+        // Open rounds first, then closed ones (each group keeps the API's order)
+        [...major.admissions.filter((r) => !isClosed(r)), ...major.admissions.filter(isClosed)].map((route) => (
           <AdmissionRoute
             key={route.id}
             route={route}
@@ -117,6 +123,7 @@ function AdmissionRoute({
   const noData = t('common.noData')
   const date = (value: string | null) => (value ? formatDate(value, lang) : noData)
   const name = pickText(route.name_ja, route.name_en, lang).text
+  const closed = isClosed(route)
 
   const rows: [string, React.ReactNode][] = [
     [
@@ -135,10 +142,16 @@ function AdmissionRoute({
       t('major.applicationPeriod'),
       <>
         {date(route.application_start)} –{' '}
-        {/* The deadline is highlighted, like the design */}
-        <mark className="rounded bg-coral-100 px-1.5 py-0.5 text-ink">
-          {date(route.application_end)}
-        </mark>
+        {/* An open deadline is highlighted, like the design; a passed one is grey */}
+        {closed ? (
+          <span className="text-muted">
+            {date(route.application_end)} ({t('major.closed')})
+          </span>
+        ) : (
+          <mark className="rounded bg-coral-100 px-1.5 py-0.5 text-ink">
+            {date(route.application_end)}
+          </mark>
+        )}
       </>,
     ],
     [t('major.examDate'), date(route.exam_date)],
@@ -147,8 +160,11 @@ function AdmissionRoute({
 
   return (
     <div className="mt-6">
-      <h3 className="text-base font-bold">
+      <h3 className="flex flex-wrap items-center gap-2 text-base font-bold">
         {showName && name ? `${name} (${route.year})` : t('major.examTypes')}
+        {closed && (
+          <span className="chip bg-page text-sm font-semibold text-muted">{t('major.closed')}</span>
+        )}
       </h3>
       <ul className="mt-2 flex flex-wrap gap-2" aria-label={t('major.examTypes')}>
         {route.exam_types.map((type) => (
