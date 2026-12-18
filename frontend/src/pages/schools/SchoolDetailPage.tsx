@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router'
 
+import { SchoolMark } from '@/components/SchoolMark'
 import { Comments } from '@/components/Comments'
 import { CompareTray } from '@/components/CompareTray'
 import { CompareButton } from '@/components/CompareButton'
@@ -14,7 +15,7 @@ import { ApiError } from '@/lib/api'
 import { type SchoolDetail, useMajor, useMeta, useSchool } from '@/lib/catalog'
 import { errorMessage } from '@/lib/errors'
 import { formatDate, pickText } from '@/lib/format'
-import { prefectureName, TYPE_MARK } from '@/lib/schoolDisplay'
+import { prefectureName } from '@/lib/schoolDisplay'
 
 import { MajorPanel } from './MajorPanel'
 import { AboutDataCard, NextOpenCampusCard, ScholarshipsHereCard } from './SchoolSideCards'
@@ -136,16 +137,11 @@ function SchoolView({ school }: { school: SchoolDetail }) {
           </div>
 
           <div className="mt-5 flex items-center gap-4">
-            <div
-              className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full border border-line bg-white text-2xl font-bold text-brand-600 shadow-sm sm:size-16"
-              aria-hidden="true"
-            >
-              {school.emblem_url ? (
-                <img src={school.emblem_url} alt="" className="size-full object-contain p-2" />
-              ) : (
-                TYPE_MARK[school.type]
-              )}
-            </div>
+            <SchoolMark
+              type={school.type}
+              emblemUrl={school.emblem_url}
+              className="size-14 text-2xl shadow-sm sm:size-16"
+            />
             <h1 className="text-2xl leading-tight sm:text-4xl">
               <span lang="ja">{school.name_ja}</span>
               {school.name_en && (

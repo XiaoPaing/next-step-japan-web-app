@@ -13,6 +13,7 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router'
 
+import { SchoolMark } from '@/components/SchoolMark'
 import { ApiStatus } from '@/components/ApiStatus'
 import { MiniCalendar, type CalendarMark } from '@/components/MiniCalendar'
 import { useAuth } from '@/auth/useAuth'
@@ -30,7 +31,7 @@ import {
   pickText,
 } from '@/lib/format'
 import { topicLevel, useHotTopics, wordOfTheDay } from '@/lib/japanese'
-import { prefectureName, TYPE_MARK } from '@/lib/schoolDisplay'
+import { prefectureName } from '@/lib/schoolDisplay'
 import type { Page } from '@/lib/types'
 
 const MAIN_FIELDS = ['it', 'business', 'design', 'japanese']
@@ -189,9 +190,7 @@ function HeroVisual({ schools }: { schools: SchoolCard[] }) {
       {school && (
         <div className="card relative p-5">
           <div className="flex items-start gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-brand-50 font-bold text-brand-600">
-              {TYPE_MARK[school.type]}
-            </span>
+            <SchoolMark type={school.type} emblemUrl={school.emblem_url} className="size-10" />
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{pickText(school.name_ja, school.name_en, lang).text}</p>
               <p className="text-xs text-muted">

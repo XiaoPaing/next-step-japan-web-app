@@ -4,10 +4,11 @@ import { Link } from 'react-router'
 import { CompareButton } from '@/components/CompareButton'
 import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
+import { SchoolMark } from '@/components/SchoolMark'
 import type { Language } from '@/i18n'
 import type { Meta, SchoolCard } from '@/lib/catalog'
 import { daysUntil, formatDate, formatYen, pickText } from '@/lib/format'
-import { prefectureName, TYPE_MARK } from '@/lib/schoolDisplay'
+import { prefectureName } from '@/lib/schoolDisplay'
 
 /** "Open campus soon" when the next one is within this many days. */
 const SOON_DAYS = 30
@@ -23,13 +24,12 @@ export function SchoolResultCard({ school, meta }: { school: SchoolCard; meta?: 
 
   return (
     <article className="card group relative flex gap-4 p-4 transition-shadow hover:shadow-md sm:p-5">
-      <div
-        // Decorative, so hidden on phones: the name, tuition and deadline need the room.
-        className="hidden size-14 shrink-0 place-items-center rounded-xl bg-brand-50 text-xl font-bold text-brand-600 sm:grid"
-        aria-hidden="true"
-      >
-        {TYPE_MARK[school.type] ?? '学'}
-      </div>
+      {/* Decorative, so hidden on phones: the name, tuition and deadline need the room. */}
+      <SchoolMark
+        type={school.type}
+        emblemUrl={school.emblem_url}
+        className="hidden size-14 text-xl sm:grid"
+      />
 
       <div className="min-w-0 flex-1">
         <h2 className="text-base font-bold leading-snug sm:text-lg">
