@@ -29,6 +29,8 @@ def test_only_admins(client, db, make_user):
 def test_numbers(client, db, make_user, admin, catalog):  # noqa: F811
     make_user(email="new@example.com", email_verified=True)
     make_user(email="off@example.com", is_active=False)
+    catalog.event.start_at = now_utc() + timedelta(days=7)  # the fixture's date may have passed
+    db.session.commit()
 
     data = stats(client, admin)
 
@@ -49,6 +51,7 @@ def test_records_not_checked_for_90_days(client, db, admin, catalog):  # noqa: F
     catalog.admission.last_verified_at = now
     catalog.scholarship.last_verified_at = now - timedelta(days=91)
     catalog.event.last_verified_at = None  # upcoming: stale
+    catalog.event.start_at = now + timedelta(days=7)  # the fixture's date may have passed
     past = OpenCampusEvent(
         school=catalog.school, title_ja="去年の説明会", status="published",
         start_at=now - timedelta(days=30), last_verified_at=None,

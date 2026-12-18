@@ -22,6 +22,7 @@ search stays fast (HLD §10: under 500 ms).
 import sqlalchemy as sa
 from sqlalchemy.orm import aliased, joinedload
 
+from app.admission_years import shown
 from app.catalog import like_pattern, published
 from app.codes import prefectures_in
 from app.errors import APIError
@@ -86,6 +87,7 @@ def _major_filters(args: dict) -> list:
             sa.exists().where(
                 other_route.major_id == Major.id,
                 other_route.status == PublishStatus.PUBLISHED,
+                shown(other_route),
                 *route_filters,
             )
         )
@@ -161,7 +163,7 @@ def _search_query(args: dict, only_school_id: int | None = None):
             ),
         )
         .join(Admission, Admission.major_id == Major.id)
-        .where(*major_filters, published(Admission), *route_filters)
+        .where(*major_filters, published(Admission), shown(), *route_filters)
         .group_by(Major.school_id)
         .subquery("routes")
     )
@@ -310,7 +312,7 @@ def major_detail(major_id: int) -> dict:
         raise APIError(404, "not_found", "Major not found.")
     admissions = db.session.scalars(
         sa.select(Admission)
-        .where(Admission.major_id == major.id, published(Admission))
+        .where(Admission.major_id == major.id, published(Admission), shown())
         .order_by(Admission.year.desc(), Admission.application_start.nulls_last(), Admission.id)
     ).all()
     return {

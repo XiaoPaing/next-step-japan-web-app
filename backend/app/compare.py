@@ -13,6 +13,7 @@ is simply left out (and reported in "missing").
 import sqlalchemy as sa
 from sqlalchemy.orm import joinedload
 
+from app.admission_years import shown
 from app.catalog import published
 from app.catalog.schools import _search_query
 from app.errors import APIError
@@ -130,7 +131,7 @@ def _schools(ids: list[int]) -> dict[int, dict]:
             sa.or_(Admission.eju_required, Major.eju_required).label("eju_required"),
         )
         .join(Admission, Admission.major_id == Major.id)
-        .where(Major.school_id.in_(schools), published(Major), published(Admission))
+        .where(Major.school_id.in_(schools), published(Major), published(Admission), shown())
     ).all()
     events = _next_events(set(schools))
 
@@ -171,7 +172,7 @@ def _majors(ids: list[int]) -> dict[int, dict]:
     if not majors:
         return {}
     routes = db.session.scalars(
-        sa.select(Admission).where(Admission.major_id.in_(majors), published(Admission))
+        sa.select(Admission).where(Admission.major_id.in_(majors), published(Admission), shown())
     ).all()
     events = _next_events({m.school_id for m in majors.values()})
     today = today_jst()

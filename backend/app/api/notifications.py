@@ -16,7 +16,7 @@ from flask import current_app, request
 from flask_smorest import Blueprint
 from marshmallow import Schema, ValidationError, fields, validate, validates
 
-from app import data_check, hot_topics, notifications
+from app import admission_years, data_check, hot_topics, notifications
 from app import jobs as job_log
 from app.auth import AUTH_DOC, current_user, login_required
 from app.auth.tokens import LinkTokenError, read_unsubscribe_token
@@ -135,6 +135,15 @@ def daily_reminders(args):
     today: date | None = args.get("date")
     result = notifications.daily_reminders(today)
     summary = f"{result.users_emailed} users emailed, {result.reminders} reminders"
+    # Also tidy up: admission routes older than the years students see
+    try:
+        removed = admission_years.remove_old_routes(today)
+        if removed:
+            summary += f", {removed} old admission routes removed"
+    except Exception as error:
+        db.session.rollback()
+        result.errors += 1
+        result.details.append(f"removing old admission routes: {type(error).__name__}")
     if result.errors:
         summary += f", {result.errors} errors: " + "; ".join(result.details[:3])
     job_log.record("daily_reminders", result.errors == 0, summary)

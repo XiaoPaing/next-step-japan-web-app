@@ -16,6 +16,7 @@ from flask import current_app
 from sqlalchemy.orm import joinedload
 
 from app import ics
+from app.admission_years import oldest_shown_year, shown
 from app.catalog import published
 from app.errors import APIError
 from app.extensions import db
@@ -78,6 +79,7 @@ def deadlines_between(start: date, end: date, user: User | None = None) -> list[
         .join(School, School.id == Major.school_id)
         .where(
             published(Admission),
+            shown(),
             published(Major),
             published(School),
             Admission.application_end.between(start, end),
@@ -157,6 +159,7 @@ def find_deadline(admission_id: int) -> Admission:
         admission is None
         or admission.application_end is None
         or admission.status != "published"
+        or admission.year < oldest_shown_year()
         or admission.major.status != "published"
         or admission.major.school.status != "published"
     ):

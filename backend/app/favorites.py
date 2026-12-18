@@ -14,6 +14,7 @@ import sqlalchemy as sa
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
+from app.admission_years import shown
 from app.catalog import published
 from app.errors import APIError
 from app.extensions import db
@@ -133,7 +134,11 @@ def _next_deadlines(group_by, where) -> dict[int, date]:
         sa.select(group_by, sa.func.min(Admission.application_end))
         .join(Major, Major.id == Admission.major_id)
         .where(
-            where, published(Admission), published(Major), Admission.application_end >= today_jst()
+            where,
+            published(Admission),
+            published(Major),
+            shown(),
+            Admission.application_end >= today_jst(),
         )
         .group_by(group_by)
     )
