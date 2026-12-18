@@ -8,7 +8,7 @@ import { TextField } from '@/components/form/TextField'
 import { api } from '@/lib/api'
 import { errorMessage } from '@/lib/errors'
 
-import { EMAIL_PATTERN } from './authUtils'
+import { cleanEmail, EMAIL_INPUT, EMAIL_PATTERN } from './authUtils'
 
 /** "Forgot password?": we email a reset link. */
 export function ForgotPasswordPage() {
@@ -17,12 +17,12 @@ export function ForgotPasswordPage() {
   const [error, setError] = useState<string>()
 
   const mutation = useMutation({
-    mutationFn: () => api.post('/auth/password-reset', { email: email.trim() }),
+    mutationFn: () => api.post('/auth/password-reset', { email: cleanEmail(email) }),
   })
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    if (!EMAIL_PATTERN.test(email.trim())) return setError(t('form.emailInvalid'))
+    if (!EMAIL_PATTERN.test(cleanEmail(email))) return setError(t('form.emailInvalid'))
     setError(undefined)
     mutation.mutate()
   }
@@ -43,6 +43,7 @@ export function ForgotPasswordPage() {
           <TextField
             label={t('form.email')}
             type="email"
+            {...EMAIL_INPUT}
             autoComplete="email"
             placeholder="you@example.com"
             value={email}

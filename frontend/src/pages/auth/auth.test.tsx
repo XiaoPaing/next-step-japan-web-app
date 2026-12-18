@@ -57,6 +57,15 @@ describe('sign in', () => {
     expect(await screen.findByRole('button', { name: /My page/ })).toBeInTheDocument()
   })
 
+  it('accepts an email typed with the Japanese keyboard (full-width letters)', async () => {
+    const { api } = await renderApp('/signin', { api: loginOk() })
+
+    await fillSignIn('ｄｅｍｏ．ｓｔｕｄｅｎｔ＠ｅｘａｍｐｌｅ．ｃｏｍ', 'nxtstep-demo')
+
+    await waitFor(() => expect(api.calls('POST /auth/login')).toHaveLength(1))
+    expect(api.calls('POST /auth/login')[0].body).toMatchObject({ email: 'demo.student@example.com' })
+  })
+
   it('never redirects to another website', async () => {
     const { router } = await renderApp('/signin?next=https%3A%2F%2Fevil.example', { api: loginOk() })
 

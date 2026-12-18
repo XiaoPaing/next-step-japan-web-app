@@ -11,7 +11,7 @@ import { currentLanguage, type Language } from '@/i18n'
 import { errorMessage, fieldErrors } from '@/lib/errors'
 
 import { AuthTabs, GuestLink } from './AuthParts'
-import { EMAIL_PATTERN, MIN_PASSWORD, useNextPath } from './authUtils'
+import { cleanEmail, EMAIL_INPUT, EMAIL_PATTERN, MIN_PASSWORD, useNextPath } from './authUtils'
 
 /** Sign-up form (design p.14). */
 export function SignUpPage() {
@@ -30,7 +30,7 @@ export function SignUpPage() {
     mutationFn: () =>
       auth.signUp({
         display_name: name.trim(),
-        email: email.trim(),
+        email: cleanEmail(email),
         password,
         preferred_lang: lang,
         agree_privacy: agree,
@@ -45,7 +45,7 @@ export function SignUpPage() {
     event.preventDefault()
     const found: Record<string, string> = {}
     if (!name.trim()) found.display_name = t('form.required')
-    if (!EMAIL_PATTERN.test(email.trim())) found.email = t('form.emailInvalid')
+    if (!EMAIL_PATTERN.test(cleanEmail(email))) found.email = t('form.emailInvalid')
     if (password.length < MIN_PASSWORD) found.password = t('form.passwordTooShort')
     if (!agree) found.agree_privacy = t('form.mustAgree')
     setErrors(found)
@@ -76,6 +76,7 @@ export function SignUpPage() {
         <TextField
           label={t('form.email')}
           type="email"
+          {...EMAIL_INPUT}
           autoComplete="email"
           placeholder="you@example.com"
           value={email}

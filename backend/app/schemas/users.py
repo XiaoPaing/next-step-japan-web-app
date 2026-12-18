@@ -8,7 +8,7 @@ from marshmallow import Schema, fields, pre_load, validate
 
 from app.models.enums import Lang
 from app.schemas.fields import JlptLevel
-from app.security import MIN_PASSWORD_LENGTH
+from app.security import MIN_PASSWORD_LENGTH, normalize_text
 
 LANG_CHOICES = [lang.value for lang in Lang]
 
@@ -27,12 +27,13 @@ def DisplayName(**kwargs):  # noqa: N802
 
 
 class NormalizeEmailMixin:
-    """Trim spaces and lower-case the email BEFORE it is checked and saved."""
+    """Trim spaces, turn full-width letters into normal ones (Japanese keyboard) and
+    lower-case the email BEFORE it is checked and saved."""
 
     @pre_load
     def normalize_email(self, data, **kwargs):
         if isinstance(data, dict) and isinstance(data.get("email"), str):
-            data = {**data, "email": data["email"].strip().lower()}
+            data = {**data, "email": normalize_text(data["email"]).strip().lower()}
         return data
 
 

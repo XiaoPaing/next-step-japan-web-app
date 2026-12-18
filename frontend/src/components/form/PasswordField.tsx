@@ -25,6 +25,10 @@ export function PasswordField({ label, error, hint, id, ...input }: PasswordFiel
         <input
           id={inputId}
           type={visible ? 'text' : 'password'}
+          // Shown as text, a phone would capitalise or "correct" the password
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={

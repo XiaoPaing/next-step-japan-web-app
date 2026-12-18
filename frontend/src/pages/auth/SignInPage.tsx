@@ -10,7 +10,7 @@ import { TextField } from '@/components/form/TextField'
 import { errorMessage } from '@/lib/errors'
 
 import { AuthTabs, GuestLink } from './AuthParts'
-import { EMAIL_PATTERN, useNextPath } from './authUtils'
+import { cleanEmail, EMAIL_INPUT, EMAIL_PATTERN, useNextPath } from './authUtils'
 
 export function SignInPage() {
   const { t } = useTranslation()
@@ -22,7 +22,7 @@ export function SignInPage() {
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   const mutation = useMutation({
-    mutationFn: () => auth.signIn({ email: email.trim(), password }),
+    mutationFn: () => auth.signIn({ email: cleanEmail(email), password }),
     onSuccess: () => navigate(next, { replace: true }),
   })
 
@@ -31,7 +31,7 @@ export function SignInPage() {
   function submit(event: FormEvent) {
     event.preventDefault()
     const found: Record<string, string> = {}
-    if (!EMAIL_PATTERN.test(email.trim())) found.email = t('form.emailInvalid')
+    if (!EMAIL_PATTERN.test(cleanEmail(email))) found.email = t('form.emailInvalid')
     if (!password) found.password = t('form.required')
     setErrors(found)
     if (Object.keys(found).length === 0) mutation.mutate()
@@ -48,6 +48,7 @@ export function SignInPage() {
         <TextField
           label={t('form.email')}
           type="email"
+          {...EMAIL_INPUT}
           autoComplete="email"
           placeholder="you@example.com"
           value={email}
