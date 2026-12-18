@@ -9,14 +9,33 @@ in it is deleted and recreated, so NEVER point it at your normal database.
 Without TEST_DATABASE_URL, database tests are skipped.
 """
 
+import os
+from datetime import date, datetime
+
 import pytest
 import sqlalchemy as sa
 
 from app import create_app
+from app import timeutil as _timeutil
 from app.extensions import db as _db
 from app.extensions import limiter
 from app.models import NotificationSettings, User
 from app.security import hash_password
+
+# Check that no test depends on today's date: run them "on another day" with
+#   NXTSTEP_FAKE_TODAY=2027-06-01 pytest
+# The app's clock (app/timeutil.py: today_jst, now_utc) moves to that day and keeps
+# ticking. Times that are only recorded (e.g. "last sign-in") still use the real clock.
+_fake_today = os.environ.get("NXTSTEP_FAKE_TODAY")
+if _fake_today:
+    _shift = date.fromisoformat(_fake_today) - datetime.now(_timeutil.JST).date()
+
+    class _ShiftedDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return super().now(tz) + _shift
+
+    _timeutil.datetime = _ShiftedDatetime
 
 
 @pytest.fixture(scope="session")

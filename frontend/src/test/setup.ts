@@ -23,3 +23,12 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
 })
+
+// Check that no test depends on today's date: run them "on another day" with
+//   VITE_FAKE_NOW=2027-06-01 pnpm test
+// Only the clock (Date) is faked; timers still run normally.
+// Started here, before the test files load, so their own "today" uses the fake date too.
+const fakeNow = import.meta.env.VITE_FAKE_NOW as string | undefined
+if (fakeNow) {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(fakeNow), shouldAdvanceTime: true })
+}
