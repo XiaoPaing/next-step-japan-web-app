@@ -81,6 +81,9 @@ class School(PublicDataMixin, TimestampMixin, db.Model):
     )
     emblem_url: Mapped[str | None] = mapped_column(sa.String(500))
     photo_url: Mapped[str | None] = mapped_column(sa.String(500))
+    # Who took the photo and its licence, e.g. "Kakidai, CC BY-SA 4.0" (free photos
+    # from Wikimedia Commons must name the photographer). Empty = the school's own photo.
+    photo_credit: Mapped[str | None] = mapped_column(sa.String(200))
 
     campuses: Mapped[list["Campus"]] = relationship(
         back_populates="school", cascade="all, delete-orphan", order_by="Campus.sort_order"
@@ -145,6 +148,17 @@ class Major(PublicDataMixin, TimestampMixin, db.Model):
     duration_years: Mapped[int | None] = mapped_column(sa.SmallInteger)
     capacity: Mapped[int | None]
     intl_quota: Mapped[int | None]
+    # 若干名 ("a few"): many schools give no number for international students.
+    intl_quota_few: Mapped[bool] = mapped_column(
+        nullable=False, default=False, server_default=sa.false()
+    )
+    # The number is for the whole faculty (学部全体), not only this major.
+    intl_quota_whole_faculty: Mapped[bool] = mapped_column(
+        nullable=False, default=False, server_default=sa.false()
+    )
+    capacity_whole_faculty: Mapped[bool] = mapped_column(
+        nullable=False, default=False, server_default=sa.false()
+    )
     tuition_yearly: Mapped[int | None] = mapped_column(index=True)
     entrance_fee: Mapped[int | None]
     # Ticked by an admin when this major needs the EJU, even before its routes are entered

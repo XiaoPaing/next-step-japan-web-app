@@ -157,7 +157,7 @@
     },
     "compare": {
       "title": "比較",
-      "subtitle": "最大3件を並べて比較。データがない項目は「データなし」と表示します。"
+      "subtitle": "最大3件を並べて比較。わからない項目は「学校に確認」と表示します。"
     },
     "openCampus": {
       "title": "オープンキャンパスカレンダー",
@@ -387,10 +387,13 @@
       "japanTime": "日本時間",
       "tags": "カンマ区切り：面接あり、作文あり",
       "photo": "学校の公式サイトにあるキャンパス写真のアドレス（学校ページの上に、出典と一緒に表示）",
+      "photoCredit": "自由に使える写真（ウィキメディア・コモンズなど）の場合だけ：撮影者名とライセンス（例「撮影者名, CC BY-SA 4.0」）。学校の公式写真なら空欄。",
       "emblem": "学校の公式サイトにあるロゴのアドレス。検索一覧と学校ページで丸く表示されます。ロゴが中央にある正方形の画像がおすすめです（四隅は切れます）。",
       "source": "データを確認したページ",
       "ejuSchool": "この学校のすべての入試でEJUが必要な場合にチェック。入試情報を入力する前でも、カードに「EJU必須」と表示されます。",
-      "ejuMajor": "この学科でEJUが必要な場合にチェック。入試情報を入力する前でも、学科ページとカードに「EJU必須」と表示されます。"
+      "ejuMajor": "この学科でEJUが必要な場合にチェック。入試情報を入力する前でも、学科ページとカードに「EJU必須」と表示されます。",
+      "wholeFaculty": "数字が学部全体のもの（この学科だけではない）ならチェック",
+      "quotaFew": "数字ではなく「若干名」と書かれている場合にチェック"
     },
     "review": {
       "intro": "変更内容を承認または却下します。承認した値は公開され、データの最終確認日が今日になります。",
@@ -416,7 +419,10 @@
       "approveEdited": "この値で承認",
       "edit": "{{field}}を修正して承認",
       "reject": "{{field}}を却下",
-      "approve": "{{field}}を承認"
+      "approve": "{{field}}を承認",
+      "approveCsvAll": "表示中のCSV取り込みの変更をすべて承認（{{count}}件）",
+      "confirmCsvAll": "このページに表示されているCSV取り込みの変更{{count}}件をすべて承認しますか？承認するとすぐにサイトに反映されます。",
+      "csvBulkHint": "たくさんの学校を取り込んだ場合は、このページのCSVの変更をまとめて承認できます。自動で見つかった変更は含まれません。"
     },
     "publish": {
       "publish": "公開する",
@@ -645,7 +651,8 @@
     "pageN": "{{page}}ページ",
     "yes": "はい",
     "no": "いいえ",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "askSchool": "学校に確認"
   },
   "schoolType": {
     "university": "大学",
@@ -758,7 +765,9 @@
     "examDate": "試験日",
     "resultDate": "合格発表",
     "noAdmissions": "この学科の入試情報はまだ登録されていません。",
-    "confirmGuide": "出願前に必ず学校の募集要項で確認してください。"
+    "confirmGuide": "出願前に必ず学校の募集要項で確認してください。",
+    "fewSeats": "若干名",
+    "wholeFaculty": "{{value}}（学部全体）"
   },
   "event": {
     "nextOpenCampus": "次のオープンキャンパス",
@@ -793,7 +802,8 @@
     "notFoundText": "この学校は存在しないか、まだ公開されていません。",
     "backToSearch": "学校さがしに戻る",
     "photoAlt": "{{name}}のキャンパス",
-    "photoCredit": "写真：{{name}} 公式サイト"
+    "photoCredit": "写真：{{name}} 公式サイト",
+    "photoBy": "写真：{{credit}}"
   },
   "providerType": {
     "government": "国・JASSO",
@@ -870,6 +880,7 @@
     "intl_student_page": "留学生向けページ",
     "photo_url": "キャンパス写真（画像リンク）",
     "emblem_url": "校章（画像リンク）",
+    "photo_credit": "写真のクレジット",
     "source_url": "出典（公式ページ・募集要項）",
     "faculty_ja": "学部（日本語）",
     "faculty_en": "学部（英語）",
@@ -915,7 +926,10 @@
     "tags_ja": "タグ（日本語）",
     "school_ids": "対象の学校",
     "url": "公式ページ",
-    "status": "公開状態"
+    "status": "公開状態",
+    "capacity_whole_faculty": "定員は学部全体の数",
+    "intl_quota_whole_faculty": "留学生枠は学部全体の数",
+    "intl_quota_few": "留学生枠：若干名"
   },
   "amountType": {
     "monthly": "月額",
@@ -977,7 +991,7 @@
       "major": "学科を比較",
       "school": "学校を比較"
     },
-    "subtitle": "最大{{max}}件を並べて比較。情報がない項目は「データなし」と表示します。",
+    "subtitle": "最大{{max}}件を並べて比較。わからない項目は「学校に確認」と表示します。",
     "tab": {
       "major": "学科",
       "school": "学校"

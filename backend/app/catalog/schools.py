@@ -290,6 +290,7 @@ def school_detail(key: str) -> dict:
         "description_ja": school.description_ja,
         "description_en": school.description_en,
         "photo_url": school.photo_url,
+        "photo_credit": school.photo_credit,
         "campuses": school.campuses,
         "majors": published_majors(school.id),
         "upcoming_events": events,

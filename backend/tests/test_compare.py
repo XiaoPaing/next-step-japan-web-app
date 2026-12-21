@@ -114,3 +114,13 @@ def test_only_published_things_can_be_saved(client, catalog, student):  # noqa: 
     assert (
         client.put(f"{C}/lists/planet", json={"target_ids": []}, headers=student).status_code == 404
     )
+
+
+def test_the_school_logo_comes_with_each_column(db, catalog):  # noqa: F811
+    from app.compare import _schools
+
+    catalog.school.emblem_url = "https://example.ac.jp/logo.png"
+    db.session.commit()
+
+    item = _schools([catalog.school.id])[catalog.school.id]
+    assert item["school"]["emblem_url"] == "https://example.ac.jp/logo.png"

@@ -18,11 +18,11 @@ export function AmountPeriod({ scholarship, lang }: { scholarship: ScholarshipCa
     <dl className="grid grid-cols-2 gap-2">
       <div className="rounded-xl bg-page p-3">
         <dt className="text-xs text-muted">{t('scholarships.amount')}</dt>
-        <dd className="mt-0.5 font-bold">{amount || t('common.noData')}</dd>
+        <dd className="mt-0.5 font-bold">{amount || t('common.askSchool')}</dd>
       </div>
       <div className="rounded-xl bg-page p-3">
         <dt className="text-xs text-muted">{t('scholarships.period')}</dt>
-        <dd className="mt-0.5 font-bold">{period || t('common.noData')}</dd>
+        <dd className="mt-0.5 font-bold">{period || t('common.askSchool')}</dd>
       </div>
     </dl>
   )
@@ -79,7 +79,7 @@ export function ScholarshipResultCard({ scholarship }: { scholarship: Scholarshi
               {closed ? t('scholarships.closed') : formatDate(deadline, lang)}
             </span>
           ) : (
-            <span className="text-muted">{t('common.noData')}</span>
+            <span className="text-muted">{t('common.askSchool')}</span>
           )}
         </p>
         <Link

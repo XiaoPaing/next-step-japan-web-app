@@ -5,7 +5,8 @@ import { FavoriteButton } from '@/components/FavoriteButton'
 import { LocalizedText } from '@/components/LocalizedText'
 import type { Language } from '@/i18n'
 import type { Admission, MajorDetail } from '@/lib/catalog'
-import { daysUntil, formatDate, formatNumber, formatYen, pickText } from '@/lib/format'
+import { daysUntil, formatDate, formatYen, pickText } from '@/lib/format'
+import { capacityText, quotaText } from '@/lib/schoolDisplay'
 
 /** The application deadline has passed (the deadline day itself still counts as open). */
 function isClosed(route: Admission): boolean {
@@ -26,7 +27,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 export function MajorPanel({ major, loading }: { major: MajorDetail; loading: boolean }) {
   const { t, i18n } = useTranslation()
   const lang: Language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
-  const noData = t('common.noData')
+  const noData = t('common.askSchool')
   const faculty = pickText(major.faculty_ja, major.faculty_en, lang).text
   const years = [...new Set(major.admissions.map((a) => a.year))].sort().reverse()
 
@@ -65,11 +66,8 @@ export function MajorPanel({ major, loading }: { major: MajorDetail; loading: bo
       {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
 
       <dl className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label={t('major.capacity')} value={major.capacity !== null ? formatNumber(major.capacity, lang) : noData} />
-        <Stat
-          label={t('major.intlQuota')}
-          value={major.intl_quota !== null ? t('major.seats', { count: major.intl_quota }) : noData}
-        />
+        <Stat label={t('major.capacity')} value={capacityText(major, t, lang) ?? noData} />
+        <Stat label={t('major.intlQuota')} value={quotaText(major, t) ?? noData} />
         <Stat
           label={t('major.tuition')}
           value={major.tuition_yearly !== null ? formatYen(major.tuition_yearly, lang) : noData}
@@ -120,7 +118,7 @@ function AdmissionRoute({
   showName: boolean
 }) {
   const { t } = useTranslation()
-  const noData = t('common.noData')
+  const noData = t('common.askSchool')
   const date = (value: string | null) => (value ? formatDate(value, lang) : noData)
   const name = pickText(route.name_ja, route.name_en, lang).text
   const closed = isClosed(route)

@@ -38,6 +38,7 @@ class CompareSchoolSchema(SchoolRefSchema):
     city_ja = fields.String(allow_none=True)
     city_en = fields.String(allow_none=True)
     ownership = fields.String()
+    emblem_url = fields.String(allow_none=True, metadata={"description": "School logo"})
 
 
 class NextOpenCampusSchema(Schema):
@@ -57,7 +58,10 @@ class CompareItemSchema(Schema):
     )
     entrance_fee = fields.Integer(allow_none=True)
     capacity = fields.Integer(allow_none=True, metadata={"description": "Majors"})
+    capacity_whole_faculty = fields.Boolean(metadata={"description": "Majors"})
     intl_quota = fields.Integer(allow_none=True, metadata={"description": "Majors"})
+    intl_quota_few = fields.Boolean(metadata={"description": "Majors: 若干名 (a few)"})
+    intl_quota_whole_faculty = fields.Boolean(metadata={"description": "Majors"})
     majors_count = fields.Integer(metadata={"description": "Schools"})
     exam_types = fields.List(fields.String())
     jlpt_easiest = JlptLevel(allow_none=True)

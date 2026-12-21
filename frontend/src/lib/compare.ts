@@ -16,11 +16,14 @@ export interface CompareItem {
   id: number
   name_ja: string
   name_en: string | null
-  school: Pick<SchoolCard, 'id' | 'slug' | 'type' | 'name_ja' | 'name_en' | 'prefecture' | 'city_ja' | 'city_en' | 'ownership'>
+  school: Pick<SchoolCard, 'id' | 'slug' | 'type' | 'name_ja' | 'name_en' | 'prefecture' | 'city_ja' | 'city_en' | 'ownership' | 'emblem_url'>
   tuition: number | null
   entrance_fee: number | null
   capacity?: number | null
+  capacity_whole_faculty?: boolean
   intl_quota?: number | null
+  intl_quota_few?: boolean
+  intl_quota_whole_faculty?: boolean
   majors_count?: number
   exam_types: string[]
   jlpt_easiest: JlptLevel | null

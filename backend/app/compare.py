@@ -97,6 +97,7 @@ def _school_info(school: School) -> dict:
         "city_ja": school.city_ja,
         "city_en": school.city_en,
         "ownership": school.ownership,
+        "emblem_url": school.emblem_url,
     }
 
 
@@ -192,7 +193,10 @@ def _majors(ids: list[int]) -> dict[int, dict]:
             "tuition": m.tuition_yearly,
             "entrance_fee": m.entrance_fee,
             "capacity": m.capacity,
+            "capacity_whole_faculty": m.capacity_whole_faculty,
             "intl_quota": m.intl_quota,
+            "intl_quota_few": m.intl_quota_few,
+            "intl_quota_whole_faculty": m.intl_quota_whole_faculty,
             "exam_types": sorted({t for r in mine for t in r.exam_types}),
             # N1 = 1 is the hardest, so the easiest level any route accepts is the largest number.
             "jlpt_easiest": max(levels) if levels else None,

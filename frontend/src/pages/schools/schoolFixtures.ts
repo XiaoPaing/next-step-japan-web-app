@@ -5,7 +5,7 @@ export const campus = { id: 1, name_ja: '芝浦キャンパス', name_en: 'Shiba
 
 export const majorBase = {
   faculty_ja: '情報科学部', faculty_en: 'Faculty of Informatics', field: 'it', degree: 'bachelor',
-  duration_years: 4, capacity: 120, intl_quota: 20, tuition_yearly: 1_380_000, entrance_fee: 250_000,
+  duration_years: 4, capacity: 120, capacity_whole_faculty: false, intl_quota: 20, intl_quota_few: false, intl_quota_whole_faculty: false, tuition_yearly: 1_380_000, entrance_fee: 250_000,
   campus, last_verified_at: null, source_url: null,
 }
 
@@ -19,6 +19,7 @@ export const SCHOOL: SchoolDetail = {
   website: 'https://example.com/minato', intl_student_page: 'https://example.com/minato/intl',
   description_ja: '東京都心の大学。', description_en: 'English-taught business and IT programs.',
   photo_url: null,
+  photo_credit: null,
   campuses: [campus, { ...campus, id: 2, name_ja: '白金キャンパス', name_en: 'Shirokane' }],
   majors: [
     { ...majorBase, id: 10, code: 'intl-business', name_ja: '国際経営学科', name_en: 'International Business' },

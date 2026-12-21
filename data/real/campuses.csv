@@ -1,43 +1,65 @@
 ﻿school_slug,name_ja,name_en,prefecture,city_ja,city_en,address_ja
-tokyo-univ-technology,八王子キャンパス,Hachioji,tokyo,八王子市,Hachioji,
-tokyo-univ-technology,蒲田キャンパス,Kamata,tokyo,大田区,Ota,
-nihon-kogakuin,蒲田キャンパス,Kamata,tokyo,大田区,Ota,〒144-8655 東京都大田区西蒲田5-23-22
-nihon-kogakuin,八王子キャンパス,Hachioji,tokyo,八王子市,Hachioji,〒192-0983 東京都八王子市片倉町1404-1
-nihon-kogakuin,北海道キャンパス（登別）,Hokkaido (Noboribetsu),hokkaido,登別市,Noboribetsu,〒059-8601 北海道登別市札内町184-3
+tokyo-univ-technology,八王子キャンパス,Hachioji,tokyo,八王子市,Hachioji,東京都八王子市片倉町1404-1
+tokyo-univ-technology,蒲田キャンパス,Kamata,tokyo,大田区,Ota,東京都大田区西蒲田5-23-22
+univ-tokyo,駒場キャンパス,Komaba Campus,tokyo,目黒区,Meguro,
+univ-tokyo,本郷キャンパス,Hongo Campus,tokyo,文京区,Bunkyo,東京都文京区本郷7-3-1
 waseda,早稲田キャンパス,Waseda,tokyo,新宿区,Shinjuku,〒169-8050 東京都新宿区戸塚町1-104
 waseda,西早稲田キャンパス,Nishi-Waseda,tokyo,新宿区,Shinjuku,〒169-8555 東京都新宿区大久保3-4-1
-toyo,白山キャンパス,Hakusan,tokyo,文京区,Bunkyo,〒112-8606 東京都文京区白山5-28-20
-toyo,赤羽台キャンパス,Akabanedai,tokyo,北区,Kita,〒115-8650 東京都北区赤羽台1-7-11
-osaka-u,吹田キャンパス,Suita,osaka,吹田市,Suita,
-osaka-u,豊中キャンパス,Toyonaka,osaka,豊中市,Toyonaka,
-kyushu-u,伊都キャンパス,Ito,fukuoka,福岡市,Fukuoka,〒819-0395 福岡市西区元岡744
-sophia,四谷キャンパス,Yotsuya,tokyo,千代田区,Chiyoda,
+waseda,戸山キャンパス,Toyama Campus,tokyo,新宿区,Shinjuku,〒162-8644 東京都新宿区戸山1-24-1
+waseda,所沢キャンパス,Tokorozawa Campus,saitama,所沢市,Tokorozawa,〒359-1192 埼玉県所沢市三ケ島2-579-15
+keio,三田キャンパス,Mita Campus,tokyo,港区,Minato,東京都港区三田2-15-45
+keio,日吉キャンパス,Hiyoshi Campus,kanagawa,横浜市,Yokohama,神奈川県横浜市港北区日吉4-1-1
+keio,矢上キャンパス,Yagami Campus,kanagawa,横浜市,Yokohama,神奈川県横浜市港北区日吉3-14-1
+keio,信濃町キャンパス,Shinanomachi Campus,tokyo,新宿区,Shinjuku,東京都新宿区信濃町35
+keio,湘南藤沢キャンパス,Shonan Fujisawa Campus,kanagawa,藤沢市,Fujisawa,神奈川県藤沢市遠藤5322
+keio,芝共立キャンパス,Shiba-Kyoritsu Campus,tokyo,港区,Minato,東京都港区芝公園1-5-30
+sophia,四谷キャンパス,Yotsuya,tokyo,千代田区,Chiyoda,東京都千代田区紀尾井町7-1
 meiji,駿河台キャンパス,Surugadai,tokyo,千代田区,Chiyoda,〒101-8301 東京都千代田区神田駿河台1-1
 meiji,和泉キャンパス,Izumi,tokyo,杉並区,Suginami,〒168-8555 東京都杉並区永福1-9-1
 meiji,生田キャンパス,Ikuta,kanagawa,川崎市,Kawasaki,〒214-8571 神奈川県川崎市多摩区東三田1-1-1
 meiji,中野キャンパス,Nakano,tokyo,中野区,Nakano,〒164-8525 東京都中野区中野4-21-1
+toyo,白山キャンパス,Hakusan,tokyo,文京区,Bunkyo,〒112-8606 東京都文京区白山5-28-20
+toyo,赤羽台キャンパス,Akabanedai,tokyo,北区,Kita,〒115-8650 東京都北区赤羽台1-7-11
 toyo,川越キャンパス,Kawagoe,saitama,川越市,Kawagoe,〒350-8585 埼玉県川越市鯨井2100
 toyo,朝霞キャンパス,Asaka,saitama,朝霞市,Asaka,〒351-8510 埼玉県朝霞市岡48-1
-takushoku,文京キャンパス,Bunkyo,tokyo,文京区,Bunkyo,
+takushoku,文京キャンパス,Bunkyo,tokyo,文京区,Bunkyo,東京都文京区小日向3-4-14
 takushoku,八王子国際キャンパス,Hachioji International,tokyo,八王子市,Hachioji,
-kansai-u,千里山キャンパス,Senriyama,osaka,吹田市,Suita,
-kansai-u,高槻キャンパス,Takatsuki,osaka,高槻市,Takatsuki,
-kansai-u,高槻ミューズキャンパス,Takatsuki Muse,osaka,高槻市,Takatsuki,
-kansai-u,堺キャンパス,Sakai,osaka,堺市,Sakai,
-kansai-u,吹田みらいキャンパス,Suita Mirai,osaka,吹田市,Suita,
-kindai,東大阪キャンパス,Higashiosaka,osaka,東大阪市,Higashiosaka,
-kindai,奈良キャンパス,Nara,nara,,,
+osaka-u,吹田キャンパス,Suita,osaka,吹田市,Suita,大阪府吹田市山田丘1-1
+osaka-u,豊中キャンパス,Toyonaka,osaka,豊中市,Toyonaka,大阪府豊中市待兼山町1-2
+kansai-u,千里山キャンパス,Senriyama,osaka,吹田市,Suita,大阪府吹田市山手町3丁目3番35号
+kansai-u,高槻キャンパス,Takatsuki,osaka,高槻市,Takatsuki,大阪府高槻市霊仙寺町2丁目1番1号
+kansai-u,高槻ミューズキャンパス,Takatsuki Muse,osaka,高槻市,Takatsuki,大阪府高槻市白梅町7番1号
+kansai-u,堺キャンパス,Sakai,osaka,堺市,Sakai,大阪府堺市堺区香ヶ丘町1丁11番1号
+kansai-u,吹田みらいキャンパス,Suita Mirai,osaka,吹田市,Suita,大阪府吹田市山田南50番2号
+kindai,東大阪キャンパス,Higashiosaka,osaka,東大阪市,Higashiosaka,大阪府東大阪市小若江3-4-1
+kindai,奈良キャンパス,Nara,nara,奈良市,Nara,奈良県奈良市中町3327-204
 kindai,おおさかメディカルキャンパス,Osaka Medical,osaka,,,
-kindai,和歌山キャンパス,Wakayama,wakayama,,,
-kindai,広島キャンパス,Hiroshima,hiroshima,,,
-kindai,福岡キャンパス,Fukuoka,fukuoka,,,
-omu,杉本キャンパス,Sugimoto,osaka,,,
-omu,中百舌鳥キャンパス,Nakamozu,osaka,,,
-omu,森之宮キャンパス,Morinomiya,osaka,,,
-omu,阿倍野キャンパス,Abeno,osaka,,,
-omu,りんくうキャンパス,Rinku,osaka,,,
+kindai,和歌山キャンパス,Wakayama,wakayama,紀の川市,Kinokawa,和歌山県紀の川市西三谷930
+kindai,広島キャンパス,Hiroshima,hiroshima,東広島市,Higashihiroshima,広島県東広島市高屋うめの辺1
+kindai,福岡キャンパス,Fukuoka,fukuoka,飯塚市,Iizuka,
+omu,杉本キャンパス,Sugimoto,osaka,大阪市,Osaka,大阪府大阪市住吉区杉本3丁目3番138号
+omu,中百舌鳥キャンパス,Nakamozu,osaka,堺市,Sakai,大阪府堺市中区学園町1番1号
+omu,森之宮キャンパス,Morinomiya,osaka,大阪市,Osaka,大阪府大阪市城東区森之宮2丁目1番132号
+omu,阿倍野キャンパス,Abeno,osaka,大阪市,Osaka,大阪府大阪市阿倍野区旭町1丁目4番3号
+omu,りんくうキャンパス,Rinku,osaka,泉佐野市,Izumisano,大阪府泉佐野市りんくう往来北1番地の58
+kyushu-u,伊都キャンパス,Ito,fukuoka,福岡市,Fukuoka,〒819-0395 福岡市西区元岡744
 kyushu-u,病院キャンパス,Hospital,fukuoka,福岡市,Fukuoka,〒812-8582 福岡市東区馬出3-1-1
 kyushu-u,大橋キャンパス,Ohashi,fukuoka,福岡市,Fukuoka,〒815-8584 福岡市南区塩原4-9-1
+kyushu-u,筑紫キャンパス,Chikushi Campus,fukuoka,春日市,Kasuga,〒816-8580 福岡県春日市春日公園6-1
+fukuoka-u,七隈キャンパス,Nanakuma Campus,fukuoka,福岡市,Fukuoka,福岡県福岡市城南区七隈8-19-1
+seinan,西新キャンパス,Nishijin Campus,fukuoka,福岡市,Fukuoka,福岡県福岡市早良区西新6-2-92
+nihon-kogakuin,蒲田キャンパス,Kamata,tokyo,大田区,Ota,〒144-8655 東京都大田区西蒲田5-23-22
+nihon-kogakuin,八王子キャンパス,Hachioji,tokyo,八王子市,Hachioji,〒192-0983 東京都八王子市片倉町1404-1
+nihon-kogakuin,北海道キャンパス（登別）,Hokkaido (Noboribetsu),hokkaido,登別市,Noboribetsu,〒059-8601 北海道登別市札内町184-3
+hal-tokyo,モード学園コクーンタワー（新宿）,"Cocoon Tower, Shinjuku",tokyo,新宿区,Shinjuku,〒160-0023 東京都新宿区西新宿1-7-3 総合校舎コクーンタワー
+bunka-fashion,代々木キャンパス,Yoyogi Campus,tokyo,渋谷区,Shibuya,〒151-8522 東京都渋谷区代々木3-22-1
+tsuji,本校,Main campus,osaka,大阪市,Osaka,大阪府大阪市阿倍野区松崎町3-16-11
+hal-osaka,本校,Main campus,osaka,大阪市,Osaka,大阪府大阪市北区梅田3-3-1
+fukuoka-tech,本校,Main campus,fukuoka,福岡市,Fukuoka,福岡県福岡市博多区石城町21-2
+otsuma-jc,千代田キャンパス,Chiyoda Campus,tokyo,千代田区,Chiyoda,東京都千代田区三番町12
+toita-jc,本校,Main campus,tokyo,港区,Minato,東京都港区芝2-21-17
+osaka-jogakuin-jc,玉造キャンパス,Tamatsukuri Campus,osaka,大阪市,Osaka,〒540-0004 大阪市中央区玉造2-26-54
+fukuoka-jc,本校,Main campus,fukuoka,太宰府市,Dazaifu,
 rikkyo,池袋キャンパス,Ikebukuro Campus,tokyo,豊島区,Toshima,〒171-8501 東京都豊島区西池袋3-34-1
 rikkyo,新座キャンパス,Niiza Campus,saitama,新座市,Niiza,〒352-8558 埼玉県新座市北野1-2-26
 ritsumeikan,衣笠キャンパス,Kinugasa Campus,kyoto,京都市,Kyoto,〒603-8577 京都市北区等持院北町56-1
@@ -60,9 +82,3 @@ hokkaido-u,函館キャンパス,Hakodate Campus,hokkaido,函館市,Hakodate,〒
 osaka-mode,梅田総合校舎,Umeda Campus,osaka,大阪市,Osaka,〒530-0001 大阪市北区梅田3-3-2
 yamano-jc,八王子キャンパス,Hachioji Campus,tokyo,八王子市,Hachioji,〒192-0396 東京都八王子市鑓水530
 koka-jc,西京極キャンパス,Nishikyogoku Campus,kyoto,京都市,Kyoto,〒615-0882 京都市右京区西京極葛野町38
-waseda,戸山キャンパス,Toyama Campus,tokyo,新宿区,Shinjuku,〒162-8644 東京都新宿区戸山1-24-1
-waseda,所沢キャンパス,Tokorozawa Campus,saitama,所沢市,Tokorozawa,〒359-1192 埼玉県所沢市三ケ島2-579-15
-kyushu-u,筑紫キャンパス,Chikushi Campus,fukuoka,春日市,Kasuga,〒816-8580 福岡県春日市春日公園6-1
-hal-tokyo,モード学園コクーンタワー（新宿）,"Cocoon Tower, Shinjuku",tokyo,新宿区,Shinjuku,〒160-0023 東京都新宿区西新宿1-7-3 総合校舎コクーンタワー
-bunka-fashion,代々木キャンパス,Yoyogi Campus,tokyo,渋谷区,Shibuya,〒151-8522 東京都渋谷区代々木3-22-1
-osaka-jogakuin-jc,玉造キャンパス,Tamatsukuri Campus,osaka,大阪市,Osaka,〒540-0004 大阪市中央区玉造2-26-54

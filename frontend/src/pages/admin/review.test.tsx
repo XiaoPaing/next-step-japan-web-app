@@ -109,6 +109,20 @@ describe('Review changes', () => {
     expect(api.calls('POST /admin/proposals/approve')[0].body).toEqual({ ids: [1, 2] })
   })
 
+  it('approves all CSV import changes on the page at once, but not changes found automatically', async () => {
+    const { api } = await renderReview([
+      proposal({ source: 'csv' }),
+      proposal({ id: 2, change_set_id: 'set-2', source: 'csv' }),
+      proposal({ id: 3, change_set_id: 'set-3', source: 'crawler' }),
+    ])
+
+    await user.click(await screen.findByRole('button', { name: 'Approve all CSV import changes shown (2)' }))
+
+    expect(window.confirm).toHaveBeenCalled()
+    await waitFor(() => expect(api.calls('POST /admin/proposals/approve')).toHaveLength(1))
+    expect(api.calls('POST /admin/proposals/approve')[0].body).toEqual({ ids: [1, 2] })
+  })
+
   it('warns when the live value changed after the proposal', async () => {
     await renderReview([proposal({ current_value: 1350000 })])
 

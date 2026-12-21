@@ -4,6 +4,7 @@ import { type TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 
+import { SchoolMark } from '@/components/SchoolMark'
 import { Alert } from '@/components/form/Alert'
 import type { Language } from '@/i18n'
 import { type Meta, useMeta } from '@/lib/catalog'
@@ -17,7 +18,7 @@ import {
 } from '@/lib/compare'
 import { errorMessage } from '@/lib/errors'
 import { formatDate, formatNumber, formatYen, pickText } from '@/lib/format'
-import { prefectureName, TYPE_MARK } from '@/lib/schoolDisplay'
+import { capacityText, prefectureName, quotaText } from '@/lib/schoolDisplay'
 
 interface Row {
   key: string
@@ -56,8 +57,8 @@ function rowsFor(type: CompareType, t: TFunction, lang: Language, meta?: Meta): 
       { key: 'tuition', label: t('major.tuition'), value: (i) => yen(i.tuition) },
       { key: 'entranceFee', label: t('major.entranceFee'), value: (i) => yen(i.entrance_fee) },
       common.examTypes,
-      { key: 'capacity', label: t('major.capacity'), value: (i) => (i.capacity == null ? null : formatNumber(i.capacity, lang)) },
-      { key: 'quota', label: t('major.intlQuota'), value: (i) => (i.intl_quota == null ? null : t('major.seats', { count: i.intl_quota })) },
+      { key: 'capacity', label: t('major.capacity'), value: (i) => capacityText(i, t, lang) },
+      { key: 'quota', label: t('major.intlQuota'), value: (i) => quotaText(i, t) },
       common.location,
       common.jlpt,
       common.eju,
@@ -182,9 +183,7 @@ export function ComparePage() {
                     return (
                       <th key={item.id} scope="col" className="p-4 text-left align-top font-normal">
                         <div className="flex items-start gap-3">
-                          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-50 font-bold text-brand-600" aria-hidden="true">
-                            {TYPE_MARK[item.school.type]}
-                          </span>
+                          <SchoolMark type={item.school.type} emblemUrl={item.school.emblem_url} className="size-10" />
                           <div className="min-w-0 flex-1">
                             <p className="font-bold leading-snug">{title}</p>
                             <p className="text-xs text-muted">{sub}</p>
@@ -215,7 +214,7 @@ export function ComparePage() {
                       </th>
                       {values.map((value, i) => (
                         <td key={items[i].id} className={`p-4 align-top ${value === null ? 'text-muted' : 'font-medium'}`}>
-                          {value ?? t('common.noData')}
+                          {value ?? t('common.askSchool')}
                         </td>
                       ))}
                     </tr>

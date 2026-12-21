@@ -53,7 +53,7 @@ function ScholarshipView({ scholarship: s }: { scholarship: ScholarshipDetail })
   const lang: Language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
   const name = pickText(s.name_ja, s.name_en, lang).text
   const description = pickText(s.description_ja, s.description_en, lang).text
-  const date = (v: string | null) => (v ? formatDate(v, lang) : t('common.noData'))
+  const date = (v: string | null) => (v ? formatDate(v, lang) : t('common.askSchool'))
   const closed = s.application_end !== null && daysUntil(s.application_end) < 0
 
   useEffect(() => {

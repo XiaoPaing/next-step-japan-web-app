@@ -66,7 +66,7 @@ const campus = { id: 1, name_ja: '芝浦キャンパス', name_en: 'Shibaura', p
 const major = {
   id: 10, code: 'cs', faculty_ja: '情報科学部', faculty_en: 'Faculty of Informatics', name_ja: '情報科学科',
   name_en: 'Computer Science', field: 'it', degree: 'bachelor', duration_years: 4, capacity: 1200,
-  intl_quota: 20, tuition_yearly: 1_380_000, entrance_fee: 250_000, campus, last_verified_at: null, source_url: null,
+  intl_quota: 20, intl_quota_few: false, intl_quota_whole_faculty: false, capacity_whole_faculty: false, tuition_yearly: 1_380_000, entrance_fee: 250_000, campus, last_verified_at: null, source_url: null,
 }
 const SCHOOL: SchoolDetail = {
   id: 1, slug: 'minato-intl', type: 'university', name_ja: '港国際大学', name_en: 'Minato International University',
@@ -75,7 +75,7 @@ const SCHOOL: SchoolDetail = {
   next_open_campus: new Date(Date.now() + 5 * 86_400_000).toISOString(), jlpt_easiest: 'N2', eju_required: true,
   last_verified_at: '2026-11-30T00:00:00Z', source_url: 'https://example.com/a', website: 'https://example.com',
   intl_student_page: 'https://example.com/intl', description_ja: '東京都心の大学です。', description_en: 'A university.',
-  photo_url: null, campuses: [campus], majors: [major],
+  photo_url: null, photo_credit: null, campuses: [campus], majors: [major],
   upcoming_events: [{
     id: 5, title_ja: '留学生向けオープンキャンパス', title_en: 'Open Campus', start_at: '2099-12-12T01:00:00Z',
     end_at: '2099-12-12T06:00:00Z', place_ja: '芝浦キャンパス', place_en: 'Shibaura', is_online: false,

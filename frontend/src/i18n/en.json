@@ -157,7 +157,7 @@
     },
     "compare": {
       "title": "Compare",
-      "subtitle": "Up to 3, side by side. Empty values show \"No data\"."
+      "subtitle": "Up to 3, side by side. Unknown values say \"Ask the school\"."
     },
     "openCampus": {
       "title": "Open campus calendar",
@@ -387,10 +387,13 @@
       "japanTime": "Japan time",
       "tags": "Separate with commas: Interview, Essay",
       "photo": "Address of a campus photo on the school’s official website (shown at the top of the school page, with a credit)",
+      "photoCredit": "Only for free photos (e.g. Wikimedia Commons): photographer and licence, like “Kakidai, CC BY-SA 4.0”. Leave empty for the school’s own photo.",
       "emblem": "Address of the logo on the school’s official website. Shown in a circle on the search list and school page: a square image with the logo in the middle works best (the corners are cut off).",
       "source": "Where the data was checked",
       "ejuSchool": "Tick if every way into this school needs the EJU. Cards then show “EJU required”, even before the admission routes are entered.",
-      "ejuMajor": "Tick if this major needs the EJU. Its page and cards then show “EJU required”, even before the admission routes are entered."
+      "ejuMajor": "Tick if this major needs the EJU. Its page and cards then show “EJU required”, even before the admission routes are entered.",
+      "wholeFaculty": "Tick if the number is for the whole faculty (学部全体), not only this major",
+      "quotaFew": "Tick when the school writes 若干名 (a few) instead of a number"
     },
     "review": {
       "intro": "Approve or reject what was changed. Approved values go live and the record is marked as checked today.",
@@ -416,7 +419,10 @@
       "approveEdited": "Approve with this value",
       "edit": "Correct {{field}} before approving",
       "reject": "Reject {{field}}",
-      "approve": "Approve {{field}}"
+      "approve": "Approve {{field}}",
+      "approveCsvAll": "Approve all CSV import changes shown ({{count}})",
+      "confirmCsvAll": "Approve all {{count}} changes from CSV imports shown on this page? Each change goes live right away.",
+      "csvBulkHint": "Imported many schools? Approve the CSV changes on this page at once. Changes found automatically are not included."
     },
     "publish": {
       "publish": "Publish",
@@ -645,7 +651,8 @@
     "pageN": "Page {{page}}",
     "yes": "Yes",
     "no": "No",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "askSchool": "Ask the school"
   },
   "schoolType": {
     "university": "University",
@@ -758,7 +765,9 @@
     "examDate": "Exam date",
     "resultDate": "Result date",
     "noAdmissions": "Admission details for this major haven’t been entered yet.",
-    "confirmGuide": "Always confirm on the school’s 募集要項 (application guide) before applying."
+    "confirmGuide": "Always confirm on the school’s 募集要項 (application guide) before applying.",
+    "fewSeats": "A few (若干名)",
+    "wholeFaculty": "{{value}} (whole faculty)"
   },
   "event": {
     "nextOpenCampus": "Next open campus",
@@ -793,7 +802,8 @@
     "notFoundText": "This school doesn’t exist or isn’t published yet.",
     "backToSearch": "Back to school search",
     "photoAlt": "Campus of {{name}}",
-    "photoCredit": "Photo: {{name}} official website"
+    "photoCredit": "Photo: {{name}} official website",
+    "photoBy": "Photo: {{credit}}"
   },
   "providerType": {
     "government": "Government / JASSO",
@@ -870,6 +880,7 @@
     "intl_student_page": "International students page",
     "photo_url": "Campus photo (image link)",
     "emblem_url": "School emblem (image link)",
+    "photo_credit": "Photo credit",
     "source_url": "Source (official page or 募集要項)",
     "faculty_ja": "Faculty (Japanese)",
     "faculty_en": "Faculty (English)",
@@ -915,7 +926,10 @@
     "tags_ja": "Tags (Japanese)",
     "school_ids": "For students of these schools",
     "url": "Official page",
-    "status": "Visible to students"
+    "status": "Visible to students",
+    "capacity_whole_faculty": "Capacity is for the whole faculty",
+    "intl_quota_whole_faculty": "Quota is for the whole faculty",
+    "intl_quota_few": "Quota: a few (若干名)"
   },
   "amountType": {
     "monthly": "Monthly",
@@ -977,7 +991,7 @@
       "major": "Compare majors",
       "school": "Compare schools"
     },
-    "subtitle": "Up to {{max}}, side by side. Empty values show “No data”.",
+    "subtitle": "Up to {{max}}, side by side. Unknown values say “Ask the school”.",
     "tab": {
       "major": "Majors",
       "school": "Schools"

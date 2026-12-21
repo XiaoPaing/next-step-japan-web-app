@@ -141,7 +141,11 @@ export interface MajorSummary {
   degree: string | null
   duration_years: number | null
   capacity: number | null
+  capacity_whole_faculty: boolean
   intl_quota: number | null
+  /** 若干名: "a few" places, no number. */
+  intl_quota_few: boolean
+  intl_quota_whole_faculty: boolean
   tuition_yearly: number | null
   entrance_fee: number | null
   campus: Campus | null
@@ -186,6 +190,7 @@ export interface SchoolDetail extends SchoolCard {
   description_ja: string | null
   description_en: string | null
   photo_url: string | null
+  photo_credit: string | null
   campuses: Campus[]
   majors: MajorSummary[]
   upcoming_events: OpenCampusEvent[]

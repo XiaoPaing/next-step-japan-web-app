@@ -51,6 +51,9 @@ export function AdminReviewPage() {
   for (const p of proposals.data?.items ?? []) {
     groups.set(p.change_set_id, [...(groups.get(p.change_set_id) ?? []), p])
   }
+  // A CSV import of many schools makes hundreds of small cards; approve the shown ones at once.
+  // Changes found automatically are left out on purpose: those are checked one by one.
+  const csvIds = tab === 'pending' ? (proposals.data?.items ?? []).filter((p) => p.source === 'csv').map((p) => p.id) : []
 
   return (
     <AdminPage>
@@ -92,6 +95,22 @@ export function AdminReviewPage() {
         </p>
       ) : (
         <div className="mt-6 space-y-4">
+          {csvIds.length > 1 && (
+            <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
+              <p className="text-sm text-muted">{t('admin.review.csvBulkHint')}</p>
+              <button
+                type="button"
+                className="btn-primary"
+                disabled={action.isPending}
+                onClick={() =>
+                  window.confirm(t('admin.review.confirmCsvAll', { count: csvIds.length })) &&
+                  action.mutate({ kind: 'approve', ids: csvIds })
+                }
+              >
+                {t('admin.review.approveCsvAll', { count: csvIds.length })}
+              </button>
+            </div>
+          )}
           {[...groups.entries()].map(([setId, rows]) => (
             <ChangeSetCard
               key={setId}

@@ -36,7 +36,7 @@ function card(id: number): SchoolCard {
 function item(id: number, overrides: Partial<CompareItem> = {}): CompareItem {
   return {
     id, name_ja: `学校${id}`, name_en: NAMES[id - 1],
-    school: { id, slug: `school-${id}`, type: 'university', name_ja: `学校${id}`, name_en: NAMES[id - 1], prefecture: 'tokyo', city_ja: '港区', city_en: 'Minato', ownership: 'private' },
+    school: { id, slug: `school-${id}`, type: 'university', name_ja: `学校${id}`, name_en: NAMES[id - 1], prefecture: 'tokyo', city_ja: '港区', city_en: 'Minato', ownership: 'private', emblem_url: null },
     tuition: 1_000_000, entrance_fee: 200_000, majors_count: 3, exam_types: ['eju'], jlpt_easiest: 'N2', eju: 'required',
     next_deadline: '2027-01-09', next_open_campus: null, has_english_program: false, has_dormitory: true,
     last_verified_at: '2026-11-30T00:00:00Z', ...overrides,
@@ -137,9 +137,21 @@ describe('compare page', () => {
     expect(tuition).toHaveTextContent('¥900,000')
     expect(within(table).getByRole('row', { name: /Location/ })).toHaveTextContent('Minato, Tokyo')
     expect(within(table).getByRole('row', { name: /Location/ })).toHaveTextContent('Osaka')
-    expect(within(table).getByRole('row', { name: /Next open campus/ })).toHaveTextContent('No dataNo data')
+    expect(within(table).getByRole('row', { name: /Next open campus/ })).toHaveTextContent('Ask the schoolAsk the school')
     expect(within(table).getByRole('row', { name: /^JLPT level/ })).not.toHaveTextContent('differs')
     expect(within(table).getByRole('link', { name: 'View details: Naniwa Tech' })).toHaveAttribute('href', '/schools/school-3')
+  })
+
+  it('shows each school’s logo in its circle, or the type letter without one', async () => {
+    await comparePage({ school: [1, 3] }, {
+      1: item(1, { school: { ...item(1).school, emblem_url: 'https://example.ac.jp/logo.png' } }),
+    })
+
+    const table = await screen.findByRole('table', { name: 'Compare schools' })
+    const [withLogo, without] = within(table).getAllByRole('columnheader')
+    expect(withLogo.querySelector('img')).toHaveAttribute('src', 'https://example.ac.jp/logo.png')
+    expect(without.querySelector('img')).toBeNull()
+    expect(without).toHaveTextContent('大')
   })
 
   it('highlight differences can be switched off', async () => {

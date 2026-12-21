@@ -15,7 +15,7 @@ import { ApiError } from '@/lib/api'
 import { type SchoolDetail, useMajor, useMeta, useSchool } from '@/lib/catalog'
 import { errorMessage } from '@/lib/errors'
 import { formatDate, pickText } from '@/lib/format'
-import { prefectureName } from '@/lib/schoolDisplay'
+import { commonsPage, prefectureName } from '@/lib/schoolDisplay'
 
 import { MajorPanel } from './MajorPanel'
 import { AboutDataCard, NextOpenCampusCard, ScholarshipsHereCard } from './SchoolSideCards'
@@ -263,6 +263,12 @@ function SchoolPhoto({ school }: { school: SchoolDetail }) {
   if (failed || !school.photo_url) return null
   const lang: Language = i18n.resolvedLanguage === 'ja' ? 'ja' : 'en'
   const name = pickText(school.name_ja, school.name_en, lang).text
+  // A free photo (Wikimedia Commons) names its photographer and licence and links to
+  // the photo's page there; the school's own photo links to the school's website.
+  const credit = school.photo_credit
+    ? t('schoolDetail.photoBy', { credit: school.photo_credit })
+    : t('schoolDetail.photoCredit', { name })
+  const creditLink = school.photo_credit ? commonsPage(school.photo_url) ?? school.website : school.website
   return (
     <figure className="relative h-44 bg-line sm:h-64">
       <img
@@ -273,12 +279,12 @@ function SchoolPhoto({ school }: { school: SchoolDetail }) {
         onError={() => setFailed(true)}
       />
       <figcaption className="absolute right-2 bottom-2 rounded bg-black/60 px-2 py-0.5 text-xs text-white">
-        {school.website ? (
-          <a href={school.website} target="_blank" rel="noreferrer" className="hover:underline">
-            {t('schoolDetail.photoCredit', { name })}
+        {creditLink ? (
+          <a href={creditLink} target="_blank" rel="noreferrer" className="hover:underline">
+            {credit}
           </a>
         ) : (
-          t('schoolDetail.photoCredit', { name })
+          credit
         )}
       </figcaption>
     </figure>

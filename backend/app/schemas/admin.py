@@ -94,6 +94,7 @@ class SchoolAdminSchema(AdminSchema):
     has_dormitory = fields.Boolean()
     emblem_url = Link()
     photo_url = Link()
+    photo_credit = Text(200)
     source_url = Link()
 
 
@@ -121,7 +122,10 @@ class MajorAdminSchema(AdminSchema):
     degree = fields.String(allow_none=True, validate=one_of(DEGREES))
     duration_years = fields.Integer(allow_none=True, validate=validate.Range(min=1, max=8))
     capacity = fields.Integer(allow_none=True, validate=validate.Range(min=0))
+    capacity_whole_faculty = fields.Boolean()
     intl_quota = fields.Integer(allow_none=True, validate=validate.Range(min=0))
+    intl_quota_few = fields.Boolean()
+    intl_quota_whole_faculty = fields.Boolean()
     tuition_yearly = Money()
     entrance_fee = Money()
     eju_required = fields.Boolean()

@@ -177,3 +177,25 @@ Source: the previous project's checked files (`D:\Nxt\backend\school_data\*.json
 **Not added** (the old data has them, NxtStep doesn't, so a decision is needed): 東洋 evening (イブニングコース) 学科, HAL東京 evening courses, 文化服装学院 Ⅱ部 (evening), 日本工学院's other 蒲田 courses, and 大阪女学院's three コース (folded into its one 学科).
 
 **Scholarships**: the old project's scholarship list was sample data (for example, a "Sample Regional Bank" loan, and a Kobe amount that was wrong), so it was not copied. Two of its schemes were checked on the official pages and added: APU 国際学生授業料減免制度（学部） and 神戸市留学生奨学金 (KICC). Not added: Atsumi (doctoral students only), "Waseda Tuition Waiver" (not on Waseda's site), and the fake loan.
+
+## Batch E: logos, photos, campuses and international quotas (2026-12-21)
+
+Claude filled empty cells automatically from public sources. **No existing value was changed.** What came from where:
+
+**Logos (`emblem_url`, 26 schools)**: the square icon each school's own website gives phones (`apple-touch-icon`), or the crest on Wikimedia Commons (立教, 東洋). Wide wordmarks were not used, because the site shows logos in a circle. Each was looked at in a circle before choosing. No square logo was found for 上智, 明治, 関西, HAL東京, HAL大阪, 大妻, 大阪女学院, 福岡短大, 立命館 and 北海道, so those keep the 大 / 専 / 短 letter.
+
+**Campus photos (`photo_url`, 19 more, 32 in all)**: free photos from Wikimedia Commons. Their licence (CC BY / CC BY-SA) requires naming the photographer, so `photo_credit` says who took the photo and under which licence. The school page shows it under the photo and links to the photo's Commons page. HAL大阪 and 大阪モード学園 share a building, so they use the same photo. Still no photo: HAL東京, 福岡デザイン&テクノロジー, 東北大学, 京都光華.
+
+**International quota (`intl_quota`, 367 majors)**: from JAPAN STUDY SUPPORT (jpss.jp), each faculty's 留学生 募集定員. The page used for every major is listed in `research/jpss_used.csv`, and the raw data is in `research/jpss_faculties.json`.
+- `intl_quota_few` = the school writes **若干名** (a few) instead of a number (248 majors).
+- `intl_quota_whole_faculty` = the number is for the **whole faculty (学部)**, not only this 学科. The site shows "90 seats (whole faculty)". jpss.jp only gives faculty numbers.
+- English-taught programmes on jpss.jp (PEARL, GIGA, 国際コース and similar) were **not** applied to normal faculties.
+- Some numbers are for 2025 or 2026 entry (jpss.jp shows the year); most are for 2027.
+
+**Fees (81 entrance fees, 58 tuitions)**: also from jpss.jp, **only where our cell was empty**, and never for 医 / 歯 / 薬 / 獣医 faculties, where fees differ a lot. jpss.jp gives one fee per faculty.
+
+**Campuses**: 16 new campuses for the 10 schools that had none, and 20 street addresses. Each address was found on the school's official access page or on jpss.jp. Addresses that couldn't be confirmed are left blank (only the city is filled): 拓殖 八王子, 東大 駒場, 近大 おおさかメディカル / 福岡, 福岡短大. 89 majors were linked to their campus where the school has one campus, and 東大's 文科 / 理科 were linked to 駒場, where the first two years are taught.
+
+**Capacity (定員)** is still empty. The public sources give it per faculty, or only as a 4-year total, and converting that was not reliable, so the site says "Ask the school" instead of showing a guess. To fill it, copy 入学定員 from each school's 情報公表 page and tick `capacity_whole_faculty` when the number is for the whole 学部.
+
+**How to bring this to the live site**: Admin → CSV import: `schools.csv` → `campuses.csv` → `majors.csv`. For published schools, every changed value goes to **Review changes**. Use the new **"Approve all CSV import changes shown"** button there (it handles up to 200 at a time; press it again until nothing is left). Changes found automatically are not included in that button.
